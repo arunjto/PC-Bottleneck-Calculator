@@ -89,7 +89,7 @@ export function BuildAlternativeComparison({ lang, build }: { lang: Locale; buil
 
       <div className="flex flex-col gap-3 rounded-xl border bg-background p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{copy.note}</p>
-        <Link href={`/${lang}/builds/${alternative.slug}`} className="inline-flex shrink-0 items-center gap-1 font-semibold text-violet-700 hover:underline dark:text-violet-300">
+        <Link prefetch={false} href={`/${lang}/builds/${alternative.slug}`} className="inline-flex shrink-0 items-center gap-1 font-semibold text-violet-700 hover:underline dark:text-violet-300">
           {copy.open}<ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>

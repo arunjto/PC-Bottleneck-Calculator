@@ -81,7 +81,7 @@ export function PsuBuildExamples({ lang }: { lang: Locale }) {
                   {row.planningWattage}W
                 </td>
                 <td className="px-4 py-4 text-right">
-                  <Link href={row.href} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+                  <Link prefetch={false} href={row.href} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
                     {copy.loadCalculator}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </td>
@@ -170,7 +170,7 @@ export function PsuRelatedResources({ lang }: { lang: Locale }) {
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {resources.map(({ title, description, href, icon: Icon }) => (
-          <Link key={href} href={href} className="group rounded-xl border bg-card p-5 transition hover:border-blue-400 hover:shadow-sm">
+          <Link prefetch={false} key={href} href={href} className="group rounded-xl border bg-card p-5 transition hover:border-blue-400 hover:shadow-sm">
             <Icon className="h-6 w-6 text-blue-600" aria-hidden="true" />
             <h3 className="mt-3 font-semibold group-hover:text-blue-700 dark:group-hover:text-blue-300">{title}</h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>

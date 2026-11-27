@@ -213,7 +213,7 @@ export function PriorityToolResources({
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {guides.map(({ post, href }) => (
-              <Link key={href} href={href} className="group rounded-xl border bg-background p-5 transition hover:border-amber-400 hover:shadow-sm">
+              <Link prefetch={false} key={href} href={href} className="group rounded-xl border bg-background p-5 transition hover:border-amber-400 hover:shadow-sm">
                 <h3 className="font-semibold group-hover:text-amber-800 dark:group-hover:text-amber-300">{post.title}</h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{post.description}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-800 dark:text-amber-300">

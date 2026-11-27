@@ -78,8 +78,8 @@ export function BuildDecisionCheckpoint({ lang, build }: { lang: Locale; build: 
       </div>
 
       <div className="flex flex-wrap gap-x-5 gap-y-3">
-        {games.map(game => <Link key={game.slug} href={getLocalizedPath(lang, `can-i-run/${game.slug}`)} className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline dark:text-blue-300">{copy.gameLink(game.name)}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}
-        {cheaperSlug && <Link href={`/${lang}/builds/${cheaperSlug}`} className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:underline dark:text-emerald-300">{copy.cheaperLink}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+        {games.map(game => <Link prefetch={false} key={game.slug} href={getLocalizedPath(lang, `can-i-run/${game.slug}`)} className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline dark:text-blue-300">{copy.gameLink(game.name)}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}
+        {cheaperSlug && <Link prefetch={false} href={`/${lang}/builds/${cheaperSlug}`} className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:underline dark:text-emerald-300">{copy.cheaperLink}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
       </div>
     </section>
   );

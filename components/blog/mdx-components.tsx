@@ -73,7 +73,7 @@ function MdxAnchor(
 
   if (isInternalLink(href)) {
     return (
-      <Link
+      <Link prefetch={false}
         href={href}
         className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
         {...rest}

@@ -188,7 +188,7 @@ export default async function PopularBuildPage({ params }: { params: Promise<Pag
       <JsonLd data={schema} />
 
       <nav aria-label="Breadcrumb" className="text-sm text-gray-600 dark:text-gray-400">
-        <Link href="/en/builds" className="inline-flex items-center hover:text-blue-600 hover:underline">
+        <Link prefetch={false} href="/en/builds" className="inline-flex items-center hover:text-blue-600 hover:underline">
           <ArrowLeft className="mr-1.5 h-4 w-4" aria-hidden="true" /> Popular PC Build Checks
         </Link>
       </nav>
@@ -400,8 +400,8 @@ export default async function PopularBuildPage({ params }: { params: Promise<Pag
           <p>PCBuildCheck compares internally normalized CPU and GPU planning scores derived from published specifications. The model helps identify which side deserves closer testing; it does not reproduce a laboratory benchmark.</p>
           <p>Real performance changes with the game version, scene, graphics settings, frame cap, cooling, memory configuration, drivers and background applications. Before upgrading, verify the suspected limit with repeatable frame-time and utilization measurements.</p>
           <div className="flex flex-wrap gap-4 pt-1 font-semibold">
-            <Link href="/en/methodology" className="text-indigo-700 hover:underline dark:text-indigo-300">Read the methodology</Link>
-            <Link href="/en/fps-calculator" className="text-indigo-700 hover:underline dark:text-indigo-300">Open the dedicated FPS calculator</Link>
+            <Link prefetch={false} href="/en/methodology" className="text-indigo-700 hover:underline dark:text-indigo-300">Read the methodology</Link>
+            <Link prefetch={false} href="/en/fps-calculator" className="text-indigo-700 hover:underline dark:text-indigo-300">Open the dedicated FPS calculator</Link>
           </div>
         </CardContent>
       </Card>
@@ -416,7 +416,7 @@ export default async function PopularBuildPage({ params }: { params: Promise<Pag
           {related.map((candidate) => {
             const candidateAnalysis = getPopularBuildAnalysis(candidate);
             return (
-              <Link key={candidate.slug} href={`/en/builds/${candidate.slug}`} className="rounded-xl border border-gray-200 p-4 transition hover:border-blue-400 hover:bg-blue-50 dark:border-gray-800 dark:hover:border-blue-700 dark:hover:bg-blue-950/20">
+              <Link prefetch={false} key={candidate.slug} href={`/en/builds/${candidate.slug}`} className="rounded-xl border border-gray-200 p-4 transition hover:border-blue-400 hover:bg-blue-50 dark:border-gray-800 dark:hover:border-blue-700 dark:hover:bg-blue-950/20">
                 <p className="text-xs font-semibold uppercase text-gray-500">{candidate.resolution}</p>
                 <p className="mt-1 font-semibold">{candidateAnalysis.cpu.name}</p>
                 <p className="text-sm text-gray-600 dark:text-gray-300">{candidateAnalysis.gpu.name}</p>

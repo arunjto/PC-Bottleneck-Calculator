@@ -300,7 +300,7 @@ export function CalculatorMethodology({
           <h3 className="font-semibold">{t.limitationsLabel}</h3>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">{content.limitations}</p>
         </div>
-        <Link
+        <Link prefetch={false}
           href={getLocalizedPath(lang, 'methodology')}
           className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-blue-700 hover:underline dark:text-blue-400"
         >

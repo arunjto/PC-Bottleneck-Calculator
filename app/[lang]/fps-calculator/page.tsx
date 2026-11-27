@@ -187,7 +187,7 @@ export default async function FpsCalculatorPage({ params }: { params: Promise<{ 
               {lang === 'en' && (
                 <p className="mt-4 text-sm leading-6 text-muted-foreground">
                   Want to validate the estimate on your own PC?{' '}
-                  <Link
+                  <Link prefetch={false}
                     href="/en/blog/how-to-check-fps-on-pc"
                     className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                   >
@@ -198,14 +198,14 @@ export default async function FpsCalculatorPage({ params }: { params: Promise<{ 
               {lang === 'ru' && (
                 <p className="mt-4 text-sm leading-6 text-muted-foreground">
                   Хотите понять расчёт и проверить его на своём компьютере?{' '}
-                  <Link
+                  <Link prefetch={false}
                     href="/ru/blog/kak-uznat-skolko-fps-budet-v-igre"
                     className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                   >
                     Узнайте, как оценивать FPS и читать диапазон результата,
                   </Link>{' '}
                   а затем{' '}
-                  <Link
+                  <Link prefetch={false}
                     href="/ru/blog/kak-proverit-uzkoe-mesto-pk"
                     className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                   >

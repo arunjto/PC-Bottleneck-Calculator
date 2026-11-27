@@ -33,7 +33,7 @@ export default function CalculatorLink({
   children,
 }: CalculatorLinkProps) {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       className="
         group my-6 flex items-center gap-4

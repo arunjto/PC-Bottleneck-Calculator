@@ -35,7 +35,7 @@ export function InterlinkBox({ title, description, href, linkText, variant = 'pr
         {title}
       </h4>
       <p className="text-muted-foreground mb-4">{description}</p>
-      <Link
+      <Link prefetch={false}
         href={href}
         className={`inline-flex items-center gap-2 px-6 py-3 rounded-md font-semibold transition-all duration-200 hover:scale-105 ${buttonClasses[variant]}`}
       >

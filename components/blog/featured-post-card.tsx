@@ -43,7 +43,7 @@ export default function FeaturedPostCard({
   return (
     <article className="group relative overflow-hidden rounded-2xl shadow-md">
       {/* Entire card is a link */}
-      <Link
+      <Link prefetch={false}
         href={postUrl}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         aria-label={`Read featured article: ${post.title}`}

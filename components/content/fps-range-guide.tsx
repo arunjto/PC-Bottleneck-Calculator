@@ -288,14 +288,14 @@ export function FpsRangeGuide({ lang }: { lang: Locale }) {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link
+          <Link prefetch={false}
             href={getLocalizedPath(lang, 'can-i-run')}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:bg-blue-500 dark:text-slate-950 dark:hover:bg-blue-400"
           >
             {copy.gameLink}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <Link
+          <Link prefetch={false}
             href={getEvidenceHref(lang)}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border bg-card px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >

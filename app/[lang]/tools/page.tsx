@@ -82,7 +82,7 @@ export default async function ToolsHubPage({ params }: { params: Promise<{ lang:
       <div className="mx-auto max-w-6xl space-y-12">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href={getLocalizedPath(lang, '')} className="hover:text-primary hover:underline">{copy.home}</Link></li>
+            <li><Link prefetch={false} href={getLocalizedPath(lang, '')} className="hover:text-primary hover:underline">{copy.home}</Link></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="font-medium text-foreground">{copy.tools}</li>
           </ol>

@@ -345,7 +345,7 @@ export default async function GameGuidePage({ params }: { params: Promise<PagePa
       <JsonLd data={schema} />
       <article className="mx-auto max-w-6xl space-y-12">
         <nav aria-label={chrome.breadcrumb}>
-          <Link href={getLocalizedPath(lang, 'can-i-run')} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary hover:underline">
+          <Link prefetch={false} href={getLocalizedPath(lang, 'can-i-run')} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary hover:underline">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />{hubCopy.title}
           </Link>
         </nav>
@@ -389,7 +389,7 @@ export default async function GameGuidePage({ params }: { params: Promise<PagePa
             <section aria-labelledby="answer-path" className="rounded-3xl border bg-card p-6 shadow-sm sm:p-8">
               <div className="flex items-start gap-3"><ListChecks className="mt-1 h-6 w-6 shrink-0 text-primary" aria-hidden="true" /><div><h2 id="answer-path" className="text-3xl font-bold">{rich.answerPathTitle}</h2><p className="mt-2 max-w-4xl leading-7 text-muted-foreground">{rich.answerPathIntro}</p></div></div>
               <div className="mt-6 grid gap-4 md:grid-cols-3">
-                {rich.steps.map((step, index) => <article key={step.title} className="rounded-2xl border bg-muted/30 p-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">{index + 1}</span><h3 className="mt-4 text-xl font-bold">{step.title}</h3><p className="mt-2 leading-7 text-muted-foreground">{step.body}</p>{index === 0 ? <a href="#official-requirements" className="mt-3 inline-flex font-semibold text-primary hover:underline">{step.link}<ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" /></a> : <Link href={index === 1 ? fpsHref : comparisonHref} className="mt-3 inline-flex font-semibold text-primary hover:underline">{step.link}<ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" /></Link>}</article>)}
+                {rich.steps.map((step, index) => <article key={step.title} className="rounded-2xl border bg-muted/30 p-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">{index + 1}</span><h3 className="mt-4 text-xl font-bold">{step.title}</h3><p className="mt-2 leading-7 text-muted-foreground">{step.body}</p>{index === 0 ? <a href="#official-requirements" className="mt-3 inline-flex font-semibold text-primary hover:underline">{step.link}<ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" /></a> : <Link prefetch={false} href={index === 1 ? fpsHref : comparisonHref} className="mt-3 inline-flex font-semibold text-primary hover:underline">{step.link}<ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" /></Link>}</article>)}
               </div>
             </section>
           </>
@@ -430,7 +430,7 @@ export default async function GameGuidePage({ params }: { params: Promise<PagePa
           <Gamepad2 className="h-7 w-7 text-indigo-700 dark:text-indigo-300" aria-hidden="true" />
           <h2 className="mt-3 text-3xl font-bold">{copy.checkerTitle}</h2>
           <p className="mt-3 max-w-4xl leading-7 text-muted-foreground">{copy.checkerDescription}</p>
-          <Link href={fpsHref} className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-indigo-700 px-6 font-semibold text-white hover:bg-indigo-800">
+          <Link prefetch={false} href={fpsHref} className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-indigo-700 px-6 font-semibold text-white hover:bg-indigo-800">
             {copy.checkerCta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </section>
@@ -515,15 +515,15 @@ export default async function GameGuidePage({ params }: { params: Promise<PagePa
         <section aria-labelledby="related-tools" className="rounded-3xl border border-blue-200 bg-blue-50/60 p-6 dark:border-blue-900 dark:bg-blue-950/30 sm:p-8">
           <h2 id="related-tools" className="flex items-center gap-2 text-2xl font-bold"><ArrowRight className="h-5 w-5 text-primary" aria-hidden="true" />{rich.relatedTitle}</h2>
           <div className="mt-5 grid gap-3 md:grid-cols-3">
-            <Link href={fpsHref} className="rounded-2xl border bg-background/80 p-5 transition hover:-translate-y-0.5 hover:border-primary"><p className="font-bold">{rich.relatedCards[0].title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{rich.relatedCards[0].body}</p></Link>
-            <Link href={comparisonHref} className="rounded-2xl border bg-background/80 p-5 transition hover:-translate-y-0.5 hover:border-primary"><p className="font-bold">{rich.relatedCards[1].title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{rich.relatedCards[1].body}</p></Link>
-            <Link href={reverseHref} className="rounded-2xl border bg-background/80 p-5 transition hover:-translate-y-0.5 hover:border-primary"><p className="font-bold">{rich.relatedCards[2].title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{rich.relatedCards[2].body}</p></Link>
+            <Link prefetch={false} href={fpsHref} className="rounded-2xl border bg-background/80 p-5 transition hover:-translate-y-0.5 hover:border-primary"><p className="font-bold">{rich.relatedCards[0].title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{rich.relatedCards[0].body}</p></Link>
+            <Link prefetch={false} href={comparisonHref} className="rounded-2xl border bg-background/80 p-5 transition hover:-translate-y-0.5 hover:border-primary"><p className="font-bold">{rich.relatedCards[1].title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{rich.relatedCards[1].body}</p></Link>
+            <Link prefetch={false} href={reverseHref} className="rounded-2xl border bg-background/80 p-5 transition hover:-translate-y-0.5 hover:border-primary"><p className="font-bold">{rich.relatedCards[2].title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{rich.relatedCards[2].body}</p></Link>
           </div>
-          <Link href={methodologyHref} className="mt-5 inline-flex items-center gap-2 font-semibold text-primary hover:underline">{rich.methodologyLink} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link prefetch={false} href={methodologyHref} className="mt-5 inline-flex items-center gap-2 font-semibold text-primary hover:underline">{rich.methodologyLink} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </section>
 
         <div className="border-t pt-6">
-          <Link href={getLocalizedPath(lang, 'can-i-run')} className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">{copy.allGames}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link prefetch={false} href={getLocalizedPath(lang, 'can-i-run')} className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">{copy.allGames}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
       </article>
     </div>

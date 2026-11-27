@@ -17,7 +17,7 @@ export function UpdateBanner({ dict, href }: { dict: any; href: string }) {
           <p className="text-sm text-green-700 dark:text-green-300 m-0">
             {dict.description}
           </p>
-          <Link
+          <Link prefetch={false}
             href={href}
             className="mt-1 inline-flex text-sm font-semibold text-green-800 underline-offset-4 hover:underline dark:text-green-200"
           >

@@ -194,7 +194,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
                 </ul>
 
                 <p className="mt-4">
-                  <Link
+                  <Link prefetch={false}
                     href={getLocalizedPath(lang, 'methodology')}
                     className="font-semibold text-primary hover:underline"
                   >

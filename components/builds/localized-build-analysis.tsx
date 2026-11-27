@@ -32,7 +32,7 @@ export function LocalizedBuildAnalysis({ lang, build }: { lang: Locale; build: P
   return (
     <main className="mx-auto w-full max-w-5xl space-y-8 px-4 py-8">
       <nav aria-label="Breadcrumb" className="text-sm text-gray-600 dark:text-gray-400">
-        <Link href={`/${lang}/builds`} className="inline-flex items-center hover:text-blue-600 hover:underline"><ArrowLeft className="mr-1.5 h-4 w-4" />{copy.sectionTitle}</Link>
+        <Link prefetch={false} href={`/${lang}/builds`} className="inline-flex items-center hover:text-blue-600 hover:underline"><ArrowLeft className="mr-1.5 h-4 w-4" />{copy.sectionTitle}</Link>
       </nav>
 
       <header className="space-y-4 rounded-2xl border border-gray-200 bg-gradient-to-br from-blue-50 via-white to-violet-50 p-6 dark:border-gray-800 dark:from-blue-950/40 dark:via-gray-950 dark:to-violet-950/30 sm:p-8">
@@ -124,8 +124,8 @@ export function LocalizedBuildAnalysis({ lang, build }: { lang: Locale; build: P
         <CardContent className="space-y-3 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
           {copy.interpretation.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           <div className="flex flex-wrap gap-4 pt-1 font-semibold">
-            <Link href={getLocalizedPath(lang, 'methodology')} className="text-indigo-700 hover:underline dark:text-indigo-300">{copy.interpretation.methodologyLink}</Link>
-            <Link href={getLocalizedPath(lang, 'fps-calculator')} className="text-indigo-700 hover:underline dark:text-indigo-300">{copy.interpretation.fpsLink}</Link>
+            <Link prefetch={false} href={getLocalizedPath(lang, 'methodology')} className="text-indigo-700 hover:underline dark:text-indigo-300">{copy.interpretation.methodologyLink}</Link>
+            <Link prefetch={false} href={getLocalizedPath(lang, 'fps-calculator')} className="text-indigo-700 hover:underline dark:text-indigo-300">{copy.interpretation.fpsLink}</Link>
           </div>
         </CardContent>
       </Card>
@@ -134,7 +134,7 @@ export function LocalizedBuildAnalysis({ lang, build }: { lang: Locale; build: P
 
       <BuildDetailRecommendations lang={lang} build={build} />
 
-      <section aria-labelledby="localized-related" className="space-y-4"><h2 id="localized-related" className="text-2xl font-bold">{copy.relatedBuilds}</h2><div className="grid gap-3 md:grid-cols-3">{related.map(candidate => { const analysis = getPopularBuildAnalysis(candidate); return <Link key={candidate.slug} href={`/${lang}/builds/${candidate.slug}`} className="rounded-xl border p-4 transition hover:border-violet-400 hover:shadow-sm"><p className="font-semibold">{analysis.cpu.name} + {analysis.gpu.name}</p><p className="mt-2 inline-flex items-center text-sm text-violet-700 dark:text-violet-300">{copy.openAnalysis}<ArrowRight className="ml-1 h-4 w-4" /></p></Link>; })}</div></section>
+      <section aria-labelledby="localized-related" className="space-y-4"><h2 id="localized-related" className="text-2xl font-bold">{copy.relatedBuilds}</h2><div className="grid gap-3 md:grid-cols-3">{related.map(candidate => { const analysis = getPopularBuildAnalysis(candidate); return <Link prefetch={false} key={candidate.slug} href={`/${lang}/builds/${candidate.slug}`} className="rounded-xl border p-4 transition hover:border-violet-400 hover:shadow-sm"><p className="font-semibold">{analysis.cpu.name} + {analysis.gpu.name}</p><p className="mt-2 inline-flex items-center text-sm text-violet-700 dark:text-violet-300">{copy.openAnalysis}<ArrowRight className="ml-1 h-4 w-4" /></p></Link>; })}</div></section>
     </main>
   );
 }

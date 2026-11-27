@@ -81,7 +81,7 @@ export function FeaturedCalculators({ lang }: { lang: Locale }) {
 
       <div className="grid gap-4 md:grid-cols-2">
         {calculators.map(({ key, href, title, description, icon: Icon, cardClass, iconClass, linkClass }) => (
-          <Link
+          <Link prefetch={false}
             key={key}
             href={href}
             className={`group rounded-xl border p-5 transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${cardClass}`}

@@ -327,9 +327,9 @@ export function BottleneckEnhancements({ cpu, gpu, ram, resolution, lang }: Prop
           <p className="text-xs leading-5 text-muted-foreground">{copy.editorialNotice}</p>
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <span className="font-medium">{copy.dataVersion}: {HARDWARE_DATABASE_UPDATED} · {HARDWARE_SCORE_METHODOLOGY_VERSION}</span>
-            {cpu.officialUrl && <Link className="inline-flex items-center gap-1 text-blue-600 hover:underline" href={cpu.officialUrl} target="_blank" rel="noreferrer">CPU {copy.officialSpecs}<ExternalLink className="h-3.5 w-3.5" /></Link>}
-            {gpu.officialUrl && <Link className="inline-flex items-center gap-1 text-blue-600 hover:underline" href={gpu.officialUrl} target="_blank" rel="noreferrer">GPU {copy.officialSpecs}<ExternalLink className="h-3.5 w-3.5" /></Link>}
-            <Link className="text-blue-600 hover:underline" href={getLocalizedPath(lang, 'methodology')}>{copy.methodology}</Link>
+            {cpu.officialUrl && <Link prefetch={false} className="inline-flex items-center gap-1 text-blue-600 hover:underline" href={cpu.officialUrl} target="_blank" rel="noreferrer">CPU {copy.officialSpecs}<ExternalLink className="h-3.5 w-3.5" /></Link>}
+            {gpu.officialUrl && <Link prefetch={false} className="inline-flex items-center gap-1 text-blue-600 hover:underline" href={gpu.officialUrl} target="_blank" rel="noreferrer">GPU {copy.officialSpecs}<ExternalLink className="h-3.5 w-3.5" /></Link>}
+            <Link prefetch={false} className="text-blue-600 hover:underline" href={getLocalizedPath(lang, 'methodology')}>{copy.methodology}</Link>
           </div>
         </CardContent>
       </Card>
@@ -364,7 +364,7 @@ export function BottleneckEnhancements({ cpu, gpu, ram, resolution, lang }: Prop
               ].map(([label, value]) => <div key={label} className="rounded-lg border bg-muted/30 p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 font-bold">{value}</p></div>)}
             </div>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-3"><p className="max-w-2xl text-xs leading-5 text-muted-foreground">{copy.modelNotice}</p><Button asChild><Link href={fpsHref}>{copy.openFps}<ExternalLink className="ml-2 h-4 w-4" /></Link></Button></div>
+          <div className="flex flex-wrap items-center justify-between gap-3"><p className="max-w-2xl text-xs leading-5 text-muted-foreground">{copy.modelNotice}</p><Button asChild><Link prefetch={false} href={fpsHref}>{copy.openFps}<ExternalLink className="ml-2 h-4 w-4" /></Link></Button></div>
         </CardContent>
       </Card>
 

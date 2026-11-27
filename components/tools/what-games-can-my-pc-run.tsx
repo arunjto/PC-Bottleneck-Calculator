@@ -380,7 +380,7 @@ export function WhatGamesCanMyPCRun({
                     {metadata.speculative && <span className="inline-flex items-center gap-1 rounded-full border border-violet-300 bg-violet-50 px-2.5 py-1 text-violet-900 dark:border-violet-900 dark:bg-violet-950/30 dark:text-violet-200"><Gauge className="h-3.5 w-3.5" aria-hidden="true" />{copy.speculative}</span>}
                   </div>
 
-                  <Link href={detailHref} className="mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-4 text-sm font-semibold text-primary transition hover:bg-primary/10">
+                  <Link prefetch={false} href={detailHref} className="mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-4 text-sm font-semibold text-primary transition hover:bg-primary/10">
                     {copy.detailedEstimate}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </article>

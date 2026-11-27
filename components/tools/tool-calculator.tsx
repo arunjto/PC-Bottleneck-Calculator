@@ -1065,7 +1065,7 @@ export function ToolCalculator({
                 ))}
               </ul>
               <Button asChild variant="outline" className="mt-4 w-full bg-background/80">
-                <Link href={readiness.psuHref}>
+                <Link prefetch={false} href={readiness.psuHref}>
                   {copy.messages.openPsu}
                   <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Link>

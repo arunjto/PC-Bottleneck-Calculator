@@ -112,7 +112,7 @@ export function CalculatorMaintainer({ lang }: { lang: Locale }) {
           </p>
 
           <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link
+            <Link prefetch={false}
               href={getLocalizedPath(lang, 'author')}
               className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline dark:text-blue-300"
             >
@@ -120,7 +120,7 @@ export function CalculatorMaintainer({ lang }: { lang: Locale }) {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <span className="hidden text-slate-300 dark:text-slate-600 sm:inline" aria-hidden="true">•</span>
-            <Link
+            <Link prefetch={false}
               href={getLocalizedPath(lang, 'methodology')}
               className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline dark:text-blue-300"
             >

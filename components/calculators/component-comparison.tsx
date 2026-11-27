@@ -219,7 +219,7 @@ export function ComponentComparison({
         </dl>
         {item.officialUrl && (
           <Button asChild variant="outline" size="sm" className="mt-4 w-full">
-            <Link href={item.officialUrl} target="_blank" rel="noreferrer">
+            <Link prefetch={false} href={item.officialUrl} target="_blank" rel="noreferrer">
               {copy.officialSpecs}<ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>

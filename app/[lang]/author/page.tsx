@@ -93,7 +93,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ lang: L
 
         <nav aria-label={chrome.breadcrumb} className="text-sm text-slate-600 dark:text-slate-400 mb-6">
           <ol className="flex gap-1 items-center">
-            <li><Link href={`/${lang}`} className="hover:underline">{chrome.home}</Link></li>
+            <li><Link prefetch={false} href={`/${lang}`} className="hover:underline">{chrome.home}</Link></li>
             <li aria-hidden="true" className="px-1">›</li>
             <li className="text-slate-900 dark:text-slate-200 font-medium" aria-current="page">{chrome.author}</li>
           </ol>
@@ -147,7 +147,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ lang: L
                   <ul className="space-y-2 list-none pl-0">
                     {recentPosts.map((post) => (
                       <li key={post.slug}>
-                        <Link href={`/${lang}/blog/${post.slug}`} className="text-primary hover:underline font-medium no-underline">
+                        <Link prefetch={false} href={`/${lang}/blog/${post.slug}`} className="text-primary hover:underline font-medium no-underline">
                           {post.title}
                         </Link>
                         {post.date && (
@@ -179,7 +179,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ lang: L
                 >
                   <Instagram className="w-4 h-4" aria-hidden="true" /> Instagram
                 </a>
-                <Link
+                <Link prefetch={false}
                   href={contactPath}
                   className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium border border-border rounded-full hover:border-primary hover:text-primary transition-colors"
                 >

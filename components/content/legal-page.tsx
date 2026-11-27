@@ -32,7 +32,7 @@ export function LegalPage({ lang, copy, pageKey }: LegalPageProps) {
         <nav aria-label={chrome.breadcrumb} className="text-sm text-slate-600 dark:text-slate-400 mb-4">
           <ol className="flex gap-1 items-center">
             <li>
-              <Link href={`/${lang}`} className="hover:underline">{chrome.home}</Link>
+              <Link prefetch={false} href={`/${lang}`} className="hover:underline">{chrome.home}</Link>
             </li>
             <li aria-hidden="true" className="px-1">›</li>
             <li className="text-slate-900 dark:text-slate-200 font-medium" aria-current="page">
@@ -62,7 +62,7 @@ export function LegalPage({ lang, copy, pageKey }: LegalPageProps) {
                   {copy.consent?.afterSection === index && (
                     <p className="leading-7 mt-3">
                       {copy.consent.prefix}
-                      <Link
+                      <Link prefetch={false}
                         href={`${getLocalizedPath(lang, 'privacy')}#preferences`}
                         className="text-primary underline"
                       >
@@ -80,7 +80,7 @@ export function LegalPage({ lang, copy, pageKey }: LegalPageProps) {
                 </h2>
                 <p className="leading-7">
                   {copy.contactPrefix}
-                  <Link href={getLocalizedPath(lang, 'contact')} className="text-primary underline">
+                  <Link prefetch={false} href={getLocalizedPath(lang, 'contact')} className="text-primary underline">
                     {copy.contactLink}
                   </Link>
                   {copy.contactSuffix}

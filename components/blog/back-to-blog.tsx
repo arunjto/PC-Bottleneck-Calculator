@@ -22,7 +22,7 @@ interface BackToBlogProps {
 export default function BackToBlog({ lang = "en" }: BackToBlogProps) {
   const copy = getBlogCopy(lang);
   return (
-    <Link
+    <Link prefetch={false}
       href={`/${lang}/blog`}
       className="
         group inline-flex items-center gap-2

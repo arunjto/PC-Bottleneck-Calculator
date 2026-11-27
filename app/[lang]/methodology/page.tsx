@@ -134,7 +134,7 @@ export default async function MethodologyPage({ params }: { params: Promise<{ la
           </ul>
         </section>
 
-        <Link href={getLocalizedPath(lang, '')} className="inline-flex font-semibold text-primary hover:underline">← {t.back}</Link>
+        <Link prefetch={false} href={getLocalizedPath(lang, '')} className="inline-flex font-semibold text-primary hover:underline">← {t.back}</Link>
       </article>
     </div>
   );

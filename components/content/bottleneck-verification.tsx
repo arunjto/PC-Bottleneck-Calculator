@@ -145,11 +145,11 @@ export function BottleneckVerification({ lang }: { lang: Locale }) {
           {copy.note}
         </p>
         <div className="flex shrink-0 flex-col gap-2 text-sm font-semibold sm:items-end">
-          <Link href={testingGuideHref} className="inline-flex items-center gap-1.5 text-cyan-800 hover:underline dark:text-cyan-300">
+          <Link prefetch={false} href={testingGuideHref} className="inline-flex items-center gap-1.5 text-cyan-800 hover:underline dark:text-cyan-300">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             {copy.guideLink}
           </Link>
-          <Link href={comparisonGuideHref} className="inline-flex items-center gap-1.5 text-cyan-800 hover:underline dark:text-cyan-300">
+          <Link prefetch={false} href={comparisonGuideHref} className="inline-flex items-center gap-1.5 text-cyan-800 hover:underline dark:text-cyan-300">
             {copy.comparisonLink}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

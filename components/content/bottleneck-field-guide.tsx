@@ -98,7 +98,7 @@ export function BottleneckFieldGuide({ lang }: { lang: Locale }) {
         <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
           <strong>{copy.important}</strong> {copy.thresholdNotice}
         </p>
-        <Link href={getToolPath(lang, 'component-comparison')} className="inline-flex items-center gap-1.5 font-semibold text-violet-700 hover:underline dark:text-violet-300">
+        <Link prefetch={false} href={getToolPath(lang, 'component-comparison')} className="inline-flex items-center gap-1.5 font-semibold text-violet-700 hover:underline dark:text-violet-300">
           {comparisonTool.title}<ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </section>
@@ -156,7 +156,7 @@ export function BottleneckFieldGuide({ lang }: { lang: Locale }) {
             </tbody>
           </table>
         </div>
-        <Link href={testingGuide} className="inline-flex items-center gap-1.5 font-semibold text-cyan-800 hover:underline dark:text-cyan-300">
+        <Link prefetch={false} href={testingGuide} className="inline-flex items-center gap-1.5 font-semibold text-cyan-800 hover:underline dark:text-cyan-300">
           {copy.testingLink} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </section>
@@ -175,7 +175,7 @@ export function BottleneckFieldGuide({ lang }: { lang: Locale }) {
               <CardContent className="space-y-3 text-sm leading-6">
                 <p><strong>{copy.situation}</strong> {example.setup}</p>
                 <p className="text-muted-foreground"><strong className="text-foreground">{copy.whatMatters}</strong> {example.lesson}</p>
-                <Link href={exampleResources[index].href} className="inline-flex items-center gap-1.5 font-semibold text-emerald-800 hover:underline dark:text-emerald-300">
+                <Link prefetch={false} href={exampleResources[index].href} className="inline-flex items-center gap-1.5 font-semibold text-emerald-800 hover:underline dark:text-emerald-300">
                   {exampleResources[index].label}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </CardContent>
@@ -200,7 +200,7 @@ export function BottleneckFieldGuide({ lang }: { lang: Locale }) {
             </li>
           ))}
         </ol>
-        <Link href={getToolPath(lang, 'pc-upgrade-priority-calculator')} className="inline-flex items-center gap-1.5 font-semibold text-orange-700 hover:underline dark:text-orange-300">
+        <Link prefetch={false} href={getToolPath(lang, 'pc-upgrade-priority-calculator')} className="inline-flex items-center gap-1.5 font-semibold text-orange-700 hover:underline dark:text-orange-300">
           {upgradePriorityTool.title}<ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </section>
@@ -212,9 +212,9 @@ export function BottleneckFieldGuide({ lang }: { lang: Locale }) {
             <h3 id="limits-title" className="text-2xl font-bold">{copy.limitsTitle}</h3>
             <p className="mt-3 leading-7 text-muted-foreground">{copy.limitsBody}</p>
             <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
-              <Link href={getLocalizedPath(lang, 'methodology')} className="inline-flex items-center gap-1.5 text-blue-700 hover:underline dark:text-blue-300">{copy.methodologyLink} <ArrowRight className="h-4 w-4" /></Link>
-              <Link href={getLocalizedPath(lang, 'fps-calculator')} className="inline-flex items-center gap-1.5 text-violet-700 hover:underline dark:text-violet-300"><Cpu className="h-4 w-4" />{copy.fpsLink}</Link>
-              <Link href={getLocalizedPath(lang, 'psu-calculator')} className="inline-flex items-center gap-1.5 text-emerald-700 hover:underline dark:text-emerald-300"><Settings2 className="h-4 w-4" />{copy.psuLink}</Link>
+              <Link prefetch={false} href={getLocalizedPath(lang, 'methodology')} className="inline-flex items-center gap-1.5 text-blue-700 hover:underline dark:text-blue-300">{copy.methodologyLink} <ArrowRight className="h-4 w-4" /></Link>
+              <Link prefetch={false} href={getLocalizedPath(lang, 'fps-calculator')} className="inline-flex items-center gap-1.5 text-violet-700 hover:underline dark:text-violet-300"><Cpu className="h-4 w-4" />{copy.fpsLink}</Link>
+              <Link prefetch={false} href={getLocalizedPath(lang, 'psu-calculator')} className="inline-flex items-center gap-1.5 text-emerald-700 hover:underline dark:text-emerald-300"><Settings2 className="h-4 w-4" />{copy.psuLink}</Link>
             </div>
           </div>
         </div>

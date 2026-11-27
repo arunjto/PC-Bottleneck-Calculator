@@ -52,7 +52,7 @@ export default async function BuildsHubPage({ params }: { params: Promise<{ lang
       <JsonLd data={schema} />
       <div className="mx-auto max-w-5xl space-y-10">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <Link href={getLocalizedPath(lang, '')} className="hover:text-primary hover:underline">{copy.home}</Link>
+          <Link prefetch={false} href={getLocalizedPath(lang, '')} className="hover:text-primary hover:underline">{copy.home}</Link>
           <span className="mx-2" aria-hidden="true">/</span><span aria-current="page">{copy.buildsTitle}</span>
         </nav>
         <header className="mx-auto max-w-3xl space-y-4 text-center">
@@ -67,7 +67,7 @@ export default async function BuildsHubPage({ params }: { params: Promise<{ lang
           <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">{copy.nextStepIntro}</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {nextSteps.map(({ href, label, icon: Icon }) => (
-              <Link key={href} href={href} className="group flex items-center justify-between rounded-xl border bg-background p-4 font-semibold transition hover:border-primary">
+              <Link prefetch={false} key={href} href={href} className="group flex items-center justify-between rounded-xl border bg-background p-4 font-semibold transition hover:border-primary">
                 <span className="flex items-center gap-2"><Icon className="h-5 w-5 text-primary" aria-hidden="true" />{label}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>

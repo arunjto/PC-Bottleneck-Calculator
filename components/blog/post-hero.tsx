@@ -82,7 +82,7 @@ export default function PostHero({ post, lang = "en" }: PostHeroProps) {
           >
             <User className="h-4 w-4 text-muted-foreground" />
           </div>
-          <Link
+          <Link prefetch={false}
             href={getLocalizedPath(lang as Locale, 'author')}
             rel="author"
             className="font-medium text-foreground hover:underline"

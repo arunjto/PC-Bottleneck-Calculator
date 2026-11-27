@@ -1738,7 +1738,7 @@ export function EnhancedFPSCalculator({
               </div>
 
               <div className="grid gap-3 md:grid-cols-3">
-                <Link
+                <Link prefetch={false}
                   href={cpuUpgradeToolUrl}
                   className="group rounded-xl border border-blue-200 bg-blue-50/70 p-4 transition hover:border-blue-500 hover:shadow-sm dark:border-blue-900 dark:bg-blue-950/25"
                 >
@@ -1752,7 +1752,7 @@ export function EnhancedFPSCalculator({
                   </span>
                 </Link>
 
-                <Link
+                <Link prefetch={false}
                   href={gpuUpgradeToolUrl}
                   className="group rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 transition hover:border-emerald-500 hover:shadow-sm dark:border-emerald-900 dark:bg-emerald-950/25"
                 >
@@ -1766,7 +1766,7 @@ export function EnhancedFPSCalculator({
                   </span>
                 </Link>
 
-                <Link
+                <Link prefetch={false}
                   href={priorityToolUrl}
                   className="group rounded-xl border border-amber-200 bg-amber-50/70 p-4 transition hover:border-amber-500 hover:shadow-sm dark:border-amber-900 dark:bg-amber-950/25"
                 >
@@ -1978,7 +1978,7 @@ export function EnhancedFPSCalculator({
               <p className="rounded-lg border border-dashed border-indigo-300 bg-indigo-50/60 p-4 text-sm leading-6 text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/20 dark:text-indigo-100">
                 {breakdownCopy.final_note.replace('{fps}', String(fpsEstimate.average))}
               </p>
-              <Link
+              <Link prefetch={false}
                 href={vramToolHref}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
               >
@@ -2015,7 +2015,7 @@ export function EnhancedFPSCalculator({
                   </ul>
                 </div>
               )}
-              <Link
+              <Link prefetch={false}
                 href={getLocalizedPath(lang as Locale, 'methodology')}
                 className="fps-print-hide inline-flex font-medium text-blue-700 underline-offset-4 hover:underline dark:text-blue-300"
               >

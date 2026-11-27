@@ -119,11 +119,11 @@ export function ConsentController({ lang, measurementId }: ConsentControllerProp
               </div>
               <p className="text-sm leading-6 text-muted-foreground">
                 {copy.bannerDescription}{' '}
-                <Link className="underline underline-offset-2 hover:text-foreground" href={getLocalizedPath(lang, 'privacy')}>
+                <Link prefetch={false} className="underline underline-offset-2 hover:text-foreground" href={getLocalizedPath(lang, 'privacy')}>
                   {copy.privacyPolicy}
                 </Link>{' '}
                 ·{' '}
-                <Link className="underline underline-offset-2 hover:text-foreground" href={getLocalizedPath(lang, 'cookie-policy')}>
+                <Link prefetch={false} className="underline underline-offset-2 hover:text-foreground" href={getLocalizedPath(lang, 'cookie-policy')}>
                   {copy.cookiePolicy}
                 </Link>
               </p>

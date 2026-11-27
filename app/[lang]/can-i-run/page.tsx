@@ -116,7 +116,7 @@ export default async function CanIRunHubPage({ params }: { params: Promise<{ lan
                 { icon: ShieldCheck, title: 'Can I run one specific game?', body: 'Search below for a reviewed requirements guide or a supported modelling profile.', href: '#reviewed-games', cta: 'Search games' },
                 { icon: Gauge, title: 'How many FPS could I get?', body: 'Use the full FPS calculator when you already know the exact CPU, GPU, settings and display target.', href: getLocalizedPath(lang, 'fps-calculator'), cta: 'Open FPS calculator' },
                 { icon: Cpu, title: 'What games can my PC run?', body: 'Start with your hardware and compare it across the supported game library in one result.', href: getLocalizedPath(lang, 'tools/what-games-can-my-pc-run'), cta: 'Use reverse finder' },
-              ].map((item) => <article key={item.title} className="flex flex-col rounded-2xl border bg-card p-6 shadow-sm"><item.icon className="h-7 w-7 text-primary" aria-hidden="true" /><h3 className="mt-4 text-xl font-bold">{item.title}</h3><p className="mt-2 flex-1 leading-7 text-muted-foreground">{item.body}</p><Link href={item.href} className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline">{item.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article>)}
+              ].map((item) => <article key={item.title} className="flex flex-col rounded-2xl border bg-card p-6 shadow-sm"><item.icon className="h-7 w-7 text-primary" aria-hidden="true" /><h3 className="mt-4 text-xl font-bold">{item.title}</h3><p className="mt-2 flex-1 leading-7 text-muted-foreground">{item.body}</p><Link prefetch={false} href={item.href} className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline">{item.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article>)}
             </div>
           </section>
         )}
@@ -178,7 +178,7 @@ export default async function CanIRunHubPage({ params }: { params: Promise<{ lan
             <h2 className="flex items-center gap-2 text-2xl font-bold"><SearchCheck className="h-6 w-6 text-blue-600" aria-hidden="true" />{copy.reverseTitle}</h2>
             <p className="mt-2 leading-7 text-muted-foreground">{copy.reverseDescription}</p>
           </div>
-          <Link href={getLocalizedPath(lang, 'tools/what-games-can-my-pc-run')} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 font-semibold text-white hover:bg-blue-800">
+          <Link prefetch={false} href={getLocalizedPath(lang, 'tools/what-games-can-my-pc-run')} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 font-semibold text-white hover:bg-blue-800">
             {copy.reverseCta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </section>

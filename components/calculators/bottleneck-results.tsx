@@ -722,13 +722,13 @@ export function BottleneckResults({ results, onReset }: BottleneckResultsProps) 
               Calculate Again
             </Button>
             <Button asChild variant="default">
-              <Link href="/fps-calculator" className="flex items-center gap-2">
+              <Link prefetch={false} href="/fps-calculator" className="flex items-center gap-2">
                 <Gamepad2 className="h-4 w-4" />
                 Check FPS Performance
               </Link>
             </Button>
             <Button asChild variant="secondary">
-              <Link href="/psu-calculator" className="flex items-center gap-2">
+              <Link prefetch={false} href="/psu-calculator" className="flex items-center gap-2">
                 <Zap className="h-4 w-4" />
                 Calculate PSU Needs
               </Link>
@@ -781,7 +781,7 @@ function ComponentCard({ title, name, imageUrl, fallbackImage, searchTerm, searc
             ${price.toLocaleString()}
           </p>
         )}
-        <Link
+        <Link prefetch={false}
           href={`${searchUrl}${encodeURIComponent(searchTerm)}`}
           target="_blank"
           rel="noopener noreferrer"

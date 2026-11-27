@@ -314,7 +314,7 @@ export default function FpsCalculatorClient({ dict, lang }: { dict: any; lang: L
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:items-end">
-              <Link href={gameFinderHref} className="inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-indigo-300 bg-indigo-50 px-3 text-sm font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-200 dark:hover:bg-indigo-950/70">
+              <Link prefetch={false} href={gameFinderHref} className="inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-indigo-300 bg-indigo-50 px-3 text-sm font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-200 dark:hover:bg-indigo-950/70">
                 <Gamepad2 className="h-4 w-4" aria-hidden="true" />
                 {GAME_FINDER_CTA[lang]}
               </Link>

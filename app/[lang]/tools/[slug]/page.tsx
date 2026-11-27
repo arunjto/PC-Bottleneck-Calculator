@@ -202,10 +202,10 @@ function VramEducationSection({ lang }: { lang: Locale }) {
         </ol>
       </div>
       <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-        <Link href="/en/blog/how-much-vram-do-you-need-for-gaming" className="text-primary hover:underline">
+        <Link prefetch={false} href="/en/blog/how-much-vram-do-you-need-for-gaming" className="text-primary hover:underline">
           {copy.guideLink}<span aria-hidden="true"> →</span>
         </Link>
-        <Link href={getLocalizedPath(lang, 'fps-calculator')} className="text-primary hover:underline">
+        <Link prefetch={false} href={getLocalizedPath(lang, 'fps-calculator')} className="text-primary hover:underline">
           {copy.fpsLink}<span aria-hidden="true"> →</span>
         </Link>
       </div>
@@ -284,9 +284,9 @@ export default async function ToolPage({
       <article className="mx-auto max-w-6xl space-y-10">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href={getLocalizedPath(lang, '')} className="hover:text-primary hover:underline">{copy.home}</Link></li>
+            <li><Link prefetch={false} href={getLocalizedPath(lang, '')} className="hover:text-primary hover:underline">{copy.home}</Link></li>
             <li aria-hidden="true">/</li>
-            <li><Link href={toolsPath} className="hover:text-primary hover:underline">{copy.tools}</Link></li>
+            <li><Link prefetch={false} href={toolsPath} className="hover:text-primary hover:underline">{copy.tools}</Link></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="font-medium text-foreground">{content.title}</li>
           </ol>
@@ -353,7 +353,7 @@ export default async function ToolPage({
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             <span className="text-muted-foreground">{copy.reviewed}</span>
-            <Link href={getLocalizedPath(lang, 'methodology')} className="font-semibold text-primary hover:underline">
+            <Link prefetch={false} href={getLocalizedPath(lang, 'methodology')} className="font-semibold text-primary hover:underline">
               {copy.methodology}<span aria-hidden="true"> →</span>
             </Link>
           </div>
@@ -367,11 +367,11 @@ export default async function ToolPage({
               <h2 id="related-tools-title" className="text-3xl font-semibold">{copy.relatedTools}</h2>
               <p className="mt-2 text-muted-foreground">{copy.relatedDescription}</p>
             </div>
-            <Link href={toolsPath} className="font-semibold text-primary hover:underline">{copy.viewAllTools}</Link>
+            <Link prefetch={false} href={toolsPath} className="font-semibold text-primary hover:underline">{copy.viewAllTools}</Link>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {related.map((item) => (
-              <Link key={item.slug} href={item.href} className="group rounded-2xl border bg-card p-5 transition hover:border-primary/50 hover:shadow-sm">
+              <Link prefetch={false} key={item.slug} href={item.href} className="group rounded-2xl border bg-card p-5 transition hover:border-primary/50 hover:shadow-sm">
                 <h3 className="font-semibold group-hover:text-primary">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
