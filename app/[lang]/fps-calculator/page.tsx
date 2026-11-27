@@ -113,7 +113,15 @@ export default async function FpsCalculatorPage({ params }: { params: Promise<{ 
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">{dict.fps.subtitle}</p>
         </header>
         <div id="fps-calculator" className="scroll-mt-20">
-          <FpsCalculatorClient dict={dict} lang={lang} />
+          <FpsCalculatorClient
+            dict={{
+              fps_calculator: dict.fps_calculator,
+              results: dict.results,
+              fps_compare: dict.fps_compare,
+              other_games: dict.other_games,
+            }}
+            lang={lang}
+          />
         </div>
         <div className="mx-auto mt-8 max-w-4xl">
           <FpsRangeGuide lang={lang} />

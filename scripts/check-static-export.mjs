@@ -57,6 +57,16 @@ for (const [locale, localeTranslations] of Object.entries(translations)) {
     if (!fs.existsSync(htmlPath(route))) failures.push(`Missing exported route: ${route}`);
   }
 
+  const fpsFile = htmlPath(`/${locale}/fps-calculator`);
+  if (fs.existsSync(fpsFile)) {
+    const fpsHtml = fs.readFileSync(fpsFile, 'utf8');
+    for (const field of ['cpu', 'gpu', 'game']) {
+      if (!fpsHtml.includes(`id="fps-${field}-select"`)) {
+        failures.push(`Missing ${field} selector in initial FPS HTML: ${locale}`);
+      }
+    }
+  }
+
   for (const canonicalPath of Object.keys(localeTranslations)) {
     const route = `/${locale}/${canonicalPath}`;
     if (!fs.existsSync(htmlPath(route))) failures.push(`Missing exported route: ${route}`);
