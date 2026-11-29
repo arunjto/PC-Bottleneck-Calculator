@@ -4,6 +4,7 @@ export type SiteChromeCopy = {
   home: string;
   tools: string;
   canIRun: string;
+  builds: string;
   fpsCalculator: string;
   psuCalculator: string;
   blog: string;
@@ -35,6 +36,7 @@ const SITE_CHROME_COPY: Record<Locale, SiteChromeCopy> = {
     home: 'Home',
     tools: 'Tools',
     canIRun: 'Can I Run It?',
+    builds: 'PC Builds',
     fpsCalculator: 'FPS Calculator',
     psuCalculator: 'PSU Calculator',
     blog: 'Blog',
@@ -64,6 +66,7 @@ const SITE_CHROME_COPY: Record<Locale, SiteChromeCopy> = {
     home: 'Home',
     tools: 'Strumenti',
     canIRun: 'Posso eseguirlo?',
+    builds: 'Build PC',
     fpsCalculator: 'Calcolatore FPS',
     psuCalculator: 'Calcolatore PSU',
     blog: 'Blog',
@@ -93,6 +96,7 @@ const SITE_CHROME_COPY: Record<Locale, SiteChromeCopy> = {
     home: 'Accueil',
     tools: 'Outils',
     canIRun: 'Puis-je le lancer ?',
+    builds: 'Configurations PC',
     fpsCalculator: 'Calculateur FPS',
     psuCalculator: "Calculateur d’alimentation",
     blog: 'Blog',
@@ -122,6 +126,7 @@ const SITE_CHROME_COPY: Record<Locale, SiteChromeCopy> = {
     home: 'Startseite',
     tools: 'Werkzeuge',
     canIRun: 'Kann ich es spielen?',
+    builds: 'PC-Builds',
     fpsCalculator: 'FPS-Rechner',
     psuCalculator: 'Netzteil-Rechner',
     blog: 'Blog',
@@ -151,6 +156,7 @@ const SITE_CHROME_COPY: Record<Locale, SiteChromeCopy> = {
     home: 'Inicio',
     tools: 'Herramientas',
     canIRun: '¿Puedo ejecutarlo?',
+    builds: 'Configuraciones de PC',
     fpsCalculator: 'Calculadora FPS',
     psuCalculator: 'Calculadora de PSU',
     blog: 'Blog',
@@ -180,6 +186,7 @@ const SITE_CHROME_COPY: Record<Locale, SiteChromeCopy> = {
     home: 'Главная',
     tools: 'Инструменты',
     canIRun: 'Потянет ли мой ПК?',
+    builds: 'Сборки ПК',
     fpsCalculator: 'Калькулятор FPS',
     psuCalculator: 'Калькулятор блока питания',
     blog: 'Блог',

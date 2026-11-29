@@ -14,6 +14,7 @@ import {
   Instagram,
   Wrench,
   Gamepad2,
+  Cpu,
 } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/path-translations';
 import { Locale } from '@/i18n-config';
@@ -27,6 +28,7 @@ export function Footer({ lang }: { dict?: unknown; lang: string }) {
     { href: `/${lang}`, label: t.home, icon: Home },
     { href: getLocalizedPath(locale, 'tools'), label: t.tools, icon: Wrench },
     { href: getLocalizedPath(locale, 'can-i-run'), label: t.canIRun, icon: Gamepad2 },
+    { href: `/${lang}/builds`, label: t.builds, icon: Cpu },
     { href: `/${lang}/blog`, label: t.blog, icon: BookOpen },
     { href: getLocalizedPath(locale, 'about'), label: t.about, icon: Info },
     { href: getLocalizedPath(locale, 'methodology'), label: t.methodology, icon: FlaskConical },

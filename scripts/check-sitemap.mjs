@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+
+const { getBlogLastmods } = createRequire(import.meta.url)('../lib/blog-lastmod.cjs');
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemapPath = path.join(projectRoot, 'public', 'sitemap-0.xml');
@@ -43,6 +46,10 @@ for (const [locale, localePaths] of Object.entries(translations)) {
   for (const slug of policy.popularBuildSlugs) {
     expectedDatedUrls.set(`${siteUrl}/${locale}/builds/${slug}`, policy.popularBuildsUpdated);
   }
+}
+// Blog posts carry the `updated`/`date` from their own frontmatter.
+for (const [route, updateDate] of getBlogLastmods(projectRoot)) {
+  expectedDatedUrls.set(`${siteUrl}${route}`, updateDate);
 }
 
 const missingBuildListings = requiredBuildListingUrls.filter((url) => !uniqueLocations.has(url));
