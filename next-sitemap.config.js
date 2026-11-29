@@ -1,7 +1,9 @@
 const publicPaths = require('./lib/path-translations.json');
 const indexingPolicy = require('./lib/indexing-policy.json');
+const { getBlogLastmods } = require('./lib/blog-lastmod.cjs');
 
 const priorityToolSlugs = new Set(indexingPolicy.priorityToolSlugs);
+const blogLastmods = getBlogLastmods(__dirname);
 
 function toPublicPath(route) {
   const match = route.match(/^\/([a-z]{2})(?:\/(.+))?$/);
@@ -13,6 +15,8 @@ function toPublicPath(route) {
 }
 
 function getSignificantLastmod(route) {
+  if (blogLastmods.has(route)) return blogLastmods.get(route);
+
   const match = route.match(/^\/[a-z]{2}\/(.+)$/);
   const canonicalPath = match?.[1];
   if (!canonicalPath) return undefined;

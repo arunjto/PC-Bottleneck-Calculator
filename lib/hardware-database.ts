@@ -2380,7 +2380,7 @@ export const modernGames: Game[] = [
   },
   {
     id: 'spider-man-2',
-    name: 'Marvelâ€™s Spider-Man 2',
+    name: 'Marvel’s Spider-Man 2',
     releaseYear: 2023,
     category: 'AAA',
     cpuDemand: 'High',
