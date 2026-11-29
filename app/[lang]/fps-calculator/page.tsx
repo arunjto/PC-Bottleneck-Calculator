@@ -15,6 +15,17 @@ import { getLocalizedPath } from "@/lib/path-translations";
 import { createBreadcrumbSchema, createFaqSchema, createSchemaGraph, createWebApplicationSchema, createWebPageSchema, SITE_URL } from "@/lib/structured-data";
 import { BookOpen, Calculator, ChevronDown, CircleHelp, Cpu, Gamepad2 } from "lucide-react";
 
+// Always-rendered link to the multi-game checker, so it is present in the static HTML
+// (the in-calculator link only appears after a result is calculated).
+const GAME_FINDER_PROMPT: Record<Locale, { lead: string; link: string }> = {
+  en: { lead: 'Want to check more than one game?', link: 'See which games your PC can run' },
+  it: { lead: 'Vuoi controllare più di un gioco?', link: 'Scopri quali giochi può eseguire il tuo PC' },
+  fr: { lead: 'Vous voulez vérifier plusieurs jeux ?', link: 'Voir quels jeux votre PC peut faire tourner' },
+  de: { lead: 'Mehr als ein Spiel prüfen?', link: 'Sieh nach, welche Spiele dein PC schafft' },
+  es: { lead: '¿Quieres comprobar más de un juego?', link: 'Mira qué juegos puede ejecutar tu PC' },
+  ru: { lead: 'Хотите проверить сразу несколько игр?', link: 'Узнайте, какие игры потянет ваш компьютер' },
+};
+
 type Cs2SpotlightCopy = {
   eyebrow: string;
   title: string;
@@ -33,11 +44,15 @@ export async function generateMetadata({
 }) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
-  const title = dict.fps.title;
+  // Search snippet copy can differ from the on-page H1/subtitle; locales without
+  // dedicated meta keys keep using the H1 and subtitle.
+  const fpsCopy = dict.fps as typeof dict.fps & { meta_title?: string; meta_description?: string };
+  const title = fpsCopy.meta_title ?? dict.fps.title;
+  const description = fpsCopy.meta_description ?? dict.fps.subtitle;
   const pageUrl = constructMetadataAlternates(lang, '/fps-calculator').canonical;
   return {
     title,
-    description: dict.fps.subtitle,
+    description,
     keywords: [
       "FPS calculator",
       "FPS estimator",
@@ -51,7 +66,7 @@ export async function generateMetadata({
 
     openGraph: {
       title,
-      description: dict.fps.subtitle,
+      description,
       url: pageUrl,
       images: [
         {
@@ -67,7 +82,7 @@ export async function generateMetadata({
     twitter: {
       card: 'summary_large_image',
       title,
-      description: dict.fps.subtitle,
+      description,
       images: [
         {
           url: 'https://www.pcbuildcheck.com/og-image-fps.png',
@@ -115,6 +130,17 @@ export default async function FpsCalculatorPage({ params }: { params: Promise<{ 
         <div id="fps-calculator" className="scroll-mt-20">
           <FpsCalculatorClient dict={dict} lang={lang} />
         </div>
+        <p className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-muted-foreground">
+          <Gamepad2 className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+          <span>{GAME_FINDER_PROMPT[lang].lead}</span>
+          <Link
+            prefetch={false}
+            href={getLocalizedPath(lang, 'tools/what-games-can-my-pc-run')}
+            className="font-semibold text-indigo-700 underline underline-offset-4 hover:text-indigo-800 dark:text-indigo-300 dark:hover:text-indigo-200"
+          >
+            {GAME_FINDER_PROMPT[lang].link}
+          </Link>
+        </p>
         <div className="mx-auto mt-8 max-w-4xl">
           <FpsRangeGuide lang={lang} />
         </div>

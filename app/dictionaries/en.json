@@ -194,6 +194,8 @@
     "fps": {
         "title": "How Many FPS Can My PC Run? Free Calculator & Bottleneck Tool",
         "subtitle": "Estimate your average Frames Per Second (FPS) in popular games.",
+        "meta_title": "FPS Calculator – How Many FPS Can My PC Run? (Free, 2026)",
+        "meta_description": "Free FPS calculator: choose your CPU, GPU and resolution to estimate FPS in 30+ popular PC games, with DLSS/FSR upscaling. Runs in your browser, no download.",
         "faq_title": "Frequently Asked Questions",
         "faq_subtitle": "Quick answers to common questions about estimating FPS and gaming performance.",
         "faqs": [
