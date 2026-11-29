@@ -40,6 +40,7 @@ module.exports = {
   sitemapSize: 5000,
   autoLastmod: false,
   exclude: [
+    '/api/*',
     '*/thank-you',
     '*/blog/category/*',
     '*/blog/tag/*',
