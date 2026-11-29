@@ -5,6 +5,7 @@ import {
   type GameGuideDefinition,
   type GameGuideSlug,
 } from '@/lib/game-guides';
+import { getLocalizedGameFocus, localizeRequirementText } from '@/lib/game-guide-content';
 
 export { GAME_GUIDE_SLUGS, isGameGuideSlug } from '@/lib/game-guides';
 export type { GameGuideSlug } from '@/lib/game-guides';
@@ -256,7 +257,7 @@ function createLocalizedGenericCopy(locale: Locale, guide: GameGuideDefinition):
   const n = guide.name;
   const p = guide.publisher;
   const ram = guide.minimum.ram;
-  const storage = guide.minimum.storage;
+  const storage = localizeRequirementText(locale, guide.minimum.storage);
 
   const common = {
     ...base,
@@ -337,7 +338,15 @@ export function getCanIRunHubCopy(locale: Locale): HubCopy {
 
 export function getGameGuideCopy(locale: Locale, slug: GameGuideSlug): GameCopy {
   if (slug === 'cyberpunk-2077') return { ...EN_GAME, ...(GAME_OVERRIDES[locale] ?? {}), ...(GAME_DETAIL_OVERRIDES[locale] ?? {}) };
-  return createLocalizedGenericCopy(locale, getGameGuideDefinition(slug));
+  const copy = createLocalizedGenericCopy(locale, getGameGuideDefinition(slug));
+  const focus = getLocalizedGameFocus(locale, slug);
+  if (!focus) return copy;
+  // Insert the game-specific sentence after the opening sentence of the shared quick answer.
+  const breakAt = copy.quickAnswer.indexOf('. ');
+  const quickAnswer = breakAt === -1
+    ? `${copy.quickAnswer} ${focus}`
+    : `${copy.quickAnswer.slice(0, breakAt + 1)} ${focus}${copy.quickAnswer.slice(breakAt + 1)}`;
+  return { ...copy, quickAnswer };
 }
 
 export function getGuideCards(locale: Locale): GuideCard[] {

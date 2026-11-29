@@ -1,6 +1,7 @@
 import { Gauge, Settings2, Wrench, Zap } from 'lucide-react';
 import type { Locale } from '@/i18n-config';
 import type { GameGuideDefinition, GameGuideSlug } from '@/lib/game-guides';
+import { getLocalizedGameProfileText, localizeRequirementText } from '@/lib/game-guide-content';
 
 type Pressure = 'CPU' | 'GPU' | 'VRAM' | 'Storage';
 type Profile = { levers: Array<{ name: string; pressure: Pressure }>; model: string; test: string; fix: string; upgrade: string };
@@ -26,10 +27,10 @@ const PROFILES: Record<GameGuideSlug, Profile> = {
 const PRESSURE_STYLE: Record<Pressure, string> = { CPU: 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100', GPU: 'border-blue-300 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-100', VRAM: 'border-violet-300 bg-violet-50 text-violet-900 dark:border-violet-800 dark:bg-violet-950/40 dark:text-violet-100', Storage: 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100' };
 
 export function GameDecisionGuide({ lang, guide }: { lang: Locale; guide: GameGuideDefinition }) {
-  const ui = UI[lang]; const profile = PROFILES[guide.slug];
+  const ui = UI[lang]; const profile = { ...PROFILES[guide.slug], ...(getLocalizedGameProfileText(lang, guide.slug) ?? {}) };
   const rows = [
-    { stage: ui.minimum, evidence: guide.minimum.target, decision: ui.minimumAction },
-    { stage: ui.recommended, evidence: guide.recommended?.target ?? ui.unavailable, decision: ui.recommendedAction },
+    { stage: ui.minimum, evidence: localizeRequirementText(lang, guide.minimum.target), decision: ui.minimumAction },
+    { stage: ui.recommended, evidence: guide.recommended ? localizeRequirementText(lang, guide.recommended.target) : ui.unavailable, decision: ui.recommendedAction },
     { stage: ui.model, evidence: profile.model, decision: profile.fix },
     { stage: ui.device, evidence: profile.test, decision: profile.upgrade },
   ];

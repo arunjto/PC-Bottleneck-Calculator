@@ -21,17 +21,9 @@ import { createBreadcrumbSchema, createFaqSchema, createSchemaGraph, createWebPa
 import { getSiteChromeCopy } from '@/lib/site-i18n';
 import { GameDetailRecommendations } from '@/components/content/detail-recommendations';
 import { GameDecisionGuide } from '@/components/content/game-decision-guide';
+import { getLocalizedGameInsight as getTranslatedGameInsight, localizeRequirementText, type GameInsight } from '@/lib/game-guide-content';
 
 type PageParams = { lang: Locale; slug: string };
-
-type GameInsight = {
-  positioning: string;
-  cpuNote: string;
-  gpuNote: string;
-  memoryNote: string;
-  testScene: string;
-  upgradeNote: string;
-};
 
 const GAME_INSIGHTS: Record<GameGuideSlug, GameInsight> = {
   'cyberpunk-2077': {
@@ -124,7 +116,9 @@ function RequirementCard({
   title,
   requirements,
   labels,
+  lang,
 }: {
+  lang: Locale;
   title: string;
   requirements: RequirementValues;
   labels: ReturnType<typeof getGameGuideCopy>['requirementLabels'];
@@ -140,7 +134,7 @@ function RequirementCard({
         {rows.map(([key, label]) => (
           <div key={key} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:gap-4">
             <dt className="text-sm font-semibold">{label}</dt>
-            <dd className="text-sm leading-6 text-muted-foreground">{requirements[key]}</dd>
+            <dd className="text-sm leading-6 text-muted-foreground">{localizeRequirementText(lang, requirements[key])}</dd>
           </div>
         ))}
       </dl>
@@ -165,18 +159,6 @@ function localizeDemandValue(locale: Locale, value: string | undefined) {
     de: { Low: 'Niedrig', Medium: 'Mittel', High: 'Hoch', Extreme: 'Extrem' },
     es: { Low: 'Bajo', Medium: 'Medio', High: 'Alto', Extreme: 'Extremo' },
     ru: { Low: 'Низкая', Medium: 'Средняя', High: 'Высокая', Extreme: 'Экстремальная' },
-  };
-  return translations[locale][value] ?? value;
-}
-
-function localizeTargetValue(locale: Locale, value: string) {
-  if (locale === 'en') return value;
-  const translations: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
-    it: { 'Official minimum tier': 'Livello minimo ufficiale', 'Official recommended tier': 'Livello consigliato ufficiale', 'Official Windows minimum tier': 'Livello minimo Windows ufficiale' },
-    fr: { 'Official minimum tier': 'Palier minimal officiel', 'Official recommended tier': 'Palier recommandé officiel', 'Official Windows minimum tier': 'Palier Windows minimal officiel' },
-    de: { 'Official minimum tier': 'Offizielle Mindeststufe', 'Official recommended tier': 'Offizielle empfohlene Stufe', 'Official Windows minimum tier': 'Offizielle Windows-Mindeststufe' },
-    es: { 'Official minimum tier': 'Nivel mínimo oficial', 'Official recommended tier': 'Nivel recomendado oficial', 'Official Windows minimum tier': 'Nivel mínimo oficial de Windows' },
-    ru: { 'Official minimum tier': 'Официальный минимальный уровень', 'Official recommended tier': 'Официальный рекомендуемый уровень', 'Official Windows minimum tier': 'Официальный минимальный уровень Windows' },
   };
   return translations[locale][value] ?? value;
 }
@@ -279,22 +261,12 @@ const RICH_PAGE_COPY: Record<Locale, RichPageCopy> = {
   },
 };
 
-const LOCALIZED_INSIGHT_TEXT: Record<Exclude<Locale, 'en'>, Omit<GameInsight, 'positioning'> & { positioningPrefix: string }> = {
-  it: { positioningPrefix: 'Ogni gioco ha un profilo di carico diverso. Questa guida separa requisiti ufficiali e pianificazione FPS per', cpuNote: 'Scene affollate, streaming e obiettivi ad alto refresh possono evidenziare il limite della CPU prima del previsto.', gpuNote: 'Risoluzione ed effetti visivi pesanti aumentano il carico su GPU e VRAM; l’upscaling è uno strumento di regolazione.', memoryNote: 'Il requisito RAM ufficiale è il punto di partenza. Lascia margine per Windows, patch e applicazioni in background.', testScene: 'Ripeti la stessa scena impegnativa con risoluzione, preset e limite FPS identici.', upgradeNote: 'Aggiorna solo dopo aver verificato quale componente limita davvero frame time e 1% low.' },
-  fr: { positioningPrefix: 'Chaque jeu a un profil de charge différent. Ce guide sépare les exigences officielles et la planification FPS pour', cpuNote: 'Les scènes chargées, le streaming et une cible haute fréquence peuvent révéler plus tôt une limite CPU.', gpuNote: 'Résolution et effets lourds augmentent la charge GPU et VRAM; l’upscaling est un réglage utile.', memoryNote: 'La RAM officielle est un point de départ. Gardez une marge pour Windows, les mises à jour et les applications.', testScene: 'Répétez la même scène exigeante avec résolution, préréglage et plafond FPS identiques.', upgradeNote: 'Ne mettez à niveau qu’après avoir identifié le composant qui limite réellement le frame time et les 1% lows.' },
-  de: { positioningPrefix: 'Jedes Spiel hat ein eigenes Lastprofil. Dieser Leitfaden trennt offizielle Anforderungen und FPS-Planung für', cpuNote: 'Belastete Szenen, Streaming und hohe Bildraten können ein CPU-Limit früher sichtbar machen.', gpuNote: 'Auflösung und schwere Effekte erhöhen GPU- und VRAM-Last; Upscaling ist ein sinnvolles Stellrad.', memoryNote: 'Die offizielle RAM-Angabe ist der Startpunkt. Plane Reserven für Windows, Patches und Hintergrundprogramme ein.', testScene: 'Dieselbe anspruchsvolle Szene mit identischer Auflösung, Preset und Bildratenbegrenzung wiederholen.', upgradeNote: 'Erst aufrüsten, wenn klar ist, welches Bauteil Frame Time und 1% Lows tatsächlich begrenzt.' },
-  es: { positioningPrefix: 'Cada juego tiene un perfil de carga distinto. Esta guía separa los requisitos oficiales y la planificación de FPS para', cpuNote: 'Las escenas cargadas, el streaming y una frecuencia alta pueden revelar antes un límite de CPU.', gpuNote: 'La resolución y los efectos exigentes aumentan la carga de GPU y VRAM; el reescalado es un control útil.', memoryNote: 'La RAM oficial es el punto de partida. Deja margen para Windows, parches y aplicaciones en segundo plano.', testScene: 'Repite la misma escena exigente con resolución, preajuste y límite de FPS idénticos.', upgradeNote: 'Actualiza solo después de identificar qué componente limita realmente el frame time y los 1% lows.' },
-  ru: { positioningPrefix: 'У каждой игры свой профиль нагрузки. Этот гайд отделяет официальные требования и расчёт FPS для', cpuNote: 'Нагруженные сцены, стриминг и высокая частота кадров могут раньше показать предел CPU.', gpuNote: 'Разрешение и тяжёлые эффекты увеличивают нагрузку GPU и видеопамяти; апскейлинг помогает настроить запас.', memoryNote: 'Официальный объём RAM — это отправная точка. Оставьте запас для Windows, патчей и фоновых программ.', testScene: 'Повторите одну требовательную сцену с одинаковыми разрешением, пресетом и лимитом FPS.', upgradeNote: 'Покупайте апгрейд только после проверки компонента, который действительно ограничивает время кадра и 1% lows.' },
-};
-
 function getRichPageCopy(locale: Locale) {
   return RICH_PAGE_COPY[locale] ?? RICH_PAGE_COPY.en;
 }
 
 function getLocalizedGameInsight(locale: Locale, guide: GameGuideDefinition): GameInsight {
-  if (locale === 'en') return GAME_INSIGHTS[guide.slug];
-  const localized = LOCALIZED_INSIGHT_TEXT[locale];
-  return { positioning: `${localized.positioningPrefix} ${guide.name}.`, cpuNote: localized.cpuNote, gpuNote: localized.gpuNote, memoryNote: localized.memoryNote, testScene: localized.testScene, upgradeNote: localized.upgradeNote };
+  return getTranslatedGameInsight(locale, guide.slug) ?? GAME_INSIGHTS[guide.slug];
 }
 
 export default async function GameGuidePage({ params }: { params: Promise<PageParams> }) {
@@ -370,8 +342,8 @@ export default async function GameGuidePage({ params }: { params: Promise<PagePa
                 {[
                   { label: rich.statLabels[0], value: guide.minimum.ram, icon: MemoryStick },
                   { label: rich.statLabels[1], value: guide.minimum.gpu, icon: Monitor },
-                  { label: rich.statLabels[2], value: guide.minimum.storage, icon: HardDrive },
-                  { label: rich.statLabels[3], value: localizeTargetValue(lang, guide.minimum.target), icon: ShieldCheck },
+                  { label: rich.statLabels[2], value: localizeRequirementText(lang, guide.minimum.storage), icon: HardDrive },
+                  { label: rich.statLabels[3], value: localizeRequirementText(lang, guide.minimum.target), icon: ShieldCheck },
                 ].map(({ label, value, icon: Icon }) => <div key={label} className="rounded-2xl border bg-background/75 p-4"><Icon className="h-5 w-5 text-indigo-600 dark:text-indigo-300" aria-hidden="true" /><p className="mt-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold leading-6">{value}</p></div>)}
               </div>
               <p className="mt-5 max-w-4xl text-sm leading-6 text-muted-foreground">{insight.positioning}</p>
@@ -411,9 +383,9 @@ export default async function GameGuidePage({ params }: { params: Promise<PagePa
             </a>
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
-            <RequirementCard title={copy.minimum} requirements={guide.minimum} labels={copy.requirementLabels} />
+            <RequirementCard lang={lang} title={copy.minimum} requirements={guide.minimum} labels={copy.requirementLabels} />
             {guide.recommended ? (
-              <RequirementCard title={copy.recommended} requirements={guide.recommended} labels={copy.requirementLabels} />
+              <RequirementCard lang={lang} title={copy.recommended} requirements={guide.recommended} labels={copy.requirementLabels} />
             ) : (
               <aside className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-6 text-amber-950 shadow-sm dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
                 <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />

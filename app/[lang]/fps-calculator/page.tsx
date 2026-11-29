@@ -6,7 +6,8 @@ import { Locale } from "@/i18n-config";
 import { constructMetadataAlternates } from "@/lib/seo";
 import { FpsGuideContent } from "@/components/content/fps-guide-content";
 import { FpsRangeGuide } from "@/components/content/fps-range-guide";
-import { GameGuideLinks } from "@/components/content/planning-discovery-links";
+import { BuildGuideLinks, GameGuideLinks } from "@/components/content/planning-discovery-links";
+import { ToolDirectoryLinks } from "@/components/content/tool-directory-links";
 import { CalculatorMethodology } from "@/components/content/calculator-methodology";
 import { CalculatorMaintainer } from "@/components/content/calculator-maintainer";
 import { FAQSection } from "@/components/faq/faq-section";
@@ -147,6 +148,17 @@ export default async function FpsCalculatorPage({ params }: { params: Promise<{ 
         <div className="mx-auto mt-8 max-w-4xl">
           <GameGuideLinks lang={lang} />
         </div>
+        {/* The English page is in a title test until late Dec 2026; keep its content unchanged until then. */}
+        {lang !== 'en' && (
+          <>
+            <div className="mx-auto mt-8 max-w-4xl">
+              <BuildGuideLinks lang={lang} />
+            </div>
+            <div className="mx-auto mt-8 max-w-4xl">
+              <ToolDirectoryLinks lang={lang} />
+            </div>
+          </>
+        )}
         {cs2Spotlight && (
           <section
             aria-labelledby="cs2-fps-heading"

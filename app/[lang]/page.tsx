@@ -9,6 +9,7 @@ import { BottleneckFieldGuide } from '@/components/content/bottleneck-field-guid
 import { CalculatorMaintainer } from '@/components/content/calculator-maintainer';
 import { BottleneckVerification } from '@/components/content/bottleneck-verification';
 import { GameGuideLinks } from '@/components/content/planning-discovery-links';
+import { ToolDirectoryLinks } from '@/components/content/tool-directory-links';
 
 import { getDictionary } from '@/get-dictionary';
 import { isSupportedLocale, Locale } from '@/i18n-config';
@@ -129,6 +130,10 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         {/* Below-the-fold: deferred rendering via content-visibility for mobile performance */}
         <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 1200px' }}>
           <FeaturedCalculators lang={lang} />
+
+          <div className="mt-8">
+            <ToolDirectoryLinks lang={lang} />
+          </div>
 
           <BottleneckFieldGuide lang={lang} />
 
