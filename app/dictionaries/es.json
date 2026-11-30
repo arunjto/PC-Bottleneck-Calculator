@@ -1,7 +1,7 @@
 {
     "common": {
-        "title": "Calculadora de Cuello de Botella PC 2026 - ¿Mi CPU hará Cuello de Botella a mi GPU? (Test Gratis)",
-        "description": "Calculadora de cuello de botella gratis: comprueba la compatibilidad entre tu CPU y GPU, descubre qué componente limita tus FPS y qué mejorar primero.",
+        "title": "Calculadora de Cuello de Botella PC – Test de CPU y GPU Gratis",
+        "description": "Calculadora de cuello de botella gratis: elige tu CPU, GPU y resolución y descubre qué componente limita tus FPS y qué mejorar primero.",
         "loading": "Cargando...",
         "error": "Ocurrió un error"
     },
@@ -16,7 +16,7 @@
         "privacy": "Política de privacidad"
     },
     "home": {
-        "hero_title": "Calculadora de Cuello de Botella de PC – Optimiza tu PC",
+        "hero_title": "Calculadora de Cuello de Botella – Test de CPU y GPU para tu PC",
         "hero_subtitle": "Compara tu CPU y GPU mediante puntuaciones de planificación normalizadas, identifica qué componente podría convertirse en la limitación y aprende a verificar el resultado con benchmarks específicos.",
         "cta_analyze": "Analizar Mi Sistema",
         "select_components": "Selecciona tus componentes para analizar el equilibrio de rendimiento de tu PC en segundos.",

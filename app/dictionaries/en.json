@@ -1,7 +1,7 @@
 {
     "common": {
-        "title": "PC Bottleneck Calculator 2026 - Will My CPU Bottleneck My GPU? (Free Test)",
-        "description": "Check whether your CPU or GPU is likely to limit gaming performance. Compare your parts with our free PC bottleneck calculator and review practical next steps.",
+        "title": "Bottleneck Calculator – Free CPU & GPU Bottleneck Test for PC Builds",
+        "description": "Free bottleneck calculator: pick your CPU, GPU and resolution to see which part limits your FPS, the bottleneck percentage and what to upgrade first.",
         "loading": "Loading...",
         "error": "An error occurred"
     },
@@ -16,7 +16,7 @@
         "privacy": "Privacy Policy"
     },
     "home": {
-        "hero_title": "PC Bottleneck Calculator – Optimize Your PC Performance",
+        "hero_title": "Bottleneck Calculator – Check Your CPU and GPU Balance",
         "hero_subtitle": "Compare your CPU and GPU using normalized planning scores, see which component may become the constraint, and learn how to verify the result with game-specific benchmarks.",
         "cta_analyze": "Analyze My System",
         "select_components": "Select your components to analyze your PC's performance balance in seconds.",

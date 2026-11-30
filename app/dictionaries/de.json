@@ -1,7 +1,7 @@
 {
     "common": {
-        "title": "PC Flaschenhals Rechner 2026 - Bremst meine CPU meine GPU aus? (Kostenloser Test)",
-        "description": "Berechnen Sie PC-Engpässe, schätzen Sie FPS und bestimmen Sie PSU-Anforderungen",
+        "title": "Bottleneck Rechner – Kostenloser CPU & GPU Flaschenhals Test",
+        "description": "Kostenloser Bottleneck Rechner: CPU, GPU und Auflösung wählen und sehen, welche Komponente Ihre FPS bremst und was Sie zuerst aufrüsten sollten.",
         "loading": "Wird geladen...",
         "error": "Ein Fehler ist aufgetreten"
     },
@@ -16,7 +16,7 @@
         "privacy": "Datenschutzrichtlinie"
     },
     "home": {
-        "hero_title": "PC Flaschenhals Rechner – Optimieren Sie Ihre PC-Leistung",
+        "hero_title": "Bottleneck Rechner – CPU & GPU Flaschenhals prüfen",
         "hero_subtitle": "Vergleichen Sie CPU und GPU anhand normalisierter Planungswerte, erkennen Sie die möglicherweise begrenzende Komponente und erfahren Sie, wie Sie das Ergebnis mit passenden Benchmarks überprüfen.",
         "cta_analyze": "Mein System analysieren",
         "select_components": "Wählen Sie Ihre Komponenten, um die Leistungsbalance Ihres PCs in Sekunden zu analysieren.",
