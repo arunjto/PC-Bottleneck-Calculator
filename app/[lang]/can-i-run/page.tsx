@@ -115,7 +115,7 @@ export default async function CanIRunHubPage({ params }: { params: Promise<{ lan
               {[
                 { icon: ShieldCheck, title: 'Can I run one specific game?', body: 'Search below for a reviewed requirements guide or a supported modelling profile.', href: '#reviewed-games', cta: 'Search games' },
                 { icon: Gauge, title: 'How many FPS could I get?', body: 'Use the full FPS calculator when you already know the exact CPU, GPU, settings and display target.', href: getLocalizedPath(lang, 'fps-calculator'), cta: 'Open FPS calculator' },
-                { icon: Cpu, title: 'What games can my PC run?', body: 'Start with your hardware and compare it across the supported game library in one result.', href: getLocalizedPath(lang, 'tools/what-games-can-my-pc-run'), cta: 'Use reverse finder' },
+                { icon: Cpu, title: 'Can my PC run it? Check every game at once', body: 'Start with your CPU, GPU and RAM and see which of 30+ supported games your PC can run, free with no download.', href: getLocalizedPath(lang, 'tools/what-games-can-my-pc-run'), cta: 'Check all games for my PC' },
               ].map((item) => <article key={item.title} className="flex flex-col rounded-2xl border bg-card p-6 shadow-sm"><item.icon className="h-7 w-7 text-primary" aria-hidden="true" /><h3 className="mt-4 text-xl font-bold">{item.title}</h3><p className="mt-2 flex-1 leading-7 text-muted-foreground">{item.body}</p><Link href={item.href} className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline">{item.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article>)}
             </div>
           </section>

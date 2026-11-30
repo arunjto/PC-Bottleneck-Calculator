@@ -77,8 +77,8 @@ type GuideCard = {
 
 export const CAN_I_RUN_HUB_COPY: Record<Locale, HubCopy> = {
   en: {
-    title: 'Can I Run It? Check PC Game Requirements',
-    description: 'Choose a reviewed PC game to compare official system requirements, understand likely hardware limits and open a game-specific FPS estimate.',
+    title: 'PC Game System Requirements & FPS Guides by Game',
+    description: 'Choose a PC game such as Cyberpunk 2077, Fortnite or Elden Ring to compare official system requirements, understand likely hardware limits and open a game-specific FPS estimate.',
     eyebrow: 'Game compatibility guides',
     intro: 'Start with the game you want to play. Each guide separates publisher requirements from PCBuildCheck modelling, then shows what to verify on your own system.',
     directoryTitle: 'Search PC games by name',

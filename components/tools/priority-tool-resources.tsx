@@ -138,11 +138,46 @@ const COPY: Record<Locale, {
   },
 };
 
-function getFaqs(lang: Locale, content: ToolContent): Faq[] {
+/** Short tool name for FAQ questions when the page title is a full search-style headline. */
+const FAQ_TOOL_NAME: Partial<Record<ToolSlug, Partial<Record<Locale, string>>>> = {
+  'what-games-can-my-pc-run': { en: 'game compatibility checker' },
+};
+
+/** Extra intent-matching questions placed before the generic ones. */
+const EXTRA_FAQS: Partial<Record<ToolSlug, Partial<Record<Locale, Faq[]>>>> = {
+  'what-games-can-my-pc-run': {
+    en: [
+      {
+        q: 'How do I check if my PC can run a game?',
+        a: 'Pick your CPU, GPU and RAM above, choose a resolution and target FPS, then press Check games for this PC. Every supported game is grouped into strong fit, meets target, may need lower settings or hardware-limited, with an estimated FPS range for each.',
+      },
+      {
+        q: 'Do I need to download anything or scan my PC?',
+        a: 'No. The checker runs in your browser and never scans your computer. You choose your parts from the lists, so it also works for a PC you are planning to buy or build.',
+      },
+      {
+        q: 'How do I find my CPU, GPU and RAM?',
+        a: 'On Windows, open Task Manager (Ctrl + Shift + Esc) and select the Performance tab: CPU, Memory and GPU each show the model name and capacity. You can also run dxdiag from the Start menu.',
+      },
+      {
+        q: 'Is meeting the minimum requirements enough to run a game?',
+        a: 'Minimum requirements usually mean the game starts at low settings, often around 30 FPS at 1080p. This checker estimates FPS against the target you choose, so you can see whether a game is actually playable at the settings you want.',
+      },
+      {
+        q: 'What if the game I want is not in the list?',
+        a: 'Compare your hardware with the publisher’s system requirements, or use the FPS calculator with the closest supported game in the same engine or genre. A missing game does not mean your PC cannot run it.',
+      },
+    ],
+  },
+};
+
+function getFaqs(lang: Locale, slug: ToolSlug, content: ToolContent): Faq[] {
   const copy = COPY[lang] ?? COPY.en;
+  const name = FAQ_TOOL_NAME[slug]?.[lang] ?? content.title;
   return [
-    { q: copy.benchmarkQuestion(content.title), a: content.resultGuide },
-    { q: copy.methodQuestion(content.title), a: content.methodologyOverview },
+    ...(EXTRA_FAQS[slug]?.[lang] ?? []),
+    { q: copy.benchmarkQuestion(name), a: content.resultGuide },
+    { q: copy.methodQuestion(name), a: content.methodologyOverview },
     { q: copy.verifyQuestion, a: content.limitations.join(' ') },
   ];
 }
@@ -159,7 +194,7 @@ export function PriorityToolResources({
   pageUrl: string;
 }) {
   const copy = COPY[lang] ?? COPY.en;
-  const faqs = getFaqs(lang, content);
+  const faqs = getFaqs(lang, slug, content);
   const guides = GUIDE_SLUGS[slug]
     .map((canonicalSlug) => {
       const localizedSlug = getLocalizedBlogSlug(lang, canonicalSlug);
