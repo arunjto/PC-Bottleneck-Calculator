@@ -276,9 +276,9 @@ export const TOOLS: Record<ToolSlug, ToolDefinition> = {
         limitations: ['Die Bereiche sind modelliert und nicht auf deinem exakten PC gemessen.', 'Treiber, Temperaturen, Power-Limits, Patches und Hintergrundsoftware verändern die Leistung.', 'Enthalten sind nur Spiele mit gepflegtem Profil.'],
       },
       {
-        title: '¿Qué juegos puede ejecutar mi PC? Comprobador gratuito',
-        shortDescription: 'Compara rangos FPS estimados con tu CPU, GPU, RAM, resolución y objetivo FPS.',
-        description: 'Selecciona el hardware una vez para comparar rangos FPS transparentes de todos los perfiles mantenidos y encontrar juegos adecuados, cercanos al objetivo o que necesitan ajustes.',
+        title: '¿Mi PC puede correr este juego? Comprueba gratis qué juegos corre',
+        shortDescription: '¿Tu PC puede correr este juego? Elige tu CPU, GPU y RAM y mira cuáles de más de 30 juegos corre y a cuántos FPS. Gratis, sin descargar nada.',
+        description: '¿Mi PC puede correr este juego? Elige el hardware una vez, directamente en el navegador y sin descargar nada, para comparar rangos FPS transparentes de todos los perfiles mantenidos y encontrar juegos adecuados, cercanos al objetivo o que necesitan ajustes.',
         resultGuide: 'Empieza por los mejores grupos y abre después la calculadora FPS detallada para probar reescalado, memoria, almacenamiento y antialiasing. Es una estimación de planificación, no una garantía para cada escena.',
         methodologyOverview: 'Cada juego usa el mismo modelo FPS versionado de la calculadora detallada: perfil editorial, posición normalizada de CPU/GPU, resolución, calidad, memoria e incertidumbre.',
         steps: ['Aplica hardware y ajustes a cada perfil mantenido.', 'Calcula promedio, rango, 1% low y componente limitante.', 'Agrupa según el objetivo FPS y sugiere un preajuste práctico.'],
@@ -286,9 +286,9 @@ export const TOOLS: Record<ToolSlug, ToolDefinition> = {
       },
 
       {
-        title: "Какие игры можно запускать на моем компьютере? Бесплатная проверка совместимости игр",
-        shortDescription: "Проверьте предполагаемые диапазоны FPS в поддерживаемых играх, используя CPU, GPU, RAM, разрешение и целевой показатель FPS.",
-        description: "Выберите оборудование вашего ПК один раз, чтобы сравнить прозрачные FPS диапазоны планирования для каждого поддерживаемого игрового профиля. Фильтруйте сильные совпадения, игры, близкие к вашей цели, игры, для которых могут потребоваться более низкие настройки, и сценарии с аппаратными ограничениями.",
+        title: "Что потянет мой ПК? Проверьте, какие игры пойдут — бесплатно",
+        shortDescription: "Что потянет ваш ПК? Выберите CPU, GPU и RAM и узнайте, какие из 30+ игр пойдут и с каким FPS. Бесплатно, без скачивания и сканирования.",
+        description: "Что потянет мой ПК? Выберите комплектующие один раз — прямо в браузере, без скачивания программ, — чтобы сравнить прозрачные FPS диапазоны планирования для каждого поддерживаемого игрового профиля. Фильтруйте сильные совпадения, игры, близкие к вашей цели, игры, для которых могут потребоваться более низкие настройки, и сценарии с аппаратными ограничениями.",
         resultGuide: "Начните с «Сильного соответствия» и «Соответствует цели», затем откройте любую игру в подробном калькуляторе FPS, чтобы проверить масштабирование, скорость памяти, объем памяти и сглаживание. Результатом является плановая оценка, а не доказательство того, что игра будет работать с одним и тем же FPS в каждой сцене.",
         methodologyOverview: "В каждой игре используется та же версия модели FPS, что и в подробном калькуляторе. Модель сочетает в себе редакционный справочный профиль игры с нормализованными CPU и GPU позиционированием, разрешением, качеством, объемом памяти и диапазоном неопределенности.",
         steps: ["Примените выбранные CPU, GPU, RAM, разрешение и качество к каждому поддерживаемому игровому профилю.", "Рассчитайте среднюю точку, диапазон планирования, предполагаемый минимум 1% и вероятный ограничивающий компонент для каждой игры.", "Сгруппируйте результаты по выбранному целевому значению FPS и предложите предустановку с наименьшим сокращением, которая достигает целевой средней точки."],
