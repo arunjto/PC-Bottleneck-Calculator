@@ -140,7 +140,7 @@ const COPY: Record<Locale, {
 
 /** Short tool name for FAQ questions when the page title is a full search-style headline. */
 const FAQ_TOOL_NAME: Partial<Record<ToolSlug, Partial<Record<Locale, string>>>> = {
-  'what-games-can-my-pc-run': { en: 'game compatibility checker' },
+  'what-games-can-my-pc-run': { en: 'game compatibility checker', es: 'comprobador de juegos', ru: 'проверка игр' },
 };
 
 /** Extra intent-matching questions placed before the generic ones. */
@@ -166,6 +166,50 @@ const EXTRA_FAQS: Partial<Record<ToolSlug, Partial<Record<Locale, Faq[]>>>> = {
       {
         q: 'What if the game I want is not in the list?',
         a: 'Compare your hardware with the publisher’s system requirements, or use the FPS calculator with the closest supported game in the same engine or genre. A missing game does not mean your PC cannot run it.',
+      },
+    ],
+    es: [
+      {
+        q: '¿Cómo saber si mi PC puede correr un juego?',
+        a: 'Elige arriba tu CPU, GPU y RAM, la resolución y los FPS objetivo, y pulsa «Comprobar juegos para este PC». Cada juego compatible se agrupa según si encaja muy bien, alcanza el objetivo, puede necesitar ajustes más bajos o está limitado por el hardware, con un rango de FPS estimado.',
+      },
+      {
+        q: '¿Tengo que descargar algo o escanear mi PC?',
+        a: 'No. El comprobador funciona en el navegador y nunca escanea tu equipo. Eliges las piezas en las listas, así que también sirve para un PC que piensas comprar o montar.',
+      },
+      {
+        q: '¿Cómo sé qué CPU, GPU y RAM tengo?',
+        a: 'En Windows, abre el Administrador de tareas (Ctrl + Mayús + Esc) y entra en la pestaña Rendimiento: CPU, Memoria y GPU muestran el modelo y la capacidad. También puedes ejecutar dxdiag desde el menú Inicio.',
+      },
+      {
+        q: '¿Basta con cumplir los requisitos mínimos para correr un juego?',
+        a: 'Los requisitos mínimos suelen significar que el juego arranca con ajustes bajos, a menudo alrededor de 30 FPS en 1080p. Este comprobador estima los FPS frente al objetivo que elijas, para ver si el juego es realmente jugable con los ajustes que quieres.',
+      },
+      {
+        q: '¿Y si el juego que quiero no está en la lista?',
+        a: 'Compara tu hardware con los requisitos del editor o usa la calculadora de FPS con el juego compatible más parecido en motor o género. Que un juego no aparezca no significa que tu PC no pueda correrlo.',
+      },
+    ],
+    ru: [
+      {
+        q: 'Как узнать, потянет ли мой ПК игру?',
+        a: 'Выберите выше CPU, GPU и RAM, разрешение и целевой FPS, затем нажмите «Проверить игры для этого ПК». Каждая поддерживаемая игра попадёт в одну из групп — отлично подходит, достигает цели, может потребовать более низких настроек или упирается в железо — с оценкой диапазона FPS.',
+      },
+      {
+        q: 'Нужно ли что-то скачивать или сканировать ПК?',
+        a: 'Нет. Проверка работает в браузере и никогда не сканирует компьютер. Вы сами выбираете комплектующие из списков, поэтому так можно проверить и ПК, который вы только планируете купить или собрать.',
+      },
+      {
+        q: 'Как узнать свой процессор, видеокарту и объём RAM?',
+        a: 'В Windows откройте Диспетчер задач (Ctrl + Shift + Esc) и перейдите на вкладку «Производительность»: в разделах ЦП, Память и Графический процессор указаны модель и объём. Также можно запустить dxdiag из меню «Пуск».',
+      },
+      {
+        q: 'Достаточно ли соответствовать минимальным требованиям?',
+        a: 'Минимальные требования обычно означают, что игра запустится на низких настройках, часто около 30 FPS в 1080p. Эта проверка оценивает FPS относительно выбранной вами цели, чтобы было видно, будет ли игра действительно играбельной на нужных настройках.',
+      },
+      {
+        q: 'Что, если нужной игры нет в списке?',
+        a: 'Сравните комплектующие с системными требованиями издателя или используйте калькулятор FPS с ближайшей поддерживаемой игрой на том же движке или в том же жанре. Отсутствие игры в списке не означает, что ваш ПК её не потянет.',
       },
     ],
   },
