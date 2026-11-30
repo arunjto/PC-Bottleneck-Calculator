@@ -240,9 +240,9 @@ export const TOOLS: Record<ToolSlug, ToolDefinition> = {
     related: ['fps-calculator', 'game-settings-optimizer', 'vram-calculator', 'component-comparison'],
     content: localized(
       {
-        title: 'What Games Can My PC Run? Free Game Compatibility Checker',
-        shortDescription: 'Check estimated FPS ranges across supported games using your CPU, GPU, RAM, resolution and target FPS.',
-        description: 'Select your PC hardware once to compare transparent FPS planning ranges across every maintained game profile. Filter strong matches, games near your target, titles that may need lower settings and hardware-limited scenarios.',
+        title: 'Can My PC Run It? See What Games Your PC Can Run (Free)',
+        shortDescription: 'Can your PC run it? Pick your CPU, GPU and RAM to see which of 30+ PC games it can run and at what FPS. Free, no download or scan needed.',
+        description: 'Can my PC run it? Select your CPU, GPU and RAM once, right in the browser with nothing to download, to compare transparent FPS planning ranges across every maintained game profile. Filter strong matches, games near your target, titles that may need lower settings and hardware-limited scenarios.',
         resultGuide: 'Start with Strong fit and Meets target, then open any game in the detailed FPS calculator to test upscaling, memory speed, storage and anti-aliasing. A result is a planning estimate, not proof that a game will run at the same FPS in every scene.',
         methodologyOverview: 'Each game uses the same versioned FPS model as the detailed calculator. The model combines an editorial game reference profile with normalized CPU and GPU positioning, resolution, quality, memory capacity and an uncertainty range.',
         steps: ['Apply the selected CPU, GPU, RAM, resolution and quality to every maintained game profile.', 'Calculate a midpoint, planning range, estimated 1% low and likely limiting component for each game.', 'Group results against the selected target FPS and suggest the least-reduced preset that reaches the target midpoint.'],
