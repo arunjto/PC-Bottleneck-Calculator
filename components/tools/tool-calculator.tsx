@@ -65,7 +65,7 @@ type ResultKey =
   | 'gameProfileBase' | 'resolutionAllowance' | 'textureAllowance' | 'rayTracingAllowance' | 'upscalingAdjustment'
   | 'recommendedRam' | 'workingRam' | 'currentFrameTime' | 'targetFrameTime' | 'frameTimeDifference'
   | 'displayUtilization' | 'fpsSurplus' | 'refreshHeadroom' | 'renderInterval' | 'refreshInterval'
-  | 'renderedResolution' | 'renderedPixels' | 'nativeWorkloadChange' | 'targetWorkloadChange'
+  | 'renderedResolution' | 'renderedPixels' | 'nativeWorkloadChange' | 'targetWorkloadChange' | 'scaleForTarget'
   | 'suggestedPreset' | 'presetFps' | 'ultraFps' | 'limitingComponent' | 'ramStatus'
   | 'responsivenessGain' | 'freeCapacity' | 'additionalGames' | 'upgradeClass' | 'firstPriority'
   | 'secondPriority' | 'thirdPriority' | 'fourthPriority' | 'currentPsu' | 'proposedPsu'
@@ -78,7 +78,7 @@ type Field = {
   defaultValue: string;
   min?: number;
   max?: number;
-  step?: number;
+  step?: number | 'any';
   unit?: string;
   options?: Option[];
 };
@@ -127,6 +127,7 @@ const EN_RESULTS: Record<ResultKey, string> = {
   displayUtilization: 'Refresh-rate utilization', fpsSurplus: 'FPS above refresh rate', refreshHeadroom: 'Unused refresh headroom',
   renderInterval: 'Render interval', refreshInterval: 'Display refresh interval', renderedResolution: 'Internal rendered resolution',
   renderedPixels: 'Rendered pixels', nativeWorkloadChange: 'Pixel change vs base native', targetWorkloadChange: 'Pixel change vs comparison',
+  scaleForTarget: 'Scale needed to match comparison',
   suggestedPreset: 'Suggested quality preset', presetFps: 'Estimated FPS at preset', ultraFps: 'Estimated FPS at ultra',
   limitingComponent: 'Likely slower component', ramStatus: 'Memory capacity check', responsivenessGain: 'Relative responsiveness-index gain',
   freeCapacity: 'Usable capacity after allowances', additionalGames: 'Approximate additional games', upgradeClass: 'Upgrade summary',
@@ -207,7 +208,7 @@ const UI_COPY: Record<Locale, UiCopy> = {
     recommendedRam: 'Taglio RAM suggerito', workingRam: 'RAM di lavoro stimata', currentFrameTime: 'Frame time attuale',
     targetFrameTime: 'Frame time obiettivo', frameTimeDifference: 'Differenza dall’obiettivo',
     displayUtilization: 'Utilizzo frequenza', fpsSurplus: 'FPS oltre la frequenza', refreshHeadroom: 'Margine refresh inutilizzato',
-    renderedResolution: 'Risoluzione interna', renderedPixels: 'Pixel renderizzati', suggestedPreset: 'Preset qualità suggerito',
+    scaleForTarget: 'Scala per la risoluzione di confronto', renderedResolution: 'Risoluzione interna', renderedPixels: 'Pixel renderizzati', suggestedPreset: 'Preset qualità suggerito',
     presetFps: 'FPS stimati al preset', ultraFps: 'FPS stimati a ultra', limitingComponent: 'Componente probabilmente più lento',
     ramStatus: 'Controllo capacità memoria', freeCapacity: 'Capacità utilizzabile', additionalGames: 'Giochi aggiuntivi approssimativi',
     upgradeClass: 'Sintesi upgrade', firstPriority: '1ª priorità', secondPriority: '2ª priorità', thirdPriority: '3ª priorità', fourthPriority: '4ª priorità',
@@ -262,7 +263,7 @@ const UI_COPY: Record<Locale, UiCopy> = {
     recommendedRam: 'Palier RAM conseillé', workingRam: 'RAM de travail estimée', currentFrameTime: 'Temps d’image actuel',
     targetFrameTime: 'Temps d’image cible', frameTimeDifference: 'Écart à la cible',
     displayUtilization: 'Utilisation de la fréquence', fpsSurplus: 'FPS au-dessus de la fréquence', refreshHeadroom: 'Marge de fréquence inutilisée',
-    renderedResolution: 'Résolution interne', renderedPixels: 'Pixels rendus', suggestedPreset: 'Préréglage conseillé',
+    scaleForTarget: 'Échelle pour la résolution de comparaison', renderedResolution: 'Résolution interne', renderedPixels: 'Pixels rendus', suggestedPreset: 'Préréglage conseillé',
     presetFps: 'FPS estimés au préréglage', ultraFps: 'FPS estimés en ultra', limitingComponent: 'Composant probablement le plus lent',
     ramStatus: 'Vérification de la mémoire', freeCapacity: 'Capacité utilisable', additionalGames: 'Jeux supplémentaires approximatifs',
     upgradeClass: 'Résumé de la mise à niveau', firstPriority: '1re priorité', secondPriority: '2e priorité', thirdPriority: '3e priorité', fourthPriority: '4e priorité',
@@ -317,7 +318,7 @@ const UI_COPY: Record<Locale, UiCopy> = {
     recommendedRam: 'Empfohlene RAM-Stufe', workingRam: 'Geschätzter Arbeits-RAM', currentFrameTime: 'Aktuelle Frame Time',
     targetFrameTime: 'Ziel-Frame-Time', frameTimeDifference: 'Abstand zum Ziel',
     displayUtilization: 'Nutzung der Bildrate', fpsSurplus: 'FPS über Bildrate', refreshHeadroom: 'Ungenutzte Bildratenreserve',
-    renderedResolution: 'Interne Renderauflösung', renderedPixels: 'Gerenderte Pixel', suggestedPreset: 'Empfohlenes Qualitäts-Preset',
+    scaleForTarget: 'Skalierung für die Vergleichsauflösung', renderedResolution: 'Interne Renderauflösung', renderedPixels: 'Gerenderte Pixel', suggestedPreset: 'Empfohlenes Qualitäts-Preset',
     presetFps: 'Geschätzte FPS beim Preset', ultraFps: 'Geschätzte FPS auf Ultra', limitingComponent: 'Wahrscheinlich langsamere Komponente',
     ramStatus: 'Speicherkapazitätsprüfung', freeCapacity: 'Nutzbare Kapazität', additionalGames: 'Ungefähre zusätzliche Spiele',
     upgradeClass: 'Upgrade-Zusammenfassung', firstPriority: '1. Priorität', secondPriority: '2. Priorität', thirdPriority: '3. Priorität', fourthPriority: '4. Priorität',
@@ -372,7 +373,7 @@ const UI_COPY: Record<Locale, UiCopy> = {
     recommendedRam: 'Nivel de RAM sugerido', workingRam: 'RAM de trabajo estimada', currentFrameTime: 'Tiempo de fotograma actual',
     targetFrameTime: 'Tiempo de fotograma objetivo', frameTimeDifference: 'Diferencia con el objetivo',
     displayUtilization: 'Uso de la frecuencia', fpsSurplus: 'FPS sobre la frecuencia', refreshHeadroom: 'Margen de refresco sin usar',
-    renderedResolution: 'Resolución interna', renderedPixels: 'Píxeles renderizados', suggestedPreset: 'Ajuste de calidad sugerido',
+    scaleForTarget: 'Escala para la resolución de comparación', renderedResolution: 'Resolución interna', renderedPixels: 'Píxeles renderizados', suggestedPreset: 'Ajuste de calidad sugerido',
     presetFps: 'FPS estimados con el ajuste', ultraFps: 'FPS estimados en ultra', limitingComponent: 'Componente probablemente más lento',
     ramStatus: 'Comprobación de memoria', freeCapacity: 'Capacidad utilizable', additionalGames: 'Juegos adicionales aproximados',
     upgradeClass: 'Resumen de la actualización', firstPriority: '1.ª prioridad', secondPriority: '2.ª prioridad', thirdPriority: '3.ª prioridad', fourthPriority: '4.ª prioridad',
@@ -430,7 +431,7 @@ const UI_COPY: Record<Locale, UiCopy> = {
     recommendedRam: 'Рекомендуемый объём RAM', workingRam: 'Расчётное использование RAM', currentFrameTime: 'Текущее время кадра',
     targetFrameTime: 'Целевое время кадра', frameTimeDifference: 'Разница с целевым значением',
     displayUtilization: 'Использование частоты обновления', fpsSurplus: 'FPS сверх частоты обновления', refreshHeadroom: 'Неиспользованный запас частоты обновления',
-    renderInterval: 'Интервал рендеринга', refreshInterval: 'Интервал обновления дисплея', renderedResolution: 'Внутреннее разрешение рендеринга',
+    renderInterval: 'Интервал рендеринга', refreshInterval: 'Интервал обновления дисплея', renderedResolution: 'Внутреннее разрешение рендеринга', scaleForTarget: 'Масштаб для сравниваемого разрешения',
     renderedPixels: 'Отрисовываемые пиксели', nativeWorkloadChange: 'Изменение нагрузки относительно базового разрешения', targetWorkloadChange: 'Изменение нагрузки относительно сравниваемого разрешения',
     suggestedPreset: 'Рекомендуемый пресет качества', presetFps: 'Расчётный FPS с пресетом', ultraFps: 'Расчётный FPS на Ultra',
     limitingComponent: 'Вероятно более медленный компонент', ramStatus: 'Проверка объёма памяти', responsivenessGain: 'Относительный прирост отзывчивости',
@@ -559,6 +560,38 @@ const RESOLUTIONS: Option[] = [
   { value: '3840x2160', label: '3840 × 2160 (4K)' },
 ];
 
+/** Wider list for the resolution scale calculator only; the FPS models above are tuned to RESOLUTIONS. */
+const SCALE_RESOLUTIONS: Option[] = [
+  { value: '1280x720', label: '1280 × 720 (720p)' },
+  { value: '1600x900', label: '1600 × 900 (900p)' },
+  { value: '1920x1080', label: '1920 × 1080 (1080p)' },
+  { value: '1920x1200', label: '1920 × 1200 (16:10)' },
+  { value: '2560x1080', label: '2560 × 1080 (ultrawide)' },
+  { value: '2560x1440', label: '2560 × 1440 (1440p)' },
+  { value: '2560x1600', label: '2560 × 1600 (16:10)' },
+  { value: '3440x1440', label: '3440 × 1440 (ultrawide)' },
+  { value: '3840x2160', label: '3840 × 2160 (4K)' },
+  { value: '5120x1440', label: '5120 × 1440 (super ultrawide)' },
+  { value: '7680x4320', label: '7680 × 4320 (8K)' },
+];
+
+/** Common per-axis upscaler render scales (DLSS / FSR presets). */
+const SCALE_PRESETS = [
+  { id: 'quality', value: '66.67' },
+  { id: 'balanced', value: '58' },
+  { id: 'performance', value: '50' },
+  { id: 'ultra', value: '33.33' },
+] as const;
+
+const SCALE_PRESET_COPY: Record<Locale, { label: string } & Record<(typeof SCALE_PRESETS)[number]['id'], string>> = {
+  en: { label: 'Upscaler presets (DLSS / FSR)', quality: 'Quality', balanced: 'Balanced', performance: 'Performance', ultra: 'Ultra Performance' },
+  it: { label: 'Preset upscaler (DLSS / FSR)', quality: 'Qualità', balanced: 'Bilanciato', performance: 'Prestazioni', ultra: 'Ultra Prestazioni' },
+  fr: { label: 'Préréglages upscaler (DLSS / FSR)', quality: 'Qualité', balanced: 'Équilibré', performance: 'Performance', ultra: 'Ultra Performance' },
+  de: { label: 'Upscaler-Presets (DLSS / FSR)', quality: 'Qualität', balanced: 'Ausgewogen', performance: 'Leistung', ultra: 'Ultra-Leistung' },
+  es: { label: 'Ajustes de reescalado (DLSS / FSR)', quality: 'Calidad', balanced: 'Equilibrado', performance: 'Rendimiento', ultra: 'Ultra rendimiento' },
+  ru: { label: 'Пресеты апскейлера (DLSS / FSR)', quality: 'Качество', balanced: 'Баланс', performance: 'Производительность', ultra: 'Ультрапроизводительность' },
+};
+
 const option = (copy: UiCopy, value: string, key: string): Option => ({ value, label: copy.options[key] ?? key });
 const choose = (items: ToolHardwareOption[], needle: string, fallback: number) =>
   items.find((item) => item.id.toLowerCase().includes(needle))?.id ?? items[Math.min(fallback, Math.max(0, items.length - 1))]?.id ?? '';
@@ -618,9 +651,9 @@ function getFields(slug: ToolSlug, data: ToolDatasets, copy: UiCopy): Field[] {
       ];
     case 'resolution-scaling-calculator':
       return [
-        { key: 'baseResolution', type: 'select', defaultValue: '3840x2160', options: RESOLUTIONS },
-        { key: 'scalePercent', type: 'number', defaultValue: '67', min: 25, max: 200, step: 1, unit: '%' },
-        { key: 'targetResolution', type: 'select', defaultValue: '2560x1440', options: RESOLUTIONS },
+        { key: 'baseResolution', type: 'select', defaultValue: '3840x2160', options: SCALE_RESOLUTIONS },
+        { key: 'scalePercent', type: 'number', defaultValue: '67', min: 25, max: 200, step: 'any', unit: '%' },
+        { key: 'targetResolution', type: 'select', defaultValue: '2560x1440', options: SCALE_RESOLUTIONS },
       ];
     case 'game-settings-optimizer':
       return [
@@ -790,11 +823,19 @@ function calculate(slug: ToolSlug, values: Record<string, string>, data: ToolDat
       const rendered = renderWidth * renderHeight;
       const native = baseWidth * baseHeight;
       const target = targetWidth * targetHeight;
+      const widthScale = (targetWidth / baseWidth) * 100;
+      const heightScale = (targetHeight / baseHeight) * 100;
+      const percent = (value: number) => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(value) + '%';
+      // Different aspect ratios need a different scale per axis, so show both.
+      const scaleForTarget: ResultItem = Math.abs(widthScale - heightScale) < 0.5
+        ? { key: 'scaleForTarget', value: widthScale, unit: '%', digits: 1 }
+        : { key: 'scaleForTarget', value: percent(widthScale) + ' × ' + percent(heightScale) };
       return [
         { key: 'renderedResolution', value: renderWidth + ' × ' + renderHeight, primary: true },
         { key: 'renderedPixels', value: rendered / 1_000_000, unit: 'MP', digits: 2 },
         { key: 'nativeWorkloadChange', value: signed((rendered / native - 1) * 100, 1), unit: '%' },
         { key: 'targetWorkloadChange', value: signed((rendered / target - 1) * 100, 1), unit: '%' },
+        scaleForTarget,
       ];
     }
     case 'game-settings-optimizer': {
@@ -902,6 +943,7 @@ export function ToolCalculator({
   initialSelection?: Record<string, string>;
 }) {
   const copy = useMemo(() => getToolCopy(lang, slug), [lang, slug]);
+  const presetCopy = SCALE_PRESET_COPY[lang] ?? SCALE_PRESET_COPY.en;
   const fields = useMemo(() => getFields(slug, data, copy), [slug, data, copy]);
   const defaults = useMemo(
     () => buildInitialValues(fields, initialSelection),
@@ -1005,6 +1047,30 @@ export function ToolCalculator({
                       <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-medium text-muted-foreground">{field.unit}</span>
                     )}
                   </div>
+                  {slug === 'resolution-scaling-calculator' && field.key === 'scalePercent' && (
+                    <div role="group" aria-label={presetCopy.label} className="space-y-1.5">
+                      <p className="text-xs text-muted-foreground">{presetCopy.label}</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SCALE_PRESETS.map((preset) => (
+                          <Button
+                            key={preset.id}
+                            type="button"
+                            size="sm"
+                            variant={values.scalePercent === preset.value ? 'default' : 'outline'}
+                            aria-pressed={values.scalePercent === preset.value}
+                            className="h-8 px-2.5 text-xs"
+                            onClick={() => {
+                              const next = { ...values, scalePercent: preset.value };
+                              setValues(next);
+                              setSubmitted(next);
+                            }}
+                          >
+                            {presetCopy[preset.id]} · {preset.value}%
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}

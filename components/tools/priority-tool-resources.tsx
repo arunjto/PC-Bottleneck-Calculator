@@ -141,10 +141,35 @@ const COPY: Record<Locale, {
 /** Short tool name for FAQ questions when the page title is a full search-style headline. */
 const FAQ_TOOL_NAME: Partial<Record<ToolSlug, Partial<Record<Locale, string>>>> = {
   'what-games-can-my-pc-run': { en: 'game compatibility checker', es: 'comprobador de juegos', ru: 'проверка игр' },
+  'resolution-scaling-calculator': { en: 'resolution scale calculator' },
 };
 
 /** Extra intent-matching questions placed before the generic ones. */
 const EXTRA_FAQS: Partial<Record<ToolSlug, Partial<Record<Locale, Faq[]>>>> = {
+  'resolution-scaling-calculator': {
+    en: [
+      {
+        q: 'How do I calculate resolution scale?',
+        a: 'Multiply both the width and the height by the scale percentage. For example, 1920×1080 at 75% renders at 1440×810. Because both sides shrink, the pixel count falls with the square of the scale: 75% scale draws about 56% of the native pixels.',
+      },
+      {
+        q: 'What render resolution do DLSS and FSR use?',
+        a: 'The usual presets scale each side to about 67% for Quality, about 58% for Balanced, 50% for Performance and about 33% for Ultra Performance. At 4K output that is roughly 2560×1440, 2230×1250, 1920×1080 and 1280×720. Some games and newer upscaler versions use different ratios, so enter the exact percentage above to check.',
+      },
+      {
+        q: 'Is 67% of 4K the same as 1440p?',
+        a: 'Almost. Two-thirds (66.67%) of 3840×2160 is exactly 2560×1440, while a 67% slider renders at 2573×1447. That is why the DLSS and FSR Quality modes at 4K are often described as rendering at 1440p.',
+      },
+      {
+        q: 'Does 50% resolution scale double my FPS?',
+        a: 'Usually not. 50% scale renders only a quarter of the pixels, but CPU work, the upscaler pass, memory bandwidth and the game engine do not shrink with it. The real FPS gain is often well below the pixel saving, and close to zero when the CPU is the limit.',
+      },
+      {
+        q: 'What does a resolution scale above 100% do?',
+        a: 'It supersamples: the game renders above your screen resolution and scales down for a sharper, less aliased image. 150% at 1080p renders 2880×1620, which is 2.25 times the pixels, so expect a large drop in FPS.',
+      },
+    ],
+  },
   'what-games-can-my-pc-run': {
     en: [
       {

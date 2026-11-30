@@ -525,8 +525,8 @@ export const TOOLS: Record<ToolSlug, ToolDefinition> = {
     related: ['fps-refresh-rate-calculator', 'vram-calculator', 'game-settings-optimizer'],
     content: localized(
       {
-        title: 'Resolution Scaling Calculator', shortDescription: 'Compare rendered pixel count and relative workload across resolutions.',
-        description: 'Calculate the internal rendered resolution for a scaling percentage and compare its pixel workload with another display mode.',
+        title: 'Resolution Scale Calculator – Render Resolution at Any %', shortDescription: 'Enter your resolution and scale % to get the exact render resolution (4K at 67% = 2573×1447) and how much the GPU pixel load changes. Free.',
+        description: 'Resolution scale calculator: enter a display resolution and a render scale percentage to get the internal render resolution used by in-game sliders, DLSS and FSR, then compare its pixel workload with native and another display mode.',
         resultGuide: 'Pixel ratio is not an FPS multiplier. Geometry shows the change in shaded pixels, while CPU limits, memory bandwidth, upscaler cost and game behavior affect the real frame-rate change.',
         methodologyOverview: 'Both dimensions are multiplied by the scale fraction. Their product gives rendered pixels; the result is compared with native and target pixel counts.',
         steps: ['Multiply width and height by the scale fraction.', 'Calculate rendered and target pixel totals.', 'Report percentage workload differences.'],
