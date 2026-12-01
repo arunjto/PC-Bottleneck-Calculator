@@ -142,10 +142,31 @@ const COPY: Record<Locale, {
 const FAQ_TOOL_NAME: Partial<Record<ToolSlug, Partial<Record<Locale, string>>>> = {
   'what-games-can-my-pc-run': { en: 'game compatibility checker', es: 'comprobador de juegos', ru: 'проверка игр' },
   'resolution-scaling-calculator': { en: 'resolution scale calculator' },
+  'component-comparison': { en: 'comparison tool' },
 };
 
 /** Extra intent-matching questions placed before the generic ones. */
 const EXTRA_FAQS: Partial<Record<ToolSlug, Partial<Record<Locale, Faq[]>>>> = {
+  'component-comparison': {
+    en: [
+      {
+        q: 'How do I compare two graphics cards?',
+        a: 'Choose Compare GPUs, pick the card you have or are considering as the baseline and the alternative second. The result shows the relative score gap, VRAM, clocks and board power, and which card leads in each. Use Swap components to flip the baseline.',
+      },
+      {
+        q: 'Can I compare a CPU with a GPU?',
+        a: 'Not directly. Their scores measure different jobs, so the tool only compares a CPU with a CPU or a GPU with a GPU. To check whether a particular processor and graphics card suit each other, use the bottleneck calculator, which shows which part limits frame rate at your resolution.',
+      },
+      {
+        q: 'Does a 20% higher score mean 20% more FPS?',
+        a: 'Not exactly. The score is a planning index, not a benchmark result. In GPU-heavy games at 1440p or 4K the FPS gain can come close to the score gap, but at 1080p or with a slower CPU it is often smaller. Estimate a specific game with the FPS calculator and check independent benchmarks.',
+      },
+      {
+        q: 'Can I share a comparison?',
+        a: 'Yes. After picking two parts, select Copy comparison link. The link opens the same pair for anyone you send it to.',
+      },
+    ],
+  },
   'resolution-scaling-calculator': {
     en: [
       {

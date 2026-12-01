@@ -17,6 +17,7 @@ import { getLocalizedPath } from '@/lib/path-translations';
 import { ToolCalculatorClient } from '@/components/tools/tool-calculator-client';
 import { ToolWorkedExample } from '@/components/tools/tool-worked-example';
 import { PriorityToolResources } from '@/components/tools/priority-tool-resources';
+import { ComparisonGuide } from '@/components/tools/comparison-guide';
 
 type PageParams = { lang: Locale; slug: string };
 
@@ -301,7 +302,7 @@ export default async function ToolPage({
           <p className="text-xl leading-8 text-muted-foreground">{content.description}</p>
         </header>
 
-        <section aria-label={content.title}>
+        <section id="tool-calculator" aria-label={content.title} className="scroll-mt-20">
           <ToolCalculatorClient slug={tool.slug} lang={lang} />
         </section>
 
@@ -316,6 +317,7 @@ export default async function ToolPage({
         </section>
 
         {tool.slug === 'vram-calculator' && <VramEducationSection lang={lang} />}
+        {tool.slug === 'component-comparison' && <ComparisonGuide lang={lang} />}
 
         <section id="methodology" aria-labelledby="methodology-title" className="scroll-mt-20 space-y-6">
           <header className="space-y-3">
