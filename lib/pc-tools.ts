@@ -177,9 +177,9 @@ export const TOOLS: Record<ToolSlug, ToolDefinition> = {
     related: ['cpu-upgrade-calculator', 'gpu-upgrade-calculator', 'bottleneck-calculator'],
     content: localized(
       {
-        title: 'CPU & GPU Comparison Tool',
-        shortDescription: 'Compare two processors or graphics cards side by side with transparent planning metrics.',
-        description: 'Compare two CPUs or two GPUs using normalized planning scores, core or VRAM capacity, clocks, listed power, architecture and release data—without unreliable live-price claims.',
+        title: 'CPU & GPU Comparison Tool: Compare Any Two Side by Side',
+        shortDescription: 'Compare two graphics cards or two processors side by side: performance score, VRAM or cores, clocks and power, e.g. RTX 5070 vs RX 9070. Free.',
+        description: 'Pick two GPUs or two CPUs to see how far apart they are on relative performance score, VRAM or core count, clocks, listed power and platform, then check what that gap means for your own build.',
         resultGuide: 'Use the category leaders to identify factual trade-offs rather than treating one component as universally better. A higher normalized score suggests broader performance positioning, while power, socket, VRAM and workload needs can change the practical choice.',
         methodologyOverview: 'The tool compares components only within the same class. It treats the first selection as the baseline, calculates relative score and power differences, derives a simple score-per-watt planning index, and reports category leaders without converting the score gap into claimed real-world FPS.',
         steps: ['Choose CPU or GPU mode and select two different models.', 'Compare listed specifications and calculate differences relative to the first model.', 'Review category leaders, compatibility notes and manufacturer specifications before deciding.'],

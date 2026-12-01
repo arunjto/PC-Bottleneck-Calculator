@@ -90,6 +90,16 @@ export function ToolCalculatorClient({ slug, lang }: Props) {
       const query = window.location.search.slice(1);
       window.history.replaceState(null, '', `${window.location.pathname}#${query}`);
     }
+
+    // In-page links such as "#type=gpu&first=...&second=..." load a new selection.
+    // Plain anchors like "#methodology" have no "=" and are ignored.
+    const onHashChange = () => {
+      if (!window.location.hash.includes('=')) return;
+      setInitialSelection(readClientSelection());
+      document.getElementById('tool-calculator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   if (initialSelection === null) {
@@ -104,6 +114,7 @@ export function ToolCalculatorClient({ slug, lang }: Props) {
   if (slug === 'component-comparison') {
     return (
       <ComponentComparison
+        key={JSON.stringify(initialSelection)}
         lang={lang}
         cpus={data.cpus}
         gpus={data.gpus}
