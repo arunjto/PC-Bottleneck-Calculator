@@ -676,7 +676,7 @@
                     "Verifica uscite video, supporto driver ed eventuali adattatori o cavi nativi necessari."
                 ],
                 "open_psu": "Apri il Calcolatore PSU precompilato",
-                "power_note": "I valori usano dati CPU/GPU pubblicati, un margine generale di 150 W e il 30% di riserva, arrotondati a un taglio PSU comune. Non modellano completamente picchi transitori, limiti di fabbrica, età del PSU, rail o connettori."
+                "power_note": "I valori usano dati CPU/GPU pubblicati, un margine generale di 150 W e il 20% di riserva, arrotondati a un taglio PSU comune. Non modellano completamente picchi transitori, limiti di fabbrica, età del PSU, rail o connettori."
             },
             "limitation": "Solo una stima di pianificazione, non un benchmark misurato o un consiglio d’acquisto. Prima dell’upgrade verifica test specifici, socket e BIOS, compatibilità RAM, spazio nel case, potenza dell’alimentatore e connettori."
         },
@@ -930,7 +930,7 @@
         "faqs": [
             {
                 "q": "Come determina il calcolatore il wattaggio richiesto?",
-                "a": "Il calcolatore combina la potenza pubblicata di CPU e GPU con quote visibili per scheda madre, memoria, unità, raffreddamento, ventole e carichi opzionali selezionati, poi applica un margine del 15–50%. È una stima di pianificazione, non una misurazione o certificazione elettrica."
+                "a": "Il calcolatore combina il limite di potenza massimo della CPU (Maximum Turbo Power Intel o PPT AMD), la potenza della GPU con quote visibili per scheda madre, memoria, unità, raffreddamento, ventole e carichi opzionali selezionati, poi applica un margine del 10–40%. Il taglio consigliato non scende mai sotto il valore PSU pubblicato dal produttore della GPU, quando esiste. È una stima di pianificazione, non una misurazione o certificazione elettrica."
             },
             {
                 "q": "È dannoso usare un PSU con wattaggio molto superiore?",
@@ -974,11 +974,11 @@
         "vendor_check": "Prima dell'acquisto verifica wattaggio minimo e connettori richiesti dal produttore della GPU e dal partner della scheda.",
         "categories": {
             "min": "Stima con margine ridotto",
-            "min_desc": "Carico calcolato più 15% di margine; non è un consiglio di acquisto.",
+            "min_desc": "Carico calcolato più 10% di margine; non è un consiglio di acquisto.",
             "rec": "Stima di pianificazione",
-            "rec_desc": "Carico calcolato più 30% di margine, arrotondato a un taglio PSU comune.",
+            "rec_desc": "Carico calcolato più 20% di margine, arrotondato a un taglio PSU comune.",
             "future": "Taglio comune orientato agli upgrade",
-            "future_desc": "Taglio PSU comune successivo oltre la soglia calcolata con il 50% di margine.",
+            "future_desc": "Taglio PSU comune successivo oltre la soglia calcolata con il 40% di margine.",
             "calculated_threshold": "Soglia calcolata"
         },
         "breakdown": {
@@ -1077,11 +1077,11 @@
         "why_title": "Cosa dovrebbe dirti il risultato del wattaggio PSU?",
         "why_desc": "Un buon <strong>calcolatore PSU</strong> rende visibili le proprie ipotesi. Questa pagina considera base della scheda madre, RAM, archiviazione, ventole, raffreddamento e carichi opzionali invece di nascondere un unico sovraccarico non spiegato. Separa inoltre una stima più stretta da un obiettivo normale e da uno scenario orientato all'upgrade, così puoi verificare e adattare il risultato per una seconda GPU, una scheda di acquisizione, un loop personalizzato, limiti di potenza aumentati o dispositivi USB insoliti.",
         "how_title": "Come stima la configurazione il calcolatore PSU?",
-        "how_desc_1": "Seleziona prima il modello esatto di CPU e GPU, poi aggiungi solo i componenti e i carichi opzionali che userai davvero. Il calcolatore combina i valori di potenza pubblicati di CPU e GPU con le quote dei componenti selezionati e mostra tre scenari: margine del 15% per una configurazione stock nota, 30% per la pianificazione generale e 50% quando upgrade futuri o incertezza giustificano più capacità. La formula di pianificazione è <strong>(CPU + GPU + quote selezionate) × 1,30</strong>, arrotondata a un taglio PSU comune quando possibile.",
-        "how_desc_2": "Esempio: una CPU da 120W, una GPU da 250W e una quota piattaforma da 100W producono una stima base di 470W; 470W × 1,30 = 611W, quindi 650W è il taglio pratico successivo. Se il produttore della GPU esatta indica un minimo di 750W o un connettore diverso, vale il requisito più alto. Leggi la <a href=\"/it/metodologia\" class=\"text-primary hover:underline\">metodologia completa del calcolo PSU</a> per le ipotesi di ogni quota. È una pianificazione della capacità, non una misura alla presa, una certificazione di laboratorio o una garanzia sul comportamento di ogni modello PSU durante i picchi transitori.",
+        "how_desc_1": "Seleziona prima il modello esatto di CPU e GPU, poi aggiungi solo i componenti e i carichi opzionali che userai davvero. Il calcolatore combina i valori di potenza pubblicati di CPU e GPU con le quote dei componenti selezionati e mostra tre scenari: margine del 10% per una configurazione stock nota, 20% per la pianificazione generale e 40% quando upgrade futuri o incertezza giustificano più capacità. La formula di pianificazione è <strong>(CPU + GPU + quote selezionate) × 1,20</strong>, arrotondata a un taglio PSU comune quando possibile.",
+        "how_desc_2": "Esempio: una CPU da 120W, una GPU da 250W e una quota piattaforma da 100W producono una stima base di 470W; 470W × 1,20 = 564W, quindi 600W è il taglio pratico successivo. Se il produttore della GPU esatta indica un minimo di 750W o un connettore diverso, vale il requisito più alto. Leggi la <a href=\"/it/metodologia\" class=\"text-primary hover:underline\">metodologia completa del calcolo PSU</a> per le ipotesi di ogni quota. È una pianificazione della capacità, non una misura alla presa, una certificazione di laboratorio o una garanzia sul comportamento di ogni modello PSU durante i picchi transitori.",
         "benefits_title": "Cosa verificare dopo aver calcolato il wattaggio PSU",
         "benefits_list": [
-            "<strong>Scegli lo scenario corretto:</strong> Considera il risultato al 30% come punto di partenza normale per la configurazione attuale. Il 15% è un confronto più stretto, mentre il 50% ha senso per un upgrade definito o un carico insolito.",
+            "<strong>Scegli lo scenario corretto:</strong> Considera il risultato al 20% come punto di partenza normale per la configurazione attuale. Il 10% è un confronto più stretto, mentre il 40% ha senso per un upgrade definito o un carico insolito.",
             "<strong>Applica il requisito della GPU esatta:</strong> Confronta il risultato con la potenza di sistema raccomandata dal produttore della scheda. Se la documentazione richiede di più, quel requisito prevale sull'aritmetica generica.",
             "<strong>Controlla connettori e cavi:</strong> Verifica PCIe 8-pin oppure 12VHPWR/12V-2x6 nativo, il numero di cavi e la capacità 12V del PSU. Non riutilizzare cavi modulari di un altro modello solo perché la spina entra.",
             "<strong>Separa efficienza e qualità:</strong> 80 PLUS descrive l'efficienza in punti di test definiti; non dimostra protezioni, risposta ai transitori, rumore, temperature o affidabilità. Cerca test indipendenti del modello e della revisione esatti.",

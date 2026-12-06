@@ -2,7 +2,7 @@
 title: "How Much PSU Wattage Do You Need? A Practical Sizing Guide"
 description: "Calculate an appropriate PC power-supply size from CPU, GPU, component load, headroom, connectors, and manufacturer guidance, with five worked examples."
 date: "2026-07-30"
-updated: "2026-07-30"
+updated: "2026-12-06"
 author: "Arun Kumar Yadav"
 category: "Hardware"
 tags: ["PSU", "Power Supply", "PC Build", "Gaming PC", "Wattage", "Hardware"]
@@ -29,10 +29,11 @@ For an initial planning estimate:
 Our standard planning formula is:
 
 ```text
-Planning wattage = (CPU + GPU + rest-of-system allowance) × 1.30
+Planning wattage = (CPU max power + GPU + rest-of-system allowance) × 1.20
+Recommended size = the larger of that result (rounded up) and the GPU maker's system PSU figure
 ```
 
-That 30% is a planning margin, not a universal engineering law. A locked-down office PC, an overclocked workstation and a system intended for a future GPU upgrade do not need identical margins. PSU quality, connector support and the manufacturer's instructions can also matter more than a small difference in calculated wattage.
+That 20% is a planning margin, not a universal engineering law. It is applied to the CPU's maximum power limit, not its lower base rating, so the margin is not spent covering a number that was too small to begin with. A locked-down office PC, an overclocked workstation and a system intended for a future GPU upgrade do not need identical margins. PSU quality, connector support and the manufacturer's instructions can also matter more than a small difference in calculated wattage.
 
 <CalculatorLink href="/en/psu-calculator">Estimate your build with the PSU Wattage Calculator</CalculatorLink>
 
@@ -88,11 +89,11 @@ Headroom protects against estimation error, workload variation, component upgrad
 
 | Headroom scenario | Calculation | Appropriate when |
 |---|---:|---|
-| Tight, known configuration | Base load × 1.15 | Fixed stock hardware, reliable inputs and no meaningful upgrades |
-| General planning | Base load × 1.30 | Typical gaming or productivity build |
-| Upgrade-oriented | Base load × 1.50 | Planned higher-power GPU, extra drives or substantial future expansion |
+| Tight, known configuration | Base load × 1.10 | Fixed stock hardware, reliable inputs and no meaningful upgrades |
+| General planning | Base load × 1.20 | Typical gaming or productivity build |
+| Upgrade-oriented | Base load × 1.40 | Planned higher-power GPU, extra drives or substantial future expansion |
 
-A 30% margin does not imply that the PC will normally use 77% of the PSU rating. Gaming rarely makes every component draw its maximum simultaneously, while stress tests may create a different load pattern. The margin is capacity planning, not a prediction of everyday consumption.
+A 20% margin does not imply that the PC will normally use 83% of the PSU rating. Gaming rarely makes every component draw its maximum simultaneously, while stress tests may create a different load pattern. The margin is capacity planning, not a prediction of everyday consumption.
 
 ### Step 5: Round Up and Check the Manufacturer
 
@@ -118,7 +119,7 @@ The following examples use power profiles rather than claiming measured consumpt
 | **Estimated base load** | **260W** |
 
 ```text
-260W × 1.30 = 338W
+260W × 1.20 = 312W
 Round up to the next practical size = 450W
 ```
 
@@ -134,11 +135,11 @@ A reputable 450W unit can satisfy this calculation if it has the required GPU co
 | **Estimated base load** | **425W** |
 
 ```text
-425W × 1.30 = 552.5W
-Rounded planning result = 600W
+425W × 1.20 = 510W
+Rounded planning result = 550W
 ```
 
-In the retail market, a good 650W model may be easier to find and may match the GPU vendor's recommendation. That extra 50W is not harmful: it simply provides unused output capacity. Compare the 12V capability, protections, cables, acoustic performance and warranty instead of selecting a lower-quality 600W unit solely because it is numerically closer to the estimate.
+In the retail market, a good 650W model may be easier to find and may match the GPU vendor's recommendation. That extra 100W is not harmful: it simply provides unused output capacity. Compare the 12V capability, protections, cables, acoustic performance and warranty instead of selecting a lower-quality 550W unit solely because it is numerically closer to the estimate.
 
 ### Example 3: High-End Gaming PC
 
@@ -150,11 +151,11 @@ In the retail market, a good 650W model may be easier to find and may match the 
 | **Estimated base load** | **650W** |
 
 ```text
-650W × 1.30 = 845W
-Rounded planning result = 850W
+650W × 1.20 = 780W
+Rounded planning result = 800W
 ```
 
-An 850W PSU is the arithmetic result, but this is where exact documentation becomes decisive. Confirm whether the card specifies 850W or more, whether the PSU natively supports the required connector, and whether CPU or GPU power limits will be raised. If both major components can exceed the worksheet inputs, moving to a high-quality 1000W unit is a defensible engineering decision rather than arbitrary oversizing.
+An 800W PSU is the arithmetic result, but this is where exact documentation becomes decisive. A 360W card such as the RTX 5080 comes with an 850W system recommendation from NVIDIA, so our calculator recommends 850W for that card rather than 800W. Confirm whether your exact card specifies 850W or more, whether the PSU natively supports the required connector, and whether CPU or GPU power limits will be raised. If both major components can exceed the worksheet inputs, moving to a high-quality 1000W unit is a defensible engineering decision rather than arbitrary oversizing.
 
 ### Example 4: CPU-Heavy Workstation
 
@@ -166,11 +167,11 @@ An 850W PSU is the arithmetic result, but this is where exact documentation beco
 | **Estimated base load** | **780W** |
 
 ```text
-780W × 1.30 = 1,014W
-Rounded planning result = 1,200W in our calculator's standard size list
+780W × 1.20 = 936W
+Rounded planning result = 1000W
 ```
 
-This example illustrates why workload matters. A gaming estimate may assume the CPU and GPU rarely sustain their maximums together, but rendering, simulation or GPU compute can keep both heavily loaded. A carefully selected 1100W unit could satisfy an independent engineering assessment, while a calculator that offers only common preset sizes rounds to 1200W. The calculator's rounded answer is a purchasing category, not evidence that the workstation constantly draws 1,200W.
+This example illustrates why workload matters. A gaming estimate may assume the CPU and GPU rarely sustain their maximums together, but rendering, simulation or GPU compute can keep both heavily loaded. If both parts will also run with raised power limits, turn on the calculator's overclocking option: it adds 15% to the CPU and GPU figures, which moves this build to 1200W. The rounded answer is a purchasing category, not evidence that the workstation constantly draws that much.
 
 ### Example 5: Planning for a Future GPU
 
@@ -178,11 +179,11 @@ The current system uses a 120W CPU, a 250W GPU and a 100W platform allowance:
 
 ```text
 Current base load = 120W + 250W + 100W = 470W
-General plan = 470W × 1.30 = 611W → 650W
-Upgrade plan = 470W × 1.50 = 705W → 750W
+General plan = 470W × 1.20 = 564W → 600W
+Upgrade plan = 470W × 1.40 = 658W → 700W
 ```
 
-Buying 750W today makes sense only if the intended upgrade fits that capacity and connector set. If the future card may require 850W and a native high-power connector, buying a modern 850W PSU now can avoid paying twice. Conversely, buying 1000W for an undefined possibility offers little value when the next upgrade could also change connector standards, case format or platform requirements.
+Buying 700W or 750W today makes sense only if the intended upgrade fits that capacity and connector set. If the future card may require 850W and a native high-power connector, buying a modern 850W PSU now can avoid paying twice. Conversely, buying 1000W for an undefined possibility offers little value when the next upgrade could also change connector standards, case format or platform requirements.
 
 ## Efficiency Ratings: What They Do and Do Not Tell You
 
@@ -244,7 +245,7 @@ A calculator is a planning tool, not a substitute for model-specific documentati
 6. **Quality cannot be reduced to watts.** A stable, well-protected 750W unit may be a safer choice than a poorly designed product with a larger label.
 7. **Environment matters.** High temperature, restricted airflow and manufacturer derating rules can reduce available margin.
 
-Our PSU calculator uses published CPU and GPU figures, adds a selected component allowance, shows 15%, 30% and 50% headroom scenarios, and rounds the 30% planning result to a common PSU size. It does not claim to measure your computer.
+Our PSU calculator uses each CPU's maximum power limit (Intel's Maximum Turbo Power or AMD's PPT) and the GPU's board power, adds a selected component allowance, shows 10%, 20% and 40% headroom scenarios, and rounds the 20% planning result to a common PSU size. Where NVIDIA or Intel publish a system PSU figure for the card, the recommended size never goes below it. It does not claim to measure your computer.
 
 If power headroom is only one of several concerns, use the [PC Upgrade Priority Calculator](/en/tools/pc-upgrade-priority-calculator) to rank the next change. For complete-system context, compare the power assumptions in the [Core i5-14600K and RTX 4070 Super build](/en/builds/core-i5-14600k-rtx-4070-super) with the higher-end [Ryzen 7 9800X3D and RTX 5080 build](/en/builds/ryzen-7-9800x3d-rtx-5080).
 

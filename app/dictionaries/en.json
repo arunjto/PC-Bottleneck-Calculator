@@ -941,7 +941,7 @@
                     "Verify the display outputs, driver support and any required adapter or native cable."
                 ],
                 "open_psu": "Open prefilled PSU Calculator",
-                "power_note": "Power values use published CPU/GPU figures plus a broad 150 W allowance and 30% planning headroom, rounded up to a common PSU size. They do not model transient spikes, factory limits, PSU age, rail design or connector availability."
+                "power_note": "Power values use published CPU/GPU figures plus a broad 150 W allowance and 20% planning headroom, rounded up to a common PSU size. They do not model transient spikes, factory limits, PSU age, rail design or connector availability."
             },
             "limitation": "Planning estimate only—not a measured benchmark or purchasing recommendation. Verify game-specific tests, motherboard socket and BIOS support, RAM compatibility, case clearance, PSU wattage and connectors before upgrading."
         },
@@ -1183,9 +1183,9 @@
         }
     },
     "psu_page": {
-        "title": "PSU Calculator - How Much Wattage Does My PC Need? (Free 2026)",
-        "description": "Estimate a PSU planning range for your PC build from published CPU and GPU power figures, component allowances, and configurable headroom.",
-        "hero_title": "PSU Wattage Calculator",
+        "title": "PSU Calculator – PC Power Supply Wattage Calculator (2026)",
+        "description": "Pick your CPU and GPU to get minimum and recommended PSU wattage, GPU spike headroom and 12V-2x6 connector checks. Covers RTX 50 and RX 9000. Free.",
+        "hero_title": "PSU Calculator: How Much Power Supply Wattage Does Your PC Need?",
         "hero_subtitle": "Select your core components to estimate system load and a PSU planning range, then verify the hardware maker's requirements.",
         "interlink_title": "Got your power sorted?",
         "interlink_desc": "Now, make sure your CPU and GPU are a balanced match for peak performance. An unbalanced system can waste your hardware's potential.",
@@ -1195,7 +1195,7 @@
         "faqs": [
             {
                 "q": "How does the PSU calculator determine the required wattage?",
-                "a": "The calculator combines published CPU and GPU power figures with visible allowances for the motherboard, memory, storage, cooling, fans, and any optional loads you select, then applies 15–50% headroom. It is a planning estimate, not an electrical measurement or certification."
+                "a": "The calculator combines each CPU's maximum power limit (Intel Maximum Turbo Power or AMD PPT), the GPU's board power with visible allowances for the motherboard, memory, storage, cooling, fans, and any optional loads you select, then applies 10–40% headroom. The recommended size never goes below the GPU maker's published PSU figure where one exists. It is a planning estimate, not an electrical measurement or certification."
             },
             {
                 "q": "Is it bad to use a PSU with much higher wattage than needed?",
@@ -1239,11 +1239,11 @@
         "vendor_check": "Before purchasing, verify the GPU vendor and board partner's minimum PSU wattage and connector requirements.",
         "categories": {
             "min": "Lower-headroom estimate",
-            "min_desc": "Calculated load plus 15% headroom; not a purchase recommendation.",
+            "min_desc": "Calculated load plus 10% headroom; not a purchase recommendation.",
             "rec": "Planning estimate",
-            "rec_desc": "Calculated load plus 30% headroom, rounded to a common PSU size.",
+            "rec_desc": "Calculated load plus 20% headroom, rounded to a common PSU size.",
             "future": "Upgrade-oriented common size",
-            "future_desc": "Next common PSU size above the calculated 50% headroom threshold.",
+            "future_desc": "Next common PSU size above the calculated 40% headroom threshold.",
             "calculated_threshold": "Calculated threshold"
         },
         "breakdown": {
@@ -1342,11 +1342,11 @@
         "why_title": "What Should a PSU Wattage Result Tell You?",
         "why_desc": "A useful <strong>PSU calculator</strong> should make its assumptions visible. This page accounts for the motherboard platform, RAM, storage, fans, cooling, and optional loads instead of hiding one unexplained overhead number. It also separates a tighter estimate from a normal planning target and an upgrade-oriented scenario. That makes the result easier to audit and adjust when your build includes a second GPU, capture card, custom loop, raised power limits, or unusual USB loads.",
         "how_title": "How Does the PSU Calculator Estimate Your Build?",
-        "how_desc_1": "Select the exact CPU and GPU first, then add only the components and optional loads that you will actually run. The calculator combines the published CPU and GPU power figures with the selected component allowances and shows three scenarios: 15% headroom for a known stock configuration, 30% for general build planning, and 50% when future upgrades or uncertainty justify more capacity. The planning formula is <strong>(CPU + GPU + selected allowances) × 1.30</strong>, rounded up to a common PSU size where possible.",
-        "how_desc_2": "For example, a 120W CPU, 250W GPU, and 100W platform allowance produce a 470W base estimate; 470W × 1.30 = 611W, so 650W is the next practical planning size. If the exact GPU manufacturer specifies a 750W minimum or a different connector, use the higher valid requirement. Read the <a href=\"/en/methodology\" class=\"text-primary hover:underline\">full PSU calculation methodology</a> for the assumptions behind each allowance. This is capacity planning—not a wall-power measurement, laboratory certification, or guarantee that a particular PSU model will handle every transient event.",
+        "how_desc_1": "Select the exact CPU and GPU first, then add only the components and optional loads that you will actually run. The calculator combines the published CPU and GPU power figures with the selected component allowances and shows three scenarios: 10% headroom for a known stock configuration, 20% for general build planning, and 40% when future upgrades or uncertainty justify more capacity. The planning formula is <strong>(CPU + GPU + selected allowances) × 1.20</strong>, rounded up to a common PSU size where possible.",
+        "how_desc_2": "For example, a 120W CPU, 250W GPU, and 100W platform allowance produce a 470W base estimate; 470W × 1.20 = 564W, so 600W is the next practical planning size. If the exact GPU manufacturer specifies a 750W minimum or a different connector, use the higher valid requirement. Read the <a href=\"/en/methodology\" class=\"text-primary hover:underline\">full PSU calculation methodology</a> for the assumptions behind each allowance. This is capacity planning—not a wall-power measurement, laboratory certification, or guarantee that a particular PSU model will handle every transient event.",
         "benefits_title": "What to Check After Calculating PSU Wattage",
         "benefits_list": [
-            "<strong>Choose the right tier:</strong> Treat the 30% result as the normal starting point for the current build. Use the 15% figure for comparison, not as an automatic buying recommendation, and use the 50% figure when a defined upgrade or unusual load justifies it.",
+            "<strong>Choose the right tier:</strong> Treat the 20% result as the normal starting point for the current build. Use the 10% figure for comparison, not as an automatic buying recommendation, and use the 40% figure when a defined upgrade or unusual load justifies it.",
             "<strong>Apply the exact GPU requirement:</strong> Compare the result with the graphics-card manufacturer's recommended system PSU. When the documented requirement is higher, it takes priority over generic arithmetic.",
             "<strong>Check connectors and cables:</strong> Confirm the required PCIe 8-pin or native 12VHPWR/12V-2x6 connection, the number of cable runs, and the PSU's 12V capability. Never reuse modular cables from another PSU just because the plug fits.",
             "<strong>Separate efficiency from quality:</strong> 80 PLUS describes conversion efficiency at defined test points; it does not prove protections, transient behaviour, noise, temperature performance, or long-term reliability. Check independent testing of the exact model and revision.",

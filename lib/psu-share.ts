@@ -13,6 +13,8 @@ export type PsuShareConfig = {
   secondGpu: string;
   peripherals: PsuPeripheralSelection;
   efficiency: string;
+  /** Wattage of a PSU the user already owns; 0 when not entered. */
+  currentPsu: number;
 };
 
 const coolingTypes = new Set<PsuCoolingType>(['air', 'aio', 'customLoop']);
@@ -54,6 +56,7 @@ export function parsePsuShareParams(search: string | URLSearchParams): PsuShareC
     secondGpu: secondGpu && secondGpu !== gpu && allGPUs.some((item) => item.id === secondGpu) ? secondGpu : '',
     peripherals,
     efficiency: efficiencyTypes.has(params.get('eff') ?? '') ? params.get('eff') ?? '' : '',
+    currentPsu: getInt(params, 'cur', 0, 3000),
   };
 }
 
@@ -77,5 +80,6 @@ export function serializePsuShareConfig(config: PsuShareConfig) {
     eff: config.efficiency,
   });
   if (config.secondGpu) params.set('gpu2', config.secondGpu);
+  if (config.currentPsu > 0) params.set('cur', String(config.currentPsu));
   return params;
 }

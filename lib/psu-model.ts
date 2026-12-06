@@ -1,4 +1,19 @@
-export type PsuModelComponent = { tdp: number };
+import { getCpuMaxPower, type CpuPowerInput } from '@/lib/cpu-power';
+import { getGpuVendorPower } from '@/lib/gpu-vendor-power';
+
+/** CPU or GPU as the PSU model needs it. `id` / `brand` unlock the maker data. */
+export type PsuModelComponent = CpuPowerInput;
+
+/**
+ * Headroom on top of the estimated load. CPU power is the maker's sustained
+ * limit (see lib/cpu-power.ts), so 20% for the planning size lines the result
+ * up with GPU makers' own system figures for the same test system.
+ */
+export const PSU_HEADROOM = {
+  lower: 1.1,
+  planning: 1.2,
+  upgrade: 1.4,
+} as const;
 
 export const COMMON_PSU_WATTAGES = [450, 500, 550, 600, 650, 700, 750, 800, 850, 1000, 1200, 1500] as const;
 
@@ -72,6 +87,53 @@ export function assessPsuTransientRisk(
   };
 }
 
+/**
+ * GPUs above this board power usually use a high-current (12VHPWR / 12V-2x6)
+ * connector and are covered by the stricter ATX 3.x excursion test points.
+ */
+export const PSU_HIGH_CURRENT_GPU_THRESHOLD = 225;
+
+function getGpuExcursionFactor(gpuPower: number) {
+  const shortest = PSU_TRANSIENT_REFERENCE[0];
+  const percent = gpuPower > PSU_HIGH_CURRENT_GPU_THRESHOLD
+    ? shortest.withHighCurrentConnector
+    : shortest.withoutHighCurrentConnector;
+  return percent / 100;
+}
+
+/**
+ * Rough worst-case momentary system draw: the steady estimated load plus the
+ * extra GPU power implied by the shortest (100 µs) ATX 3.0 excursion test
+ * point. It explains why spikes matter; it is not a measurement and it is not
+ * the wattage a PSU label has to match.
+ */
+export function estimatePsuSpikePeak(
+  estimatedLoad: number,
+  gpuPower: number,
+  secondGpuPower = 0,
+): number {
+  const extra = [gpuPower, secondGpuPower]
+    .filter((power) => power > 0)
+    .reduce((sum, power) => sum + power * (getGpuExcursionFactor(power) - 1), 0);
+  return Math.round((estimatedLoad + extra) / 10) * 10;
+}
+
+export type CurrentPsuVerdict = 'enough' | 'tight' | 'upgrade' | 'too-small';
+
+/**
+ * Compares a PSU the user already owns with the same thresholds the result
+ * card shows, so "is my PSU enough?" never disagrees with the recommendation.
+ */
+export function assessCurrentPsu(
+  currentWattage: number,
+  estimate: Pick<PSUPlanningEstimate, 'estimatedLoad' | 'lowerHeadroomEstimate' | 'planningWattage'>,
+): CurrentPsuVerdict {
+  if (currentWattage >= estimate.planningWattage) return 'enough';
+  if (currentWattage >= estimate.lowerHeadroomEstimate) return 'tight';
+  if (currentWattage >= estimate.estimatedLoad) return 'upgrade';
+  return 'too-small';
+}
+
 export type PsuCoolingType = keyof typeof PSU_COMPONENT_ASSUMPTIONS.cooling;
 
 export type PsuPeripheralSelection = {
@@ -118,6 +180,8 @@ export type PsuPeripheralBreakdown = {
   manualExtra: number;
 };
 
+export type PsuPlanningSource = 'estimate' | 'gpu-maker';
+
 export interface PSUPlanningEstimate {
   estimatedLoad: number;
   lowerHeadroomEstimate: number;
@@ -126,10 +190,16 @@ export interface PSUPlanningEstimate {
   upgradeHeadroomEstimate: number;
   upgradePlanningWattage: number;
   systemOverhead: number;
+  /** Planning size from the load estimate alone, before the GPU-maker floor. */
+  estimatedPlanningWattage: number;
+  /** GPU maker's published system PSU figure, 0 when unknown. */
+  gpuMakerMinimum: number;
+  planningSource: PsuPlanningSource;
 }
 
 export interface DetailedPSUPlanningEstimate extends PSUPlanningEstimate {
   peripheralBreakdown: PsuPeripheralBreakdown;
+  cpuPower: number;
 }
 
 export function roundUpToCommonPSUWattage(requiredWattage: number): number {
@@ -143,20 +213,33 @@ export function estimatePSUPlanning(
   gpu: PsuModelComponent,
   systemOverhead = 150
 ): PSUPlanningEstimate {
-  return estimatePSUPlanningFromPower(cpu.tdp, gpu.tdp, systemOverhead);
+  return estimatePSUPlanningFromPower(
+    getCpuMaxPower(cpu),
+    gpu.tdp,
+    systemOverhead,
+    getGpuVendorPower(gpu.id)?.watts ?? 0,
+  );
 }
 
+/**
+ * Core arithmetic. `cpuPower` must already be the CPU's sustained limit (use
+ * getCpuMaxPower); `gpuMakerMinimum` is the GPU maker's published system PSU
+ * figure, which the recommended size never goes below.
+ */
 export function estimatePSUPlanningFromPower(
   cpuPower: number,
   gpuPower: number,
-  systemOverhead = 150
+  systemOverhead = 150,
+  gpuMakerMinimum = 0,
 ): PSUPlanningEstimate {
   const estimatedLoad = cpuPower + gpuPower + systemOverhead;
-  const lowerHeadroomEstimate = Math.round(estimatedLoad * 1.15);
-  const planningEstimate = Math.round(estimatedLoad * 1.3);
-  const upgradeHeadroomEstimate = Math.round(estimatedLoad * 1.5);
-  const planningWattage = roundUpToCommonPSUWattage(planningEstimate);
-  const upgradePlanningWattage = roundUpToCommonPSUWattage(upgradeHeadroomEstimate);
+  const lowerHeadroomEstimate = Math.round(estimatedLoad * PSU_HEADROOM.lower);
+  const planningEstimate = Math.round(estimatedLoad * PSU_HEADROOM.planning);
+  const upgradeHeadroomEstimate = Math.round(estimatedLoad * PSU_HEADROOM.upgrade);
+  const estimatedPlanningWattage = roundUpToCommonPSUWattage(planningEstimate);
+  const floor = Math.max(0, gpuMakerMinimum);
+  const planningWattage = Math.max(estimatedPlanningWattage, floor);
+  const upgradePlanningWattage = Math.max(roundUpToCommonPSUWattage(upgradeHeadroomEstimate), planningWattage);
 
   return {
     estimatedLoad,
@@ -166,6 +249,9 @@ export function estimatePSUPlanningFromPower(
     upgradeHeadroomEstimate,
     upgradePlanningWattage,
     systemOverhead,
+    estimatedPlanningWattage,
+    gpuMakerMinimum: floor,
+    planningSource: floor > estimatedPlanningWattage ? 'gpu-maker' : 'estimate',
   };
 }
 
@@ -176,7 +262,8 @@ export function estimateDetailedPSUPlanning(
   secondGpuPower = 0,
 ): DetailedPSUPlanningEstimate {
   const assumptions = PSU_COMPONENT_ASSUMPTIONS;
-  const overclockingBase = cpu.tdp + gpu.tdp + secondGpuPower;
+  const cpuPower = getCpuMaxPower(cpu);
+  const overclockingBase = cpuPower + gpu.tdp + secondGpuPower;
   const peripheralBreakdown: PsuPeripheralBreakdown = {
     platform: assumptions.platform,
     memory: Math.max(0, peripherals.ramSticks) * assumptions.ramStick,
@@ -197,7 +284,8 @@ export function estimateDetailedPSUPlanning(
   const systemOverhead = Object.values(peripheralBreakdown).reduce((sum, watts) => sum + watts, 0);
 
   return {
-    ...estimatePSUPlanningFromPower(cpu.tdp, gpu.tdp, systemOverhead),
+    ...estimatePSUPlanningFromPower(cpuPower, gpu.tdp, systemOverhead, getGpuVendorPower(gpu.id)?.watts ?? 0),
     peripheralBreakdown,
+    cpuPower,
   };
 }

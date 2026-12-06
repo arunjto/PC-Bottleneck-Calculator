@@ -42,9 +42,7 @@ export function PsuContent({ dict }: { dict: any }) {
             {/* How It Works */}
             <section className="bg-card rounded-xl p-6 mb-8 border border-gray-200/60 dark:border-gray-700/60 shadow-sm">
               <h2 className="text-xl font-semibold mb-4">{t.how_title}</h2>
-              <p className="text-justify leading-7">
-                {t.how_desc_1}
-              </p>
+              <p className="text-justify leading-7" dangerouslySetInnerHTML={{ __html: t.how_desc_1 }} />
               <p className="text-justify leading-7 mt-4" dangerouslySetInnerHTML={{ __html: t.how_desc_2 }} />
             </section>
 

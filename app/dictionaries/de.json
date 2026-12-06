@@ -1193,7 +1193,7 @@
         "faqs": [
             {
                 "q": "Wie bestimmt der Netzteil-Rechner die erforderliche Wattzahl?",
-                "a": "Der Rechner kombiniert CPU- und GPU-Leistungswerte mit sichtbaren Pauschalen für Mainboard, Speicher, Laufwerke, Kühlung, Lüfter und gewählte optionale Lasten und wendet 15–50% Spielraum an. Das ist eine Planungsschätzung, keine elektrische Messung oder Zertifizierung."
+                "a": "Der Rechner kombiniert das maximale CPU-Leistungslimit (Intel Maximum Turbo Power oder AMD PPT), die GPU-Leistung mit sichtbaren Pauschalen für Mainboard, Speicher, Laufwerke, Kühlung, Lüfter und gewählte optionale Lasten und wendet 10–40% Spielraum an. Die Empfehlung liegt nie unter dem veröffentlichten Netzteilwert des GPU-Herstellers, sofern vorhanden. Das ist eine Planungsschätzung, keine elektrische Messung oder Zertifizierung."
             },
             {
                 "q": "Ist es schlecht, ein Netzteil mit viel höherer Wattzahl als nötig zu nutzen?",
@@ -1237,11 +1237,11 @@
         "vendor_check": "Prüfen Sie vor dem Kauf die Mindestleistung und Anschlussanforderungen des GPU-Herstellers und Board-Partners.",
         "categories": {
             "min": "Schätzung mit kleinem Spielraum",
-            "min_desc": "Berechnete Last plus 15% Spielraum; keine Kaufempfehlung.",
+            "min_desc": "Berechnete Last plus 10% Spielraum; keine Kaufempfehlung.",
             "rec": "Planungsschätzung",
-            "rec_desc": "Berechnete Last plus 30% Spielraum, auf eine übliche Netzteilgröße gerundet.",
+            "rec_desc": "Berechnete Last plus 20% Spielraum, auf eine übliche Netzteilgröße gerundet.",
             "future": "Übliche Größe für Upgrades",
-            "future_desc": "Nächste übliche Netzteilgröße oberhalb der berechneten Schwelle mit 50% Spielraum.",
+            "future_desc": "Nächste übliche Netzteilgröße oberhalb der berechneten Schwelle mit 40% Spielraum.",
             "calculated_threshold": "Berechnete Schwelle"
         },
         "breakdown": {
@@ -1340,11 +1340,11 @@
         "why_title": "Was sollte ein Netzteil-Ergebnis aussagen?",
         "why_desc": "Ein guter <strong>Netzteil-Rechner</strong> macht seine Annahmen sichtbar. Diese Seite berücksichtigt Mainboardbasis, RAM, Speicher, Lüfter, Kühlung und optionale Lasten, statt eine unerklärte Pauschale zu verstecken. Sie trennt außerdem eine knappe Schätzung, ein normales Planungsziel und ein Upgrade-Szenario. So lässt sich das Ergebnis für eine zweite GPU, Capture-Karte, Custom-Loop, erhöhte Power-Limits oder ungewöhnliche USB-Lasten anpassen.",
         "how_title": "Wie schätzt der Netzteil-Rechner Ihren Build?",
-        "how_desc_1": "Wählen Sie zuerst die exakten CPU- und GPU-Modelle und fügen Sie danach nur Komponenten und optionale Lasten hinzu, die tatsächlich genutzt werden. Der Rechner kombiniert veröffentlichte CPU- und GPU-Leistungswerte mit den gewählten Komponentenpauschalen und zeigt drei Szenarien: 15% für eine bekannte Stock-Konfiguration, 30% für die allgemeine Build-Planung und 50% bei einem geplanten Upgrade oder größerer Unsicherheit. Die Planungsformel lautet <strong>(CPU + GPU + gewählte Pauschalen) × 1,30</strong>; anschließend wird auf eine übliche Netzteilgröße aufgerundet.",
-        "how_desc_2": "Beispiel: 120W CPU, 250W GPU und 100W Plattformpauschale ergeben 470W Basislast; 470W × 1,30 = 611W, also ist 650W die nächste praktische Größe. Verlangt der Hersteller der exakten GPU mindestens 750W oder einen anderen Anschluss, gilt die höhere gültige Anforderung. Lesen Sie die <a href=\"/de/methodik\" class=\"text-primary hover:underline\">vollständige Netzteil-Berechnungsmethodik</a> für die Annahmen hinter den Pauschalen. Das ist Kapazitätsplanung, keine Steckdosenmessung, Laborklassifizierung oder Garantie für jedes Transientenereignis.",
+        "how_desc_1": "Wählen Sie zuerst die exakten CPU- und GPU-Modelle und fügen Sie danach nur Komponenten und optionale Lasten hinzu, die tatsächlich genutzt werden. Der Rechner kombiniert veröffentlichte CPU- und GPU-Leistungswerte mit den gewählten Komponentenpauschalen und zeigt drei Szenarien: 10% für eine bekannte Stock-Konfiguration, 20% für die allgemeine Build-Planung und 40% bei einem geplanten Upgrade oder größerer Unsicherheit. Die Planungsformel lautet <strong>(CPU + GPU + gewählte Pauschalen) × 1,20</strong>; anschließend wird auf eine übliche Netzteilgröße aufgerundet.",
+        "how_desc_2": "Beispiel: 120W CPU, 250W GPU und 100W Plattformpauschale ergeben 470W Basislast; 470W × 1,20 = 564W, also ist 600W die nächste praktische Größe. Verlangt der Hersteller der exakten GPU mindestens 750W oder einen anderen Anschluss, gilt die höhere gültige Anforderung. Lesen Sie die <a href=\"/de/methodik\" class=\"text-primary hover:underline\">vollständige Netzteil-Berechnungsmethodik</a> für die Annahmen hinter den Pauschalen. Das ist Kapazitätsplanung, keine Steckdosenmessung, Laborklassifizierung oder Garantie für jedes Transientenereignis.",
         "benefits_title": "Was ist nach der Wattberechnung zu prüfen?",
         "benefits_list": [
-            "<strong>Das passende Szenario wählen:</strong> Das 30%-Ergebnis ist der normale Ausgangspunkt für den aktuellen Build. 15% dient als knapper Vergleich; 50% passt zu einem konkreten Upgrade oder einer ungewöhnlichen Last.",
+            "<strong>Das passende Szenario wählen:</strong> Das 20%-Ergebnis ist der normale Ausgangspunkt für den aktuellen Build. 10% dient als knapper Vergleich; 40% passt zu einem konkreten Upgrade oder einer ungewöhnlichen Last.",
             "<strong>Die exakte GPU-Anforderung anwenden:</strong> Vergleichen Sie das Ergebnis mit der empfohlenen Systemnetzteil-Leistung des Grafikkartenherstellers. Fordert die Dokumentation mehr, hat sie Vorrang vor allgemeiner Arithmetik.",
             "<strong>Anschlüsse und Kabel prüfen:</strong> Bestätigen Sie PCIe 8-Pin oder natives 12VHPWR/12V-2x6, die Kabelanzahl und die 12V-Kapazität. Verwenden Sie keine modularen Kabel eines anderen Netzteils, nur weil der Stecker passt.",
             "<strong>Effizienz nicht mit Qualität verwechseln:</strong> 80 PLUS beschreibt Effizienz an definierten Testpunkten, nicht Schutzschaltungen, Transientenverhalten, Lautstärke, Temperaturverhalten oder Lebensdauer. Lesen Sie unabhängige Tests des exakten Modells und der Revision.",

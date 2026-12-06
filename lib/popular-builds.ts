@@ -6,6 +6,7 @@ import {
   type GPU,
 } from '@/lib/hardware-database';
 import { calculateResolutionAdjustedBalance } from '@/lib/bottleneck-model';
+import { getGpuVendorPower } from '@/lib/gpu-vendor-power';
 
 export type PopularBuild = {
   slug: string;
@@ -129,7 +130,8 @@ export function getPopularBuildAnalysis(build: PopularBuild): {
     scoreGap: selectedBalance.gapPercentage,
     constraint: selectedBalance.constraint,
     calculatedPsu,
-    commonPsu: nextCommonPsuSize(calculatedPsu),
+    // Never below the GPU maker's published system PSU figure, matching the PSU calculator.
+    commonPsu: Math.max(nextCommonPsuSize(calculatedPsu), getGpuVendorPower(gpu.id)?.watts ?? 0),
   };
 }
 

@@ -28,15 +28,37 @@ import type { Locale } from '@/i18n-config';
 import { getPsuPhaseTwoCopy } from '@/lib/psu-page-phase-two';
 import { getPsuPhaseThreeCopy } from '@/lib/psu-page-phase-three';
 import { getPsuPhaseFourCopy } from '@/lib/psu-page-phase-four';
+import { getGpuVendorPower, getPsuPhaseFiveCopy, PSU_QUICK_START_BUILDS } from '@/lib/psu-page-phase-five';
 import {
   DEFAULT_PSU_PERIPHERALS,
+  assessCurrentPsu,
   assessPsuTransientRisk,
   estimateDetailedPSUPlanning,
+  estimatePsuSpikePeak,
+  type CurrentPsuVerdict,
   type PsuPeripheralBreakdown,
 } from '@/lib/psu-model';
 import { getLocalizedPath } from '@/lib/path-translations';
 import { parsePsuShareParams, serializePsuShareConfig } from '@/lib/psu-share';
 import { getPsuGpuGuidance } from '@/lib/psu-gpu-guidance';
+
+const MAX_CURRENT_PSU_WATTS = 3000;
+
+function parseCurrentPsuInput(value: string) {
+  const parsed = Number.parseInt(value, 10);
+  return Number.isFinite(parsed) ? Math.min(MAX_CURRENT_PSU_WATTS, Math.max(0, parsed)) : 0;
+}
+
+function shortHardwareName(name: string) {
+  return name.replace(/^(AMD Radeon|NVIDIA GeForce|AMD|Intel)\s+/, '');
+}
+
+const VERDICT_STYLES: Record<CurrentPsuVerdict, string> = {
+  enough: 'border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-100',
+  tight: 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100',
+  upgrade: 'border-orange-300 bg-orange-50 text-orange-950 dark:border-orange-800 dark:bg-orange-950/30 dark:text-orange-100',
+  'too-small': 'border-red-300 bg-red-50 text-red-950 dark:border-red-800 dark:bg-red-950/30 dark:text-red-100',
+};
 
 async function copyText(value: string) {
   try {
@@ -73,12 +95,14 @@ export function EnhancedPSUCalculator({
   const [peripherals, setPeripherals] = useState({ ...DEFAULT_PSU_PERIPHERALS });
   const [secondGpu, setSecondGpu] = useState('');
   const [selectedEfficiency, setSelectedEfficiency] = useState('');
+  const [currentPsu, setCurrentPsu] = useState(0);
   const [showResults, setShowResults] = useState(false);
   const [shareState, setShareState] = useState<'idle' | 'copied' | 'error'>('idle');
   const resultsRegionRef = useRef<HTMLDivElement>(null);
   const phaseTwo = getPsuPhaseTwoCopy(lang);
   const phaseThree = getPsuPhaseThreeCopy(lang);
   const phaseFour = getPsuPhaseFourCopy(lang);
+  const phaseFive = getPsuPhaseFiveCopy(lang);
 
   useEffect(() => {
     if (!showResults) return;
@@ -142,6 +166,7 @@ export function EnhancedPSUCalculator({
     setSecondGpu(shared.secondGpu);
     setPeripherals(shared.peripherals);
     setSelectedEfficiency(shared.efficiency);
+    setCurrentPsu(shared.currentPsu);
     setShowResults(true);
   }, []);
 
@@ -190,6 +215,35 @@ export function EnhancedPSUCalculator({
     }
   };
 
+  const loadQuickStartBuild = (cpuId: string, gpuId: string) => {
+    setSelectedCPU(cpuId);
+    setSelectedGPU(gpuId);
+    setSecondGpu('');
+    setShowResults(true);
+  };
+
+  const quickStartBuilds = PSU_QUICK_START_BUILDS.flatMap(({ cpuId, gpuId }) => {
+    const cpu = getCPUById(cpuId);
+    const gpu = getGPUById(gpuId);
+    return cpu && gpu ? [{ cpuId, gpuId, label: `${shortHardwareName(cpu.name)} + ${shortHardwareName(gpu.name)}` }] : [];
+  });
+
+  const currentPsuInput = (id: string) => (
+    <input
+      id={id}
+      type="number"
+      inputMode="numeric"
+      min={0}
+      max={MAX_CURRENT_PSU_WATTS}
+      step={50}
+      value={currentPsu || ''}
+      onChange={(event) => setCurrentPsu(parseCurrentPsuInput(event.target.value))}
+      placeholder={phaseFive.currentPsu.placeholder}
+      aria-describedby={`${id}-help`}
+      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-40"
+    />
+  );
+
   const isFormComplete = Boolean(selectedCPU && selectedGPU);
   const secondGpuOptions = gpuOptions.filter((option) => option.id !== selectedGPU);
 
@@ -201,6 +255,7 @@ export function EnhancedPSUCalculator({
       secondGpu,
       peripherals,
       efficiency: selectedEfficiency,
+      currentPsu,
     }).toString();
 
     return url.toString();
@@ -249,6 +304,9 @@ export function EnhancedPSUCalculator({
         upgradePlanningWattage,
         systemOverhead,
         peripheralBreakdown,
+        cpuPower,
+        estimatedPlanningWattage,
+        planningSource,
       } = estimateDetailedPSUPlanning(cpu, gpu, peripherals, secondaryGpu?.tdp ?? 0);
       const availableHeadroom = planningWattage - estimatedLoad;
       const transientAssessment = assessPsuTransientRisk(
@@ -256,6 +314,11 @@ export function EnhancedPSUCalculator({
         secondaryGpu?.tdp ?? 0,
         peripherals.addInCards,
       );
+      const spikePeak = estimatePsuSpikePeak(estimatedLoad, gpu.tdp, secondaryGpu?.tdp ?? 0);
+      const vendorPower = getGpuVendorPower(gpu.id);
+      const currentVerdict = currentPsu > 0
+        ? assessCurrentPsu(currentPsu, { estimatedLoad, lowerHeadroomEstimate, planningWattage })
+        : null;
       const gpuGuidance = getPsuGpuGuidance(gpu);
       const gpuPowerTierRange = {
         'up-to-75': '≤75W',
@@ -352,6 +415,16 @@ export function EnhancedPSUCalculator({
                 <p className="font-semibold">{t.estimate_notice_title}</p>
                 <p className="mt-1">{t.estimate_notice}</p>
                 <p className="mt-2 font-medium">{t.vendor_check}</p>
+                {vendorPower && (
+                  <p className={`mt-2 ${planningSource === 'gpu-maker' ? 'font-semibold' : ''}`}>
+                    {planningSource === 'gpu-maker'
+                      ? phaseFive.makerFloor.raised(vendorPower.maker, estimatedPlanningWattage, vendorPower.watts)
+                      : phaseFive.makerFloor.covered(vendorPower.maker, vendorPower.watts)}{' '}
+                    <a href={vendorPower.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline">
+                      {vendorPower.maker}<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -381,6 +454,36 @@ export function EnhancedPSUCalculator({
                     </div>
                   );
                 })}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <h2 className="flex items-center gap-2 text-xl font-semibold leading-none tracking-tight">
+                <Gauge className="h-5 w-5 text-sky-600" aria-hidden="true" />
+                {phaseFive.currentPsu.title}
+              </h2>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                <label htmlFor="psu-current-result" className="text-sm font-medium">{phaseFive.currentPsu.label}</label>
+                {currentPsuInput('psu-current-result')}
+              </div>
+              <p id="psu-current-result-help" className="text-xs text-muted-foreground">{phaseFive.currentPsu.help}</p>
+              <div aria-live="polite">
+                {currentVerdict ? (
+                  <div className={`rounded-lg border p-4 text-sm leading-6 ${VERDICT_STYLES[currentVerdict]}`}>
+                    <p className="text-base font-semibold">{phaseFive.currentPsu.verdictTitle[currentVerdict]}</p>
+                    <p className="mt-1">{phaseFive.currentPsu.verdictBody[currentVerdict](currentPsu, planningWattage, estimatedLoad)}</p>
+                    {currentVerdict !== 'too-small' && transientAssessment.risk !== 'low' && (
+                      <p className="mt-2">{phaseFive.currentPsu.spikeNote}</p>
+                    )}
+                    {!vendorPower && <p className="mt-2">{phaseFive.currentPsu.vendorNote}</p>}
+                  </div>
+                ) : (
+                  <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">{phaseFive.currentPsu.emptyPrompt}</p>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -502,11 +605,12 @@ export function EnhancedPSUCalculator({
                     {transientAssessment.requiresDedicatedGpuCables ? phaseThree.yes : phaseThree.verify}
                   </p>
                 </div>
-                <div className="rounded-lg border bg-muted/30 p-4">
-                  <p className="text-sm text-muted-foreground">{phaseThree.connectorLabel}</p>
-                  <p className="mt-1 font-semibold">{phaseThree.verify}</p>
+                <div className="rounded-lg border border-amber-300 bg-amber-50/60 p-4 dark:border-amber-900 dark:bg-amber-950/30">
+                  <p className="text-sm text-muted-foreground">{phaseFive.spike.label}</p>
+                  <p className="mt-1 text-2xl font-bold">~{spikePeak}W</p>
                 </div>
               </div>
+              <p className="text-xs leading-5 text-muted-foreground">{phaseFive.spike.description}</p>
 
               <p className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
                 {phaseThree.riskDescriptions[transientAssessment.risk]}
@@ -596,10 +700,10 @@ export function EnhancedPSUCalculator({
                   <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-medium">{t.breakdown.cpu}</span>
-                      <span className="font-bold">{cpu.tdp}W</span>
+                      <span className="font-bold">{cpuPower}W</span>
                     </div>
-                    <Progress value={(cpu.tdp / estimatedLoad) * 100} className="h-2" />
-                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{cpu.name}</p>
+                    <Progress value={(cpuPower / estimatedLoad) * 100} className="h-2" />
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{cpu.name} · {phaseFive.cpuPowerLabel(cpu.tdp, cpuPower)}</p>
                   </div>
 
                   <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
@@ -720,6 +824,22 @@ export function EnhancedPSUCalculator({
         </p>
       </CardHeader>
       <CardContent className="space-y-6">
+        {quickStartBuilds.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-medium text-muted-foreground">{phaseFive.quickStart}</span>
+            {quickStartBuilds.map((build) => (
+              <Button
+                key={`${build.cpuId}-${build.gpuId}`}
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => loadQuickStartBuild(build.cpuId, build.gpuId)}
+              >
+                {build.label}
+              </Button>
+            ))}
+          </div>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
             <label htmlFor="psu-cpu-select" className="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -762,6 +882,14 @@ export function EnhancedPSUCalculator({
               type="efficiency"
               showTier={false}
             />
+          </div>
+
+          <div className="space-y-2 md:col-span-2">
+            <label htmlFor="psu-current-form" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              {phaseFive.currentPsu.label}
+            </label>
+            {currentPsuInput('psu-current-form')}
+            <p id="psu-current-form-help" className="text-xs text-muted-foreground">{phaseFive.currentPsu.help}</p>
           </div>
         </div>
 
