@@ -35,6 +35,7 @@ import {
   getResolutionPlanningRows,
 } from '@/lib/popular-builds';
 import { getRelatedPopularBuilds } from '@/lib/detail-recommendations';
+import { getPsuGpuPageByGpuId, getPsuGpuPagePath } from '@/lib/psu-gpu-pages';
 import {
   SITE_URL,
   createBreadcrumbSchema,
@@ -161,6 +162,7 @@ export default async function PopularBuildPage({ params }: { params: Promise<Pag
   }
 
   const { cpu, gpu, scoreGap, constraint, calculatedPsu, commonPsu } = getPopularBuildAnalysis(build);
+  const gpuPsuPage = getPsuGpuPageByGpuId(gpu.id);
   const resolutionRows = getResolutionPlanningRows(cpu, gpu);
   const result = resultCopy(constraint);
   const pageUrl = `${SITE_URL}/en/builds/${build.slug}`;
@@ -377,7 +379,7 @@ export default async function PopularBuildPage({ params }: { params: Promise<Pag
         <h2 id="readiness" className="text-2xl font-bold">Build readiness checks</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card><CardContent className="pt-6"><MemoryStick className="mb-3 h-6 w-6 text-emerald-600" /><h3 className="font-semibold">Memory plan</h3><p className="mt-1 text-sm text-gray-600 dark:text-gray-300">{build.ramLabel}. Confirm that the selected motherboard supports the memory generation and speed.</p></CardContent></Card>
-          <Card><CardContent className="pt-6"><Zap className="mb-3 h-6 w-6 text-amber-600" /><h3 className="font-semibold">PSU capacity</h3><p className="mt-1 text-sm text-gray-600 dark:text-gray-300">Calculated capacity is about {calculatedPsu}W; {commonPsu}W is the next common planning size. Verify the GPU maker’s minimum.</p></CardContent></Card>
+          <Card><CardContent className="pt-6"><Zap className="mb-3 h-6 w-6 text-amber-600" /><h3 className="font-semibold">PSU capacity</h3><p className="mt-1 text-sm text-gray-600 dark:text-gray-300">Calculated capacity is about {calculatedPsu}W; {commonPsu}W is the next common planning size. Verify the GPU maker’s minimum.{gpuPsuPage ? <> The <Link href={getPsuGpuPagePath(gpuPsuPage.slug)} className="font-medium text-primary hover:underline">{gpuPsuPage.shortName} PSU requirements</Link> page shows the size with nine common CPUs.</> : null}</p></CardContent></Card>
           <Card><CardContent className="pt-6"><ShieldCheck className="mb-3 h-6 w-6 text-blue-600" /><h3 className="font-semibold">Platform</h3><p className="mt-1 text-sm text-gray-600 dark:text-gray-300">Use a {cpu.socket || 'compatible'} motherboard and verify BIOS support, memory compatibility and available expansion space.</p></CardContent></Card>
           <Card><CardContent className="pt-6"><Thermometer className="mb-3 h-6 w-6 text-red-600" /><h3 className="font-semibold">Cooling and fit</h3><p className="mt-1 text-sm text-gray-600 dark:text-gray-300">Check CPU cooler capacity, GPU length and thickness, case airflow and native power-cable clearance.</p></CardContent></Card>
         </div>

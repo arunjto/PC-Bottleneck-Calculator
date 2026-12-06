@@ -47,6 +47,10 @@ for (const [locale, localePaths] of Object.entries(translations)) {
     expectedDatedUrls.set(`${siteUrl}/${locale}/builds/${slug}`, policy.popularBuildsUpdated);
   }
 }
+// Per-GPU PSU pages exist in English only.
+for (const slug of policy.psuGpuPageSlugs) {
+  expectedDatedUrls.set(`${siteUrl}/en/psu-calculator/${slug}`, policy.psuGpuPagesUpdated);
+}
 // Blog posts carry the `updated`/`date` from their own frontmatter.
 for (const [route, updateDate] of getBlogLastmods(projectRoot)) {
   expectedDatedUrls.set(`${siteUrl}${route}`, updateDate);

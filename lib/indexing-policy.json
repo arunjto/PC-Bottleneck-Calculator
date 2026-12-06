@@ -2,7 +2,7 @@
   "priorityToolsUpdated": "2026-09-16",
   "popularBuildsUpdated": "2026-09-15",
   "corePageUpdates": {
-    "psu-calculator": "2026-09-17"
+    "psu-calculator": "2026-12-06"
   },
   "requiredIndexablePaths": [
     "contact",
@@ -23,5 +23,24 @@
     "ryzen-5-7600x-rx-7800-xt",
     "ryzen-7-7800x3d-rtx-5070",
     "ryzen-7-9800x3d-rtx-5080"
+  ],
+  "psuGpuPagesUpdated": "2026-12-06",
+  "psuGpuPageSlugs": [
+    "rtx-5090",
+    "rtx-5080",
+    "rtx-5070-ti",
+    "rtx-5070",
+    "rtx-5060-ti",
+    "rtx-5060",
+    "rtx-4090",
+    "rtx-4070-super",
+    "rtx-4060",
+    "rx-9070-xt",
+    "rx-9070",
+    "rx-9060-xt",
+    "rx-7900-xtx",
+    "rx-7800-xt",
+    "rx-7600",
+    "arc-b580"
   ]
 }

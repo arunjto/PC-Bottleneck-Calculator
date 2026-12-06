@@ -54,7 +54,7 @@ export function PsuSizingGuideEn() {
           </li>
           <li>
             <strong className="text-foreground">Which test system.</strong> GPU makers size their figure for a worst-case
-            system and for factory-overclocked cards. NVIDIA&apos;s RTX 50 figures assume a Ryzen 9 9950X. Where NVIDIA or
+            system and for factory-overclocked cards. NVIDIA&apos;s RTX 50 figures assume a Ryzen 9 9950X. Where NVIDIA, AMD or
             Intel publish a figure, our recommended size never goes below it.
           </li>
         </ul>
