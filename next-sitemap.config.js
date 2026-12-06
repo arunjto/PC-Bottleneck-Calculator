@@ -25,6 +25,7 @@ function getSignificantLastmod(route) {
     return indexingPolicy.corePageUpdates[canonicalPath];
   }
   if (canonicalPath.startsWith('builds/')) return indexingPolicy.popularBuildsUpdated;
+  if (canonicalPath.startsWith('psu-calculator/')) return indexingPolicy.psuGpuPagesUpdated;
   if (canonicalPath.startsWith('tools/')) {
     const slug = canonicalPath.slice('tools/'.length);
     if (priorityToolSlugs.has(slug)) return indexingPolicy.priorityToolsUpdated;
@@ -68,6 +69,14 @@ module.exports = {
         if (!shouldAddExplicitly) continue;
         const entry = await config.transform(config, `/${locale}/${canonicalPath}`);
         if (entry) entries.push(entry);
+      }
+
+      // Per-GPU PSU pages exist in English only.
+      if (locale === 'en') {
+        for (const slug of indexingPolicy.psuGpuPageSlugs) {
+          const entry = await config.transform(config, `/en/psu-calculator/${slug}`);
+          if (entry) entries.push(entry);
+        }
       }
 
       for (const slug of indexingPolicy.popularBuildSlugs) {
