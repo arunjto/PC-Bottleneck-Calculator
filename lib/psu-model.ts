@@ -255,6 +255,15 @@ export function estimatePSUPlanningFromPower(
   };
 }
 
+/**
+ * Broad PSU estimate used by build pages and the methodology walkthrough:
+ * CPU max power + GPU power + a flat 150W allowance, plus 20% headroom.
+ * Same as estimatePSUPlanning(...).planningEstimate, before rounding.
+ */
+export function calculatePSURequirement(cpu: PsuModelComponent, gpu: PsuModelComponent): number {
+  return estimatePSUPlanningFromPower(getCpuMaxPower(cpu), gpu.tdp).planningEstimate;
+}
+
 export function estimateDetailedPSUPlanning(
   cpu: PsuModelComponent,
   gpu: PsuModelComponent,

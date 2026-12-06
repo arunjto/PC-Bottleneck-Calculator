@@ -1,5 +1,4 @@
 import {
-  calculatePSURequirement,
   getCPUById,
   getGPUById,
   type CPU,
@@ -7,6 +6,7 @@ import {
 } from '@/lib/hardware-database';
 import { calculateResolutionAdjustedBalance } from '@/lib/bottleneck-model';
 import { getGpuVendorPower } from '@/lib/gpu-vendor-power';
+import { calculatePSURequirement } from '@/lib/psu-model';
 
 export type PopularBuild = {
   slug: string;
