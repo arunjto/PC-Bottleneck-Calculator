@@ -2380,7 +2380,7 @@ export const modernGames: Game[] = [
   },
   {
     id: 'spider-man-2',
-    name: 'Marvel’s Spider-Man 2',
+    name: 'Marvelâ€™s Spider-Man 2',
     releaseYear: 2023,
     category: 'AAA',
     cpuDemand: 'High',
@@ -2638,11 +2638,3 @@ export function getBottleneckType(cpu: CPU, gpu: GPU): 'CPU' | 'GPU' | 'Balanced
   return 'GPU';
 }
 
-export function calculatePSURequirement(cpu: CPU, gpu: GPU): number {
-  const cpuPower = cpu.tdp;
-  const gpuPower = gpu.tdp;
-  const systemOverhead = 150; // Motherboard, RAM, storage, fans
-  const safetyMargin = 1.2; // 20% headroom
-  
-  return Math.round((cpuPower + gpuPower + systemOverhead) * safetyMargin);
-}

@@ -6,7 +6,7 @@ import { AlertTriangle, BarChart3, Calculator, ExternalLink, RotateCcw, ShieldCh
 import type { Locale } from '@/i18n-config';
 import type { ToolSlug } from '@/lib/pc-tools';
 import { getLocalizedPath } from '@/lib/path-translations';
-import { estimatePSUPlanningFromPower } from '@/lib/psu-model';
+import { estimatePSUPlanning } from '@/lib/psu-model';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -707,8 +707,8 @@ function calculate(slug: ToolSlug, values: Record<string, string>, data: ToolDat
       const usefulGain = (proposedEffective / Math.max(1, currentEffective) - 1) * 100;
       const theoretical = (proposed.score / Math.max(1, current.score) - 1) * 100;
       const fps = numeric(values, 'currentFps') * proposedEffective / Math.max(1, currentEffective);
-      const currentPsu = estimatePSUPlanningFromPower(cpu.tdp, current.tdp).planningWattage;
-      const proposedPsu = estimatePSUPlanningFromPower(cpu.tdp, proposed.tdp).planningWattage;
+      const currentPsu = estimatePSUPlanning(cpu, current).planningWattage;
+      const proposedPsu = estimatePSUPlanning(cpu, proposed).planningWattage;
       return [
         { key: 'expectedFps', value: fps, unit: 'FPS', digits: 0, primary: true },
         { key: 'usefulGain', value: signed(usefulGain, 1), unit: '%'},
@@ -730,8 +730,8 @@ function calculate(slug: ToolSlug, values: Record<string, string>, data: ToolDat
       const proposedEffective = gaming ? Math.min(proposed.score, cap) : proposed.score;
       const gain = (proposedEffective / Math.max(1, currentEffective) - 1) * 100;
       const theoretical = (proposed.score / Math.max(1, current.score) - 1) * 100;
-      const currentPsu = estimatePSUPlanningFromPower(current.tdp, gpu.tdp).planningWattage;
-      const proposedPsu = estimatePSUPlanningFromPower(proposed.tdp, gpu.tdp).planningWattage;
+      const currentPsu = estimatePSUPlanning(current, gpu).planningWattage;
+      const proposedPsu = estimatePSUPlanning(proposed, gpu).planningWattage;
       const currentSocket = current.socket || copy.messages.unknown;
       const proposedSocket = proposed.socket || copy.messages.unknown;
       const platformCheck = !current.socket || !proposed.socket

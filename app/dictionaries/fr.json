@@ -1202,7 +1202,7 @@
         "faqs": [
             {
                 "q": "Comment le calculateur PSU détermine-t-il la puissance requise ?",
-                "a": "Le calculateur combine les puissances CPU et GPU avec des réserves visibles pour la carte mère, la mémoire, les disques, le refroidissement, les ventilateurs et les charges facultatives sélectionnées, puis applique 15–50% de marge. Il s'agit d'une estimation de planification, pas d'une mesure ni d'une certification électrique."
+                "a": "Le calculateur combine la limite de puissance maximale du CPU (Maximum Turbo Power Intel ou PPT AMD), la puissance du GPU avec des réserves visibles pour la carte mère, la mémoire, les disques, le refroidissement, les ventilateurs et les charges facultatives sélectionnées, puis applique 10–40% de marge. La puissance recommandée ne descend jamais sous la valeur PSU publiée par le fabricant du GPU lorsqu'elle existe. Il s'agit d'une estimation de planification, pas d'une mesure ni d'une certification électrique."
             },
             {
                 "q": "Est-ce mauvais d'utiliser une PSU avec beaucoup plus de puissance que nécessaire ?",
@@ -1246,11 +1246,11 @@
         "vendor_check": "Avant l'achat, vérifiez la puissance minimale et les connecteurs exigés par le fabricant du GPU et le partenaire de la carte.",
         "categories": {
             "min": "Estimation à marge réduite",
-            "min_desc": "Charge calculée plus 15% de marge; ce n'est pas un conseil d'achat.",
+            "min_desc": "Charge calculée plus 10% de marge; ce n'est pas un conseil d'achat.",
             "rec": "Estimation de planification",
-            "rec_desc": "Charge calculée plus 30% de marge, arrondie à une puissance PSU courante.",
+            "rec_desc": "Charge calculée plus 20% de marge, arrondie à une puissance PSU courante.",
             "future": "Puissance courante orientée évolution",
-            "future_desc": "Puissance PSU courante suivante au-dessus du seuil calculé avec 50% de marge.",
+            "future_desc": "Puissance PSU courante suivante au-dessus du seuil calculé avec 40% de marge.",
             "calculated_threshold": "Seuil calculé"
         },
         "breakdown": {
@@ -1349,11 +1349,11 @@
         "why_title": "Que doit vous apprendre un résultat de puissance PSU ?",
         "why_desc": "Un bon <strong>calculateur PSU</strong> rend ses hypothèses visibles. Cette page prend en compte la base de la carte mère, la RAM, le stockage, les ventilateurs, le refroidissement et les charges optionnelles au lieu de cacher une réserve inexpliquée. Elle sépare aussi une estimation serrée, une cible de planification courante et un scénario orienté mise à niveau, ce qui permet d'adapter le résultat à un second GPU, une carte de capture, une boucle personnalisée, des limites de puissance relevées ou des périphériques USB inhabituels.",
         "how_title": "Comment le calculateur PSU estime-t-il votre configuration ?",
-        "how_desc_1": "Sélectionnez d'abord les modèles exacts du CPU et du GPU, puis ajoutez uniquement les composants et charges optionnelles réellement utilisés. Le calculateur combine les puissances publiées du CPU et du GPU avec les réserves des composants choisis et affiche trois scénarios : 15% pour une configuration stock connue, 30% pour la planification générale et 50% lorsqu'une future mise à niveau ou une incertitude justifie davantage de capacité. La formule est <strong>(CPU + GPU + réserves sélectionnées) × 1,30</strong>, arrondie à une puissance PSU courante lorsque possible.",
-        "how_desc_2": "Exemple : un CPU de 120W, un GPU de 250W et une réserve de plateforme de 100W donnent une base de 470W ; 470W × 1,30 = 611W, donc 650W est le palier pratique suivant. Si le fabricant du GPU exact demande au minimum 750W ou un autre connecteur, retenez l'exigence valide la plus élevée. Consultez la <a href=\"/fr/methodologie\" class=\"text-primary hover:underline\">méthodologie complète du calcul PSU</a> pour les hypothèses de chaque réserve. Il s'agit d'une planification de capacité, pas d'une mesure à la prise, d'une certification en laboratoire ou d'une garantie pour chaque événement transitoire.",
+        "how_desc_1": "Sélectionnez d'abord les modèles exacts du CPU et du GPU, puis ajoutez uniquement les composants et charges optionnelles réellement utilisés. Le calculateur combine les puissances publiées du CPU et du GPU avec les réserves des composants choisis et affiche trois scénarios : 10% pour une configuration stock connue, 20% pour la planification générale et 40% lorsqu'une future mise à niveau ou une incertitude justifie davantage de capacité. La formule est <strong>(CPU + GPU + réserves sélectionnées) × 1,20</strong>, arrondie à une puissance PSU courante lorsque possible.",
+        "how_desc_2": "Exemple : un CPU de 120W, un GPU de 250W et une réserve de plateforme de 100W donnent une base de 470W ; 470W × 1,20 = 564W, donc 600W est le palier pratique suivant. Si le fabricant du GPU exact demande au minimum 750W ou un autre connecteur, retenez l'exigence valide la plus élevée. Consultez la <a href=\"/fr/methodologie\" class=\"text-primary hover:underline\">méthodologie complète du calcul PSU</a> pour les hypothèses de chaque réserve. Il s'agit d'une planification de capacité, pas d'une mesure à la prise, d'une certification en laboratoire ou d'une garantie pour chaque événement transitoire.",
         "benefits_title": "Que vérifier après le calcul de la puissance PSU ?",
         "benefits_list": [
-            "<strong>Choisissez le bon scénario :</strong> Prenez le résultat à 30% comme point de départ pour la configuration actuelle. Le 15% sert de comparaison serrée et le 50% convient à une mise à niveau définie ou à une charge inhabituelle.",
+            "<strong>Choisissez le bon scénario :</strong> Prenez le résultat à 20% comme point de départ pour la configuration actuelle. Le 10% sert de comparaison serrée et le 40% convient à une mise à niveau définie ou à une charge inhabituelle.",
             "<strong>Appliquez l'exigence du GPU exact :</strong> Comparez le résultat à la recommandation de puissance système du fabricant de la carte. Si la documentation demande davantage, elle prime sur l'arithmétique générique.",
             "<strong>Vérifiez connecteurs et câbles :</strong> Confirmez PCIe 8 broches ou 12VHPWR/12V-2x6 natif, le nombre de câbles et la capacité 12V. Ne réutilisez jamais un câble modulaire d'un autre PSU parce que la fiche semble compatible.",
             "<strong>Ne confondez pas efficacité et qualité :</strong> 80 PLUS décrit l'efficacité à certains points de test ; cela ne prouve ni les protections, ni la réponse aux transitoires, ni le bruit, ni la tenue thermique. Consultez un test indépendant du modèle et de sa révision.",

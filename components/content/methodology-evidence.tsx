@@ -3,7 +3,8 @@ import { Calculator, CheckCircle2, ClipboardCheck, Clock3, History, ReceiptText 
 import type { Locale } from '@/i18n-config';
 import { calculateResolutionAdjustedBalance } from '@/lib/bottleneck-model';
 import { estimateFPSWithBreakdown, FPS_MODEL_VERSION } from '@/lib/fps-model';
-import { allGames, calculatePSURequirement, getCPUById, getGPUById, HARDWARE_SCORE_METHODOLOGY_VERSION } from '@/lib/hardware-database';
+import { allGames, getCPUById, getGPUById, HARDWARE_SCORE_METHODOLOGY_VERSION } from '@/lib/hardware-database';
+import { calculatePSURequirement } from '@/lib/psu-model';
 import { getLocalizedPath } from '@/lib/path-translations';
 
 const UI: Record<Locale, { eyebrow: string; title: string; intro: string; walkthrough: string; inputs: string; stage: string; factor: string; output: string; interpretation: string; protocol: string; protocolIntro: string; cost: string; costIntro: string; log: string; reviewed: string; fpsLink: string; frameLink: string }> = {

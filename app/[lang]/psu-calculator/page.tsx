@@ -2,11 +2,13 @@ import { Metadata } from 'next';
 import EnhancedPSUCalculator from '@/components/calculators/enhanced-psu-calculator';
 import { InterlinkBox } from '@/components/ui/interlink-box';
 import { PsuContent } from '@/components/content/psu-guide-content';
+import { PsuSizingGuideEn } from '@/components/content/psu-sizing-guide-en';
 import { CalculatorMethodology } from '@/components/content/calculator-methodology';
 import { CalculatorMaintainer } from '@/components/content/calculator-maintainer';
 import {
   PsuBuildExamples,
   PsuBuyingDecision,
+  PsuGpuWattageTable,
   PsuRelatedResources,
 } from '@/components/calculators/psu-page-phase-one';
 import { getDictionary } from '@/get-dictionary';
@@ -99,11 +101,12 @@ export default async function PsuCalculatorPage({ params }: Props) {
           <EnhancedPSUCalculator dict={dict} lang={lang} />
         </div>
 
+        <PsuGpuWattageTable lang={lang} />
         <PsuBuildExamples lang={lang} />
         <PsuBuyingDecision lang={lang} />
         <CalculatorMethodology lang={lang} variant="psu" />
         <CalculatorMaintainer lang={lang} />
-        <PsuContent dict={dict.psu_guide} />
+        {lang === 'en' ? <PsuSizingGuideEn /> : <PsuContent dict={dict.psu_guide} />}
         <PsuRelatedResources lang={lang} />
 
         <InterlinkBox

@@ -277,7 +277,7 @@
         "faqs": [
             {
                 "q": "¿Cómo determina la calculadora de PSU el vataje requerido?",
-                "a": "La calculadora combina la potencia de CPU y GPU con asignaciones visibles para placa, memoria, unidades, refrigeración, ventiladores y cargas opcionales seleccionadas, y aplica un margen del 15–50%. Es una estimación de planificación, no una medición ni certificación eléctrica."
+                "a": "La calculadora combina el límite de potencia máximo de la CPU (Maximum Turbo Power de Intel o PPT de AMD), la potencia de la GPU con asignaciones visibles para placa, memoria, unidades, refrigeración, ventiladores y cargas opcionales seleccionadas, y aplica un margen del 10–40%. El tamaño recomendado nunca baja de la cifra de fuente publicada por el fabricante de la GPU cuando existe. Es una estimación de planificación, no una medición ni certificación eléctrica."
             },
             {
                 "q": "¿Es malo usar una PSU con muchos más vatios de los necesarios?",
@@ -321,11 +321,11 @@
         "vendor_check": "Antes de comprar, verifica el vataje mínimo y los conectores exigidos por el fabricante de la GPU y el socio de la tarjeta.",
         "categories": {
             "min": "Estimación con margen menor",
-            "min_desc": "Carga calculada más 15% de margen; no es una recomendación de compra.",
+            "min_desc": "Carga calculada más 10% de margen; no es una recomendación de compra.",
             "rec": "Estimación de planificación",
-            "rec_desc": "Carga calculada más 30% de margen, redondeada a un tamaño común de PSU.",
+            "rec_desc": "Carga calculada más 20% de margen, redondeada a un tamaño común de PSU.",
             "future": "Tamaño común orientado a mejoras",
-            "future_desc": "Siguiente tamaño común de PSU por encima del umbral calculado con 50% de margen.",
+            "future_desc": "Siguiente tamaño común de PSU por encima del umbral calculado con 40% de margen.",
             "calculated_threshold": "Umbral calculado"
         },
         "breakdown": {
@@ -424,11 +424,11 @@
         "why_title": "¿Qué debería decirte el resultado de vatios de la PSU?",
         "why_desc": "Una buena <strong>calculadora de PSU</strong> hace visibles sus supuestos. Esta página incluye la base de la placa, RAM, almacenamiento, ventiladores, refrigeración y cargas opcionales, en lugar de ocultar una reserva sin explicar. También separa una estimación ajustada, un objetivo normal de planificación y un escenario para futuras actualizaciones. Así puedes adaptar el resultado a una segunda GPU, tarjeta de captura, circuito personalizado, límites de potencia elevados o dispositivos USB poco habituales.",
         "how_title": "¿Cómo estima tu equipo la calculadora de PSU?",
-        "how_desc_1": "Selecciona primero los modelos exactos de CPU y GPU y añade después solo los componentes y cargas opcionales que realmente utilizarás. La calculadora combina las cifras de potencia publicadas de CPU y GPU con las asignaciones de los componentes elegidos y muestra tres escenarios: 15% para una configuración stock conocida, 30% para la planificación general y 50% cuando una actualización futura o la incertidumbre justifican más capacidad. La fórmula es <strong>(CPU + GPU + asignaciones seleccionadas) × 1,30</strong>, redondeada a un tamaño de PSU habitual cuando es posible.",
-        "how_desc_2": "Ejemplo: una CPU de 120W, una GPU de 250W y una asignación de plataforma de 100W producen una base de 470W; 470W × 1,30 = 611W, por lo que 650W es el siguiente tamaño práctico. Si el fabricante de la GPU exacta exige 750W como mínimo u otro conector, aplica el requisito válido más alto. Consulta la <a href=\"/es/metodologia\" class=\"text-primary hover:underline\">metodología completa del cálculo de PSU</a> para conocer los supuestos de cada asignación. Es una planificación de capacidad, no una medición en la toma, una certificación de laboratorio ni una garantía para cada pico transitorio.",
+        "how_desc_1": "Selecciona primero los modelos exactos de CPU y GPU y añade después solo los componentes y cargas opcionales que realmente utilizarás. La calculadora combina las cifras de potencia publicadas de CPU y GPU con las asignaciones de los componentes elegidos y muestra tres escenarios: 10% para una configuración stock conocida, 20% para la planificación general y 40% cuando una actualización futura o la incertidumbre justifican más capacidad. La fórmula es <strong>(CPU + GPU + asignaciones seleccionadas) × 1,20</strong>, redondeada a un tamaño de PSU habitual cuando es posible.",
+        "how_desc_2": "Ejemplo: una CPU de 120W, una GPU de 250W y una asignación de plataforma de 100W producen una base de 470W; 470W × 1,20 = 564W, por lo que 600W es el siguiente tamaño práctico. Si el fabricante de la GPU exacta exige 750W como mínimo u otro conector, aplica el requisito válido más alto. Consulta la <a href=\"/es/metodologia\" class=\"text-primary hover:underline\">metodología completa del cálculo de PSU</a> para conocer los supuestos de cada asignación. Es una planificación de capacidad, no una medición en la toma, una certificación de laboratorio ni una garantía para cada pico transitorio.",
         "benefits_title": "Qué comprobar después de calcular los vatios de la PSU",
         "benefits_list": [
-            "<strong>Elige el escenario adecuado:</strong> Toma el resultado del 30% como punto de partida normal para el equipo actual. El 15% sirve como comparación ajustada y el 50% encaja con una actualización definida o una carga poco habitual.",
+            "<strong>Elige el escenario adecuado:</strong> Toma el resultado del 20% como punto de partida normal para el equipo actual. El 10% sirve como comparación ajustada y el 40% encaja con una actualización definida o una carga poco habitual.",
             "<strong>Aplica el requisito de la GPU exacta:</strong> Compara el resultado con la potencia de sistema recomendada por el fabricante de la tarjeta. Si la documentación exige más, tiene prioridad sobre la aritmética genérica.",
             "<strong>Comprueba conectores y cables:</strong> Confirma PCIe de 8 pines o 12VHPWR/12V-2x6 nativo, el número de cables y la capacidad de 12V. Nunca reutilices cables modulares de otra PSU solo porque el conector encaja.",
             "<strong>Separa eficiencia y calidad:</strong> 80 PLUS describe la eficiencia en puntos de prueba definidos; no demuestra protecciones, respuesta a transitorios, ruido, comportamiento térmico o fiabilidad. Busca pruebas independientes del modelo y revisión exactos.",

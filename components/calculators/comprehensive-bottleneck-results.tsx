@@ -26,9 +26,10 @@ import {
   TrendingUp
 } from 'lucide-react';
 import type { CPU, GPU } from '@/lib/hardware-client-data';
+import { getCpuMaxPower } from '@/lib/cpu-power';
 
 function calculatePSURequirement(cpu: CPU, gpu: GPU) {
-  return Math.round((cpu.tdp + gpu.tdp + 150) * 1.2);
+  return Math.round((getCpuMaxPower(cpu) + gpu.tdp + 150) * 1.2);
 }
 import { calculateResolutionAdjustedBalance, type GamingResolution } from '@/lib/bottleneck-model';
 import type { Locale } from '@/i18n-config';
