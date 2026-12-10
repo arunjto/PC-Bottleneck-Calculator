@@ -129,6 +129,15 @@ export function LanguageSwitcher({
                 : `/${newLocale}/blog`;
         }
 
+        // Per-GPU PSU pages exist in English only. Other languages get their
+        // own PSU calculator instead of a /<locale>/psu-calculator/<gpu> 404.
+        const psuGpuMatch = pathAfterLocale.match(/^psu-calculator\/([^/]+)$/);
+        if (psuGpuMatch) {
+            return newLocale === i18n.defaultLocale
+                ? `/${newLocale}/psu-calculator/${psuGpuMatch[1]}`
+                : getLocalizedPath(newLocale, 'psu-calculator');
+        }
+
         const canonicalPath = getCanonicalPath(currentLocale, pathAfterLocale);
 
         if (canonicalPath) {
