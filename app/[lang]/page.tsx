@@ -122,12 +122,20 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             dict={{ calculator: dict.calculator, results: dict.results }}
           />
         </div>
-        <BottleneckVerification lang={lang} />
-        <PopularBuilds lang={lang} />
-        <GameGuideLinks lang={lang} />
-        <CalculatorMethodology lang={lang} variant="bottleneck" />
-
         {/* Below-the-fold: deferred rendering via content-visibility for mobile performance */}
+        <div className="defer-offscreen [--defer-height:1040px] md:[--defer-height:650px]">
+          <BottleneckVerification lang={lang} />
+        </div>
+        <div className="defer-offscreen [--defer-height:1920px] md:[--defer-height:1025px]">
+          <PopularBuilds lang={lang} />
+        </div>
+        <div className="defer-offscreen [--defer-height:1415px] md:[--defer-height:615px]">
+          <GameGuideLinks lang={lang} />
+        </div>
+        <div className="defer-offscreen [--defer-height:1120px] md:[--defer-height:630px]">
+          <CalculatorMethodology lang={lang} variant="bottleneck" />
+        </div>
+
         <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 1200px' }}>
           <FeaturedCalculators lang={lang} />
 

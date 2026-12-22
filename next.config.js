@@ -48,7 +48,17 @@ const nextConfig = {
           return { beforeFiles: buildLocalizedRewrites() };
         },
       }
-    : {}),
+    : {
+        webpack(config) {
+          // Next 15.5 re-renders the page in a loop while chunks download.
+          // See the loader for details; remove both after upgrading to Next 16.
+          config.module.rules.push({
+            test: /[\\/]next[\\/]dist[\\/](?:esm[\\/])?client[\\/]components[\\/](?:app-router|layout-router)\.js$/,
+            use: [require.resolve('./scripts/next-hydration-loop-loader.cjs')],
+          });
+          return config;
+        },
+      }),
 };
 
 module.exports = nextConfig;

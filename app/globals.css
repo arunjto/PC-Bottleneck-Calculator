@@ -75,6 +75,15 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Skips layout and paint for sections below the fold until they are close to
+     the viewport. Set --defer-height near the real height so the scrollbar
+     stays steady. */
+  .defer-offscreen {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--defer-height, 1000px);
+    overflow-clip-margin: 16px;
+  }
 }
 
 /* Custom scrollbar */
