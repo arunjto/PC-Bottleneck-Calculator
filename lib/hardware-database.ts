@@ -1,7 +1,7 @@
 // Comprehensive Hardware Database (2017-2026)
 // Excludes Apple Silicon as requested
 
-export const HARDWARE_DATABASE_UPDATED = '2026-07-18';
+export const HARDWARE_DATABASE_UPDATED = '2026-12-24';
 
 /**
  * Scores are a 0-100 planning index normalized within each component class.
@@ -531,6 +531,13 @@ export const intelCPUs: CPU[] = [
     socket: 'LGA1151',
     architecture: 'Kaby Lake',
     officialUrl: 'https://www.intel.com/'
+  },
+  {
+    id: 'core-ultra-5-225', name: 'Intel Core Ultra 5 225', brand: 'Intel', series: 'Core Ultra 200S',
+    baseClock: 3.3, boostClock: 4.9, cores: 10, threads: 10, tdp: 65, benchmarkScore: 77,
+    releaseYear: 2025, launchPrice: 183, currentPrice: 183, tier: 'Mid-Range', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/163100/circuit-circuit-board-resistor-computer-163100.jpeg', socket: 'LGA1851', architecture: 'Arrow Lake',
+    officialUrl: 'https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html'
   }
 ];
 
@@ -1017,6 +1024,48 @@ export const amdCPUs: CPU[] = [
     socket: 'AM4',
     architecture: 'Zen',
     officialUrl: 'https://www.amd.com/en/products/specifications/processors.html'
+  },
+  {
+    id: 'ryzen-9-9950x3d2', name: 'AMD Ryzen 9 9950X3D2 Dual Edition', brand: 'AMD', series: 'Ryzen 9000X3D',
+    baseClock: 4.3, boostClock: 5.6, cores: 16, threads: 32, tdp: 200, benchmarkScore: 100,
+    releaseYear: 2026, launchPrice: 899, currentPrice: 899, tier: 'High-End', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg', socket: 'AM5', architecture: 'Zen 5',
+    officialUrl: 'https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html'
+  },
+  {
+    id: 'ryzen-7-7700x3d', name: 'AMD Ryzen 7 7700X3D', brand: 'AMD', series: 'Ryzen 7000X3D',
+    baseClock: 4, boostClock: 4.5, cores: 8, threads: 16, tdp: 120, benchmarkScore: 85,
+    releaseYear: 2026, launchPrice: 329, currentPrice: 329, tier: 'Mid-Range', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg', socket: 'AM5', architecture: 'Zen 4',
+    officialUrl: 'https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html'
+  },
+  {
+    id: 'ryzen-5-7600x3d', name: 'AMD Ryzen 5 7600X3D', brand: 'AMD', series: 'Ryzen 7000X3D',
+    baseClock: 4.1, boostClock: 4.7, cores: 6, threads: 12, tdp: 65, benchmarkScore: 83,
+    releaseYear: 2024, launchPrice: 300, currentPrice: 300, tier: 'Mid-Range', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg', socket: 'AM5', architecture: 'Zen 4',
+    officialUrl: 'https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x3d.html'
+  },
+  {
+    id: 'ryzen-5-7500x3d', name: 'AMD Ryzen 5 7500X3D', brand: 'AMD', series: 'Ryzen 7000X3D',
+    baseClock: 4, boostClock: 4.5, cores: 6, threads: 12, tdp: 65, benchmarkScore: 82,
+    releaseYear: 2025, launchPrice: 269, currentPrice: 269, tier: 'Mid-Range', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg', socket: 'AM5', architecture: 'Zen 4',
+    officialUrl: 'https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html'
+  },
+  {
+    id: 'ryzen-5-7500', name: 'AMD Ryzen 5 7500', brand: 'AMD', series: 'Ryzen 7000',
+    baseClock: 3.7, boostClock: 5, cores: 6, threads: 12, tdp: 65, benchmarkScore: 75,
+    releaseYear: 2026, launchPrice: 189, currentPrice: 189, tier: 'Mid-Range', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg', socket: 'AM5', architecture: 'Zen 4',
+    officialUrl: 'https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500.html'
+  },
+  {
+    id: 'ryzen-5-5500f', name: 'AMD Ryzen 5 5500F', brand: 'AMD', series: 'Ryzen 5000',
+    baseClock: 3, boostClock: 4.4, cores: 6, threads: 12, tdp: 65, benchmarkScore: 68,
+    releaseYear: 2026, launchPrice: 99, currentPrice: 99, tier: 'Budget', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg', socket: 'AM4', architecture: 'Zen 3',
+    officialUrl: 'https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500f.html'
   }
 ];
 
@@ -1720,6 +1769,13 @@ export const nvidiaGPUs: GPU[] = [
     imageUrl: 'https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg',
     architecture: 'Pascal',
     officialUrl: 'https://www.nvidia.com/en-us/geforce/graphics-cards/'
+  },
+  {
+    id: 'rtx-5060-ti-8gb', name: 'NVIDIA GeForce RTX 5060 Ti 8GB', brand: 'NVIDIA', series: 'RTX 50',
+    vram: 8, baseClock: 2410, boostClock: 2570, cudaCores: 4608, tdp: 180, benchmarkScore: 70,
+    releaseYear: 2025, launchPrice: 379, currentPrice: 379, tier: 'Mid-Range', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg', architecture: 'Blackwell',
+    officialUrl: 'https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/'
   }
 ];
 
@@ -2161,6 +2217,13 @@ export const amdGPUs: GPU[] = [
     imageUrl: 'https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg',
     architecture: 'GCN 5.0',
     officialUrl: 'https://www.amd.com/en/products/graphics/desktops/radeon.html'
+  },
+  {
+    id: 'rx-9050', name: 'AMD Radeon RX 9050 8GB', brand: 'AMD', series: 'RX 9000',
+    vram: 8, baseClock: 1920, boostClock: 2600, streamProcessors: 1024, tdp: 92, benchmarkScore: 55,
+    releaseYear: 2026, launchPrice: 279, currentPrice: 279, tier: 'Budget', category: 'Desktop',
+    imageUrl: 'https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg', architecture: 'RDNA 4',
+    officialUrl: 'https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9050.html'
   }
 ];
 
@@ -2542,6 +2605,303 @@ export const modernGames: Game[] = [
     ramRequirement: 16,
     storageRequirement: 100,
     optimizations: ['DLSS 3', 'FSR 2', 'Ray Tracing']
+  },
+  {
+    id: 'forza-horizon-6',
+    name: 'Forza Horizon 6',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 167,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'resident-evil-requiem',
+    name: 'Resident Evil Requiem',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 73,
+    optimizations: ['DLSS 4', 'FSR 4', 'Ray Tracing']
+  },
+  {
+    id: 'crimson-desert',
+    name: 'Crimson Desert',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 180,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: '007-first-light',
+    name: '007 First Light',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 80,
+    optimizations: ['DLSS 4', 'FSR 4', 'Ray Tracing']
+  },
+  {
+    id: 'pragmata',
+    name: 'Pragmata',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 40,
+    optimizations: ['DLSS 4', 'FSR 4', 'Ray Tracing']
+  },
+  {
+    id: 'death-stranding-2',
+    name: 'Death Stranding 2: On the Beach',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 150,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'gears-of-war-e-day',
+    name: 'Gears of War: E-Day',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 115,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'phantom-blade-zero',
+    name: 'Phantom Blade Zero',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Extreme',
+    ramRequirement: 16,
+    storageRequirement: 145,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'path-of-exile-2',
+    name: 'Path of Exile 2',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 155,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2']
+  },
+  {
+    id: 'dawn-of-war-iv',
+    name: 'Warhammer 40,000: Dawn of War IV',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 32,
+    storageRequirement: 125,
+    optimizations: ['DLSS 4', 'FSR']
+  },
+  {
+    id: 'control-resonant',
+    name: 'Control Resonant',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 120,
+    optimizations: ['DLSS 4', 'FSR 4', 'Ray Tracing']
+  },
+  {
+    id: 'halo-campaign-evolved',
+    name: 'Halo: Campaign Evolved',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 32,
+    storageRequirement: 100,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'assassins-creed-black-flag-resynced',
+    name: 'Assassin\'s Creed Black Flag Resynced',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 65,
+    optimizations: ['DLSS 4', 'FSR 3', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'call-of-duty-modern-warfare-4',
+    name: 'Call of Duty: Modern Warfare 4',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 115,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'battlefield-6',
+    name: 'Battlefield 6',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 80,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2']
+  },
+  {
+    id: 'borderlands-4',
+    name: 'Borderlands 4',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'Extreme',
+    ramRequirement: 32,
+    storageRequirement: 100,
+    optimizations: ['DLSS 4', 'FSR 3', 'XeSS 2']
+  },
+  {
+    id: 'doom-the-dark-ages',
+    name: 'DOOM: The Dark Ages',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 32,
+    storageRequirement: 100,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'assassins-creed-shadows',
+    name: 'Assassin\'s Creed Shadows',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 115,
+    optimizations: ['DLSS 3', 'FSR 3', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'monster-hunter-wilds',
+    name: 'Monster Hunter Wilds',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 75,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS', 'Ray Tracing']
+  },
+  {
+    id: 'kingdom-come-deliverance-2',
+    name: 'Kingdom Come: Deliverance II',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 32,
+    storageRequirement: 100,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2']
+  },
+  {
+    id: 'stalker-2',
+    name: 'S.T.A.L.K.E.R. 2: Heart of Chornobyl',
+    releaseYear: 2024,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 32,
+    storageRequirement: 160,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2']
+  },
+  {
+    id: 'clair-obscur-expedition-33',
+    name: 'Clair Obscur: Expedition 33',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 55,
+    optimizations: ['DLSS 3', 'FSR 4', 'XeSS 2']
+  },
+  {
+    id: 'marvel-rivals',
+    name: 'Marvel Rivals',
+    releaseYear: 2024,
+    category: 'Esports',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 70,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2']
+  },
+  {
+    id: 'ea-sports-fc-27',
+    name: 'EA SPORTS FC 27',
+    releaseYear: 2026,
+    category: 'Simulation',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 12,
+    storageRequirement: 100,
+    optimizations: []
+  },
+  {
+    id: 'subnautica-2',
+    name: 'Subnautica 2',
+    releaseYear: 2026,
+    category: 'Survival',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 50,
+    optimizations: ['DLSS 4']
+  },
+  {
+    id: 'gta-v-enhanced',
+    name: 'Grand Theft Auto V Enhanced',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 105,
+    optimizations: ['DLSS 4', 'FSR 3', 'Ray Tracing']
+  },
+  {
+    id: 'wardogs',
+    name: 'WARDOGS',
+    releaseYear: 2026,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 50,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2']
   }
 ];
 
