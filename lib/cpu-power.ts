@@ -20,6 +20,7 @@ export const INTEL_MAX_TURBO_POWER: Record<string, number> = {
   'core-ultra-9-285k': 250,
   'core-ultra-7-265k': 250,
   'core-ultra-5-245k': 159,
+  'core-ultra-5-225': 121,
   'i9-14900KS': 253,
   'i9-14900K': 253,
   'i7-14700K': 253,

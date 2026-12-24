@@ -81,6 +81,9 @@ const getTierColor = (tier: string) => {
   }
 };
 
+// Above the size of each hardware and game list, so nothing is hidden before a search.
+const MAX_VISIBLE_OPTIONS = 100;
+
 export function EnhancedSearchableSelect({
   options,
   value,
@@ -116,7 +119,7 @@ export function EnhancedSearchableSelect({
       ),
     [normalizedSearchTerm, options]
   );
-  const filteredOptions = useMemo(() => matchingOptions.slice(0, 60), [matchingOptions]);
+  const filteredOptions = useMemo(() => matchingOptions.slice(0, MAX_VISIBLE_OPTIONS), [matchingOptions]);
   const hasMoreOptions = matchingOptions.length > filteredOptions.length;
 
   const selectedOption = useMemo(
@@ -308,7 +311,7 @@ export function EnhancedSearchableSelect({
                 ))}
                 {hasMoreOptions && (
                   <div className="px-3 py-2 text-center text-xs text-muted-foreground" role="status">
-                    Showing the first 60 matches. Refine your search to see more.
+                    Showing the first {MAX_VISIBLE_OPTIONS} matches. Refine your search to see more.
                   </div>
                 )}
               </div>
