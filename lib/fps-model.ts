@@ -148,6 +148,20 @@ const GAME_PROFILES: Record<string, GameProfile> = {
   'kingdom-come-deliverance-2': { referenceFps: 190, cpuWeight: 0.5, gpuWeight: 0.5 },
   'stalker-2': { referenceFps: 110, cpuWeight: 0.5, gpuWeight: 0.5 },
   'clair-obscur-expedition-33': { referenceFps: 100, cpuWeight: 0.32, gpuWeight: 0.68 },
+  'arc-raiders': { referenceFps: 205, cpuWeight: 0.45, gpuWeight: 0.55 },
+  'warhammer-40000-space-marine-2': { referenceFps: 125, cpuWeight: 0.62, gpuWeight: 0.38 },
+  'god-of-war-ragnarok': { referenceFps: 255, cpuWeight: 0.42, gpuWeight: 0.58 },
+  'horizon-forbidden-west': { referenceFps: 160, cpuWeight: 0.4, gpuWeight: 0.6 },
+  'ghost-of-tsushima': { referenceFps: 165, cpuWeight: 0.4, gpuWeight: 0.6 },
+  'final-fantasy-vii-rebirth': { referenceFps: 140, cpuWeight: 0.42, gpuWeight: 0.58, fpsCap: 120 },
+  'cities-skylines-2': { referenceFps: 58, cpuWeight: 0.3, gpuWeight: 0.7 },
+  satisfactory: { referenceFps: 145, cpuWeight: 0.5, gpuWeight: 0.5 },
+  'escape-from-tarkov': { referenceFps: 125, cpuWeight: 0.72, gpuWeight: 0.28 },
+  // No usable benchmark: these repeat the demand fallback and only add the game's own frame cap.
+  'skyrim-special-edition': { referenceFps: 220, cpuWeight: 0.42, gpuWeight: 0.58, fpsCap: 60 },
+  'dead-by-daylight': { referenceFps: 150, cpuWeight: 0.42, gpuWeight: 0.58, fpsCap: 120 },
+  'wuthering-waves': { referenceFps: 150, cpuWeight: 0.42, gpuWeight: 0.58, fpsCap: 120 },
+  roblox: { referenceFps: 220, cpuWeight: 0.42, gpuWeight: 0.58, fpsCap: 240 },
 };
 
 export function hasFPSGameProfile(gameId: string): boolean {

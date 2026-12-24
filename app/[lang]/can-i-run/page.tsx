@@ -127,6 +127,7 @@ export default async function CanIRunHubPage({ params }: { params: Promise<{ lan
             <p className="mt-2 max-w-3xl leading-7 text-muted-foreground">{copy.directoryDescription}</p>
           </div>
           <GameGuideDirectory
+            lang={lang}
             games={gameCards}
             labels={{
               searchLabel: copy.searchLabel, searchPlaceholder: copy.searchPlaceholder, noResults: copy.noResults,

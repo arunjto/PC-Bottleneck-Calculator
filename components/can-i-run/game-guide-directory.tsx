@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Bookmark, CalendarCheck2, Gauge, Search } from 'lucide-react';
+import { GameArtworkNote, GameCover } from '@/components/games/game-cover';
+import type { Locale } from '@/i18n-config';
 
 type GameCard = {
   id: string;
@@ -15,7 +17,8 @@ type GameCard = {
 
 const RECENT_KEY = 'pcbuildcheck:recent-game-checks';
 
-export function GameGuideDirectory({ games, labels }: {
+export function GameGuideDirectory({ lang, games, labels }: {
+  lang: Locale;
   games: GameCard[];
   labels: {
     searchLabel: string; searchPlaceholder: string; noResults: string; openGuide: string;
@@ -81,16 +84,22 @@ export function GameGuideDirectory({ games, labels }: {
       {visibleGames.length ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visibleGames.map((game) => (
-            <article key={game.id} className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-primary">{game.category}</span>
-                <span className={`inline-flex items-center gap-1.5 ${game.reviewed ? 'text-emerald-700 dark:text-emerald-400' : ''}`}>
-                  {game.reviewed ? <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Gauge className="h-3.5 w-3.5" aria-hidden="true" />}
-                  {game.reviewed ? labels.reviewed : labels.modelled}
-                </span>
+            <article key={game.id} className="flex h-full flex-col rounded-2xl border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+              {/* Keep the cover inside this one block: the ad script inserts units between the card's direct children. */}
+              <div className="flex flex-1 gap-4">
+                <GameCover id={game.id} name={game.name} category={game.category} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    <span className="rounded-full bg-primary/10 px-2.5 py-1 text-primary">{game.category}</span>
+                    <span className={`inline-flex items-center gap-1.5 ${game.reviewed ? 'text-emerald-700 dark:text-emerald-400' : ''}`}>
+                      {game.reviewed ? <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Gauge className="h-3.5 w-3.5" aria-hidden="true" />}
+                      {game.reviewed ? labels.reviewed : labels.modelled}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-bold leading-snug">{game.name}</h3>
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{game.summary}</p>
+                </div>
               </div>
-              <h3 className="mt-4 text-xl font-bold">{game.name}</h3>
-              <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-muted-foreground">{game.summary}</p>
               <Link href={game.href} prefetch={false} onClick={() => rememberGame(game.id)} rel={game.reviewed ? undefined : 'nofollow'} className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
                 {game.reviewed ? labels.openGuide : labels.estimateFps}<ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -104,6 +113,8 @@ export function GameGuideDirectory({ games, labels }: {
           {expanded ? labels.showLess : `${labels.showMore} (${filteredGames.length - 12})`}
         </button>
       )}
+
+      <GameArtworkNote lang={lang} />
     </div>
   );
 }
