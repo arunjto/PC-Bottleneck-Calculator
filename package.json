@@ -6,6 +6,7 @@
     "dev": "next dev --turbopack",
     "dev:webpack": "next dev",
     "generate:hardware-client": "node scripts/generate-client-hardware-data.mjs",
+    "fetch:covers": "node scripts/fetch-igdb-covers.mjs",
     "sync:vercel-routing": "node scripts/sync-vercel-routing.mjs",
     "check:static-routing": "node scripts/sync-vercel-routing.mjs --check",
     "check:static-export": "node scripts/check-static-export.mjs",

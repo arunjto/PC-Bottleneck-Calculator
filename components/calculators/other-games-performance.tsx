@@ -1,5 +1,6 @@
 'use client';
 
+import { GameArtworkNote, GameCover } from '@/components/games/game-cover';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   getCPUById,
@@ -9,6 +10,7 @@ import {
 } from '@/lib/hardware-client-data';
 import { estimateFPS } from '@/lib/fps-model';
 import { MonitorPlay } from 'lucide-react';
+import type { Locale } from '@/i18n-config';
 import type { Game } from '@/lib/hardware-client-data';
 
 interface OtherGamesPerformanceProps {
@@ -17,6 +19,7 @@ interface OtherGamesPerformanceProps {
   resolution: string;
   excludedGameId?: string;
   dict: any;
+  lang: Locale;
 }
 
 const FEATURED_GAME_IDS = [
@@ -96,14 +99,6 @@ const PERFORMANCE_THRESHOLDS: Record<
   },
 };
 
-function getBadgeInitials(name: string) {
-  const words = name.split(' ').filter(Boolean);
-  if (words.length === 1) {
-    return words[0]!.slice(0, 2).toUpperCase();
-  }
-  return `${words[0]![0] ?? ''}${words[1]![0] ?? ''}`.toUpperCase();
-}
-
 function resolveSettingsLabel(game: Game, resolutionPresetHint: string) {
   const demandFallback = DEMAND_SETTINGS[game.gpuDemand] ?? 'High Settings';
   return GAME_SPECIFIC_SETTINGS[game.id] ?? resolutionPresetHint ?? demandFallback;
@@ -154,7 +149,8 @@ export function OtherGamesPerformance({
   gpuId,
   resolution,
   excludedGameId,
-  dict
+  dict,
+  lang
 }: OtherGamesPerformanceProps) {
   const t = dict?.other_games;
   const cpu = getCPUById(cpuId);
@@ -221,10 +217,8 @@ export function OtherGamesPerformance({
               <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-sky-400 to-indigo-400 dark:from-blue-600 dark:via-sky-500 dark:to-indigo-500" />
               <div className="space-y-3 p-5">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-600 dark:bg-blue-800/40 dark:text-blue-100">
-                    {getBadgeInitials(game.name)}
-                  </span>
-                  <div>
+                  <GameCover id={game.id} name={game.name} category={game.category} className="w-16" />
+                  <div className="min-w-0">
                     <p className="text-xs uppercase tracking-wide text-slate-400 dark:text-slate-500">
                       {game.category}
                     </p>
@@ -254,6 +248,9 @@ export function OtherGamesPerformance({
               </div>
             </article>
           ))}
+        </div>
+        <div className="mt-4">
+          <GameArtworkNote lang={lang} />
         </div>
       </CardContent>
     </Card>

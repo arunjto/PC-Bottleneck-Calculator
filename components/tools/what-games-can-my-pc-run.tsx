@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, Gamepad2, Gauge, Search, Settings2 } from 'lucide-react';
+import { GameArtworkNote, GameCover } from '@/components/games/game-cover';
 import { EnhancedSearchableSelect, type Option } from '@/components/ui/enhanced-searchable-select';
 import type { Locale } from '@/i18n-config';
 import {
@@ -351,24 +352,24 @@ export function WhatGamesCanMyPCRun({
             <div className="grid gap-4 lg:grid-cols-2">
               {visibleResults.map(({ game, calculation, status, metadata, hasRamWarning, hasVramWarning, suggestedQuality, detailHref }) => (
                 <article key={game.id} className="flex flex-col rounded-2xl border bg-card p-5 shadow-sm">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-semibold">{game.name}</h3>
-                      <p className="mt-1 text-xs text-muted-foreground">{game.category ?? 'AAA'} · {copy.tendencies[metadata.tendency]} · {copy.nativeNote}</p>
+                  <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
+                    <GameCover id={game.id} name={game.name} category={game.category} className="w-20 sm:row-span-2 sm:w-28" />
+                    <div className="flex min-w-0 flex-col items-start gap-2">
+                      <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${statusStyles[status]}`}>{copy.statuses[status].label}</span>
+                      <h3 className="text-lg font-semibold leading-snug">{game.name}</h3>
+                      <p className="text-xs leading-5 text-muted-foreground">{game.category ?? 'AAA'} · {copy.tendencies[metadata.tendency]} · {copy.nativeNote}</p>
                     </div>
-                    <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${statusStyles[status]}`}>{copy.statuses[status].label}</span>
-                  </div>
-
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <div className="rounded-lg bg-muted/60 p-3">
-                      <span className="text-xs text-muted-foreground">{copy.fpsRange}</span>
-                      <strong className="mt-1 block text-xl">{calculation.estimate.low}–{calculation.estimate.high} FPS</strong>
-                      <span className="text-xs text-muted-foreground">~{calculation.estimate.average} FPS midpoint</span>
-                    </div>
-                    <div className="rounded-lg bg-muted/60 p-3">
-                      <span className="text-xs text-muted-foreground">{copy.onePercentLow}</span>
-                      <strong className="mt-1 block text-xl">{calculation.estimate.onePercentLow} FPS</strong>
-                      <span className="text-xs text-muted-foreground">{copy.likelyLimit}: {calculation.estimate.limitingComponent}</span>
+                    <div className="col-span-2 grid grid-cols-2 gap-3 sm:col-span-1 sm:col-start-2">
+                      <div className="rounded-lg bg-muted/60 p-3">
+                        <span className="text-xs text-muted-foreground">{copy.fpsRange}</span>
+                        <strong className="mt-1 block text-lg leading-snug">{calculation.estimate.low}–{calculation.estimate.high} FPS</strong>
+                        <span className="text-xs text-muted-foreground">~{calculation.estimate.average} FPS midpoint</span>
+                      </div>
+                      <div className="rounded-lg bg-muted/60 p-3">
+                        <span className="text-xs text-muted-foreground">{copy.onePercentLow}</span>
+                        <strong className="mt-1 block text-lg leading-snug">{calculation.estimate.onePercentLow} FPS</strong>
+                        <span className="text-xs text-muted-foreground">{copy.likelyLimit}: {calculation.estimate.limitingComponent}</span>
+                      </div>
                     </div>
                   </div>
 
@@ -387,6 +388,7 @@ export function WhatGamesCanMyPCRun({
               ))}
             </div>
           )}
+          <GameArtworkNote lang={lang} />
         </section>
       )}
     </div>

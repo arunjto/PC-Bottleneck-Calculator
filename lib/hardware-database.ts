@@ -2443,7 +2443,7 @@ export const modernGames: Game[] = [
   },
   {
     id: 'spider-man-2',
-    name: 'Marvelâ€™s Spider-Man 2',
+    name: "Marvel's Spider-Man 2",
     releaseYear: 2023,
     category: 'AAA',
     cpuDemand: 'High',
@@ -2902,6 +2902,285 @@ export const modernGames: Game[] = [
     ramRequirement: 16,
     storageRequirement: 50,
     optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2']
+  },
+  {
+    id: 'rust',
+    name: 'Rust',
+    releaseYear: 2018,
+    category: 'Survival',
+    cpuDemand: 'High',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 45,
+    optimizations: ['DLSS 2', 'NVIDIA Reflex']
+  },
+  {
+    id: 'war-thunder',
+    name: 'War Thunder',
+    releaseYear: 2013,
+    category: 'Simulation',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 95,
+    optimizations: ['DLSS 4', 'FSR 3', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'delta-force',
+    name: 'Delta Force',
+    releaseYear: 2024,
+    category: 'Esports',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 88,
+    optimizations: ['DLSS 3', 'FSR 3', 'XeSS 2']
+  },
+  // Embark lists no PC storage figure; 56 GB is the Xbox store size.
+  {
+    id: 'arc-raiders',
+    name: 'ARC Raiders',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 56,
+    optimizations: ['DLSS 4', 'FSR 4', 'XeSS 2', 'Ray Tracing']
+  },
+  // Official minimum RAM. The official 64 GB recommendation would trigger the RAM penalty on 32 GB builds without test data behind it.
+  {
+    id: 'escape-from-tarkov',
+    name: 'Escape from Tarkov',
+    releaseYear: 2025,
+    category: 'Survival',
+    cpuDemand: 'Extreme',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 80,
+    optimizations: ['DLSS 4', 'FSR 3']
+  },
+  {
+    id: 'roblox',
+    name: 'Roblox',
+    releaseYear: 2006,
+    category: 'Sandbox',
+    cpuDemand: 'Low',
+    gpuDemand: 'Low',
+    ramRequirement: 1,
+    storageRequirement: 0.3,
+    optimizations: []
+  },
+  {
+    id: 'rocket-league',
+    name: 'Rocket League',
+    releaseYear: 2015,
+    category: 'Esports',
+    cpuDemand: 'Low',
+    gpuDemand: 'Low',
+    ramRequirement: 8,
+    storageRequirement: 20,
+    optimizations: []
+  },
+  {
+    id: 'dayz',
+    name: 'DayZ',
+    releaseYear: 2018,
+    category: 'Survival',
+    cpuDemand: 'High',
+    gpuDemand: 'Medium',
+    ramRequirement: 12,
+    storageRequirement: 30,
+    optimizations: []
+  },
+  // Only minimum requirements are published.
+  {
+    id: 'warframe',
+    name: 'Warframe',
+    releaseYear: 2013,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Low',
+    ramRequirement: 4,
+    storageRequirement: 75,
+    optimizations: ['DLSS 4', 'FSR 3']
+  },
+  {
+    id: 'dead-by-daylight',
+    name: 'Dead by Daylight',
+    releaseYear: 2016,
+    category: 'Survival',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 8,
+    storageRequirement: 50,
+    optimizations: ['FSR 1', 'XeSS']
+  },
+  {
+    id: 'wuthering-waves',
+    name: 'Wuthering Waves',
+    releaseYear: 2024,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 32,
+    storageRequirement: 150,
+    optimizations: ['DLSS 4', 'FSR 3', 'XeSS 2', 'Ray Tracing']
+  },
+  {
+    id: 'world-of-warcraft',
+    name: 'World of Warcraft',
+    releaseYear: 2004,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 128,
+    optimizations: ['FSR 1', 'Ray Tracing']
+  },
+  {
+    id: 'beamng-drive',
+    name: 'BeamNG.drive',
+    releaseYear: 2015,
+    category: 'Simulation',
+    cpuDemand: 'High',
+    gpuDemand: 'Medium',
+    ramRequirement: 32,
+    storageRequirement: 60,
+    optimizations: ['DLSS', 'FSR 4', 'XeSS']
+  },
+  {
+    id: 'satisfactory',
+    name: 'Satisfactory',
+    releaseYear: 2024,
+    category: 'Simulation',
+    cpuDemand: 'High',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 20,
+    optimizations: ['DLSS 3', 'FSR 3', 'XeSS']
+  },
+  // Only minimum requirements are published.
+  {
+    id: 'project-zomboid',
+    name: 'Project Zomboid',
+    releaseYear: 2013,
+    category: 'Survival',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Low',
+    ramRequirement: 8,
+    storageRequirement: 10,
+    optimizations: []
+  },
+  {
+    id: 'repo',
+    name: 'R.E.P.O.',
+    releaseYear: 2025,
+    category: 'Indie',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 8,
+    storageRequirement: 1,
+    optimizations: []
+  },
+  {
+    id: 'ark-survival-ascended',
+    name: 'ARK: Survival Ascended',
+    releaseYear: 2023,
+    category: 'Survival',
+    cpuDemand: 'High',
+    gpuDemand: 'Extreme',
+    ramRequirement: 32,
+    storageRequirement: 180,
+    optimizations: ['DLSS 3', 'FSR 3']
+  },
+  {
+    id: 'warhammer-40000-space-marine-2',
+    name: 'Warhammer 40,000: Space Marine 2',
+    releaseYear: 2024,
+    category: 'AAA',
+    cpuDemand: 'High',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 75,
+    optimizations: ['DLSS 4', 'FSR 3', 'Ray Tracing']
+  },
+  {
+    id: 'god-of-war-ragnarok',
+    name: 'God of War Ragnarök',
+    releaseYear: 2024,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 16,
+    storageRequirement: 190,
+    optimizations: ['DLSS 3', 'FSR 3', 'XeSS']
+  },
+  {
+    id: 'ghost-of-tsushima',
+    name: 'Ghost of Tsushima',
+    releaseYear: 2024,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 75,
+    optimizations: ['DLSS 3', 'FSR 3', 'XeSS']
+  },
+  {
+    id: 'horizon-forbidden-west',
+    name: 'Horizon Forbidden West',
+    releaseYear: 2024,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 150,
+    optimizations: ['DLSS 3', 'FSR 3', 'XeSS']
+  },
+  {
+    id: 'final-fantasy-vii-rebirth',
+    name: 'Final Fantasy VII Rebirth',
+    releaseYear: 2025,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'High',
+    ramRequirement: 16,
+    storageRequirement: 155,
+    optimizations: ['DLSS 3', 'FSR 4']
+  },
+  {
+    id: 'skyrim-special-edition',
+    name: 'The Elder Scrolls V: Skyrim Special Edition',
+    releaseYear: 2016,
+    category: 'AAA',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Low',
+    ramRequirement: 8,
+    storageRequirement: 12,
+    optimizations: []
+  },
+  {
+    id: 'cities-skylines-2',
+    name: 'Cities: Skylines II',
+    releaseYear: 2023,
+    category: 'Simulation',
+    cpuDemand: 'Extreme',
+    gpuDemand: 'Extreme',
+    ramRequirement: 16,
+    storageRequirement: 60,
+    optimizations: ['DLSS 3', 'FSR 1']
+  },
+  {
+    id: 'euro-truck-simulator-2',
+    name: 'Euro Truck Simulator 2',
+    releaseYear: 2012,
+    category: 'Simulation',
+    cpuDemand: 'Medium',
+    gpuDemand: 'Medium',
+    ramRequirement: 12,
+    storageRequirement: 25,
+    optimizations: []
   }
 ];
 
