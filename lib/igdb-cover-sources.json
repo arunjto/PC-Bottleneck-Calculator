@@ -1,0 +1,422 @@
+{
+  "007-first-light": {
+    "name": "007 First Light",
+    "url": "https://www.igdb.com/games/007-first-light",
+    "imageId": "coaoiz"
+  },
+  "alan-wake-2": {
+    "name": "Alan Wake II",
+    "url": "https://www.igdb.com/games/alan-wake-ii",
+    "imageId": "co6jar"
+  },
+  "apex-legends": {
+    "name": "Apex Legends",
+    "url": "https://www.igdb.com/games/apex-legends",
+    "imageId": "codd3d"
+  },
+  "ark-survival-ascended": {
+    "name": "Ark: Survival Ascended",
+    "url": "https://www.igdb.com/games/ark-survival-ascended",
+    "imageId": "co7ace"
+  },
+  "assassins-creed-black-flag-resynced": {
+    "name": "Assassin's Creed Black Flag Resynced",
+    "url": "https://www.igdb.com/games/assassins-creed-black-flag-resynced",
+    "imageId": "cobyue"
+  },
+  "assassins-creed-mirage": {
+    "name": "Assassin's Creed Mirage",
+    "url": "https://www.igdb.com/games/assassins-creed-mirage",
+    "imageId": "co57sj"
+  },
+  "assassins-creed-shadows": {
+    "name": "Assassin's Creed Shadows",
+    "url": "https://www.igdb.com/games/assassins-creed-shadows",
+    "imageId": "co87cu"
+  },
+  "baldurs-gate-3": {
+    "name": "Baldur's Gate III",
+    "url": "https://www.igdb.com/games/baldurs-gate-iii",
+    "imageId": "co670h"
+  },
+  "battlefield-2042": {
+    "name": "Battlefield 2042",
+    "url": "https://www.igdb.com/games/battlefield-2042",
+    "imageId": "co7dfn"
+  },
+  "battlefield-6": {
+    "name": "Battlefield 6",
+    "url": "https://www.igdb.com/games/battlefield-6",
+    "imageId": "coa5zt"
+  },
+  "beamng-drive": {
+    "name": "BeamNG.drive",
+    "url": "https://www.igdb.com/games/beamng-dot-drive",
+    "imageId": "co1sym"
+  },
+  "black-myth-wukong": {
+    "name": "Black Myth: Wukong",
+    "url": "https://www.igdb.com/games/black-myth-wukong",
+    "imageId": "co8h3y"
+  },
+  "borderlands-4": {
+    "name": "Borderlands 4",
+    "url": "https://www.igdb.com/games/borderlands-4",
+    "imageId": "co9zuq"
+  },
+  "call-of-duty-modern-warfare-4": {
+    "name": "Call of Duty: Modern Warfare 4",
+    "url": "https://www.igdb.com/games/call-of-duty-modern-warfare-4",
+    "imageId": "coc4mu"
+  },
+  "call-of-duty-warzone": {
+    "name": "Call of Duty: Warzone",
+    "url": "https://www.igdb.com/games/call-of-duty-warzone",
+    "imageId": "co20o8"
+  },
+  "cities-skylines-2": {
+    "name": "Cities: Skylines II",
+    "url": "https://www.igdb.com/games/cities-skylines-ii",
+    "imageId": "coaasz"
+  },
+  "clair-obscur-expedition-33": {
+    "name": "Clair Obscur: Expedition 33",
+    "url": "https://www.igdb.com/games/clair-obscur-expedition-33",
+    "imageId": "co9gam"
+  },
+  "control-resonant": {
+    "name": "Control Resonant",
+    "url": "https://www.igdb.com/games/control-resonant--1",
+    "imageId": "coc64f"
+  },
+  "counter-strike-2": {
+    "name": "Counter-Strike 2",
+    "url": "https://www.igdb.com/games/counter-strike-2",
+    "imageId": "coaczd"
+  },
+  "crimson-desert": {
+    "name": "Crimson Desert Enhanced",
+    "url": "https://www.igdb.com/games/crimson-desert-enhanced--1",
+    "imageId": "cocyjx"
+  },
+  "cyberpunk-2077": {
+    "name": "Cyberpunk 2077",
+    "url": "https://www.igdb.com/games/cyberpunk-2077",
+    "imageId": "coaih8"
+  },
+  "dawn-of-war-iv": {
+    "name": "Warhammer 40,000: Dawn of War IV",
+    "url": "https://www.igdb.com/games/warhammer-40000-dawn-of-war-iv",
+    "imageId": "coaaxx"
+  },
+  "dayz": {
+    "name": "DayZ",
+    "url": "https://www.igdb.com/games/dayz",
+    "imageId": "coaaqs"
+  },
+  "dead-by-daylight": {
+    "name": "Dead by Daylight",
+    "url": "https://www.igdb.com/games/dead-by-daylight",
+    "imageId": "co5zky"
+  },
+  "death-stranding-2": {
+    "name": "Death Stranding 2: On the Beach",
+    "url": "https://www.igdb.com/games/death-stranding-2-on-the-beach",
+    "imageId": "co9ipx"
+  },
+  "delta-force": {
+    "name": "Delta Force",
+    "url": "https://www.igdb.com/games/delta-force--1",
+    "imageId": "coduo5"
+  },
+  "doom-the-dark-ages": {
+    "name": "Doom: The Dark Ages",
+    "url": "https://www.igdb.com/games/doom-the-dark-ages",
+    "imageId": "co9b3o"
+  },
+  "dota-2": {
+    "name": "Dota 2",
+    "url": "https://www.igdb.com/games/dota-2",
+    "imageId": "codwvp"
+  },
+  "dragons-dogma-2": {
+    "name": "Dragon's Dogma II",
+    "url": "https://www.igdb.com/games/dragons-dogma-ii",
+    "imageId": "co833w"
+  },
+  "ea-sports-fc-27": {
+    "name": "EA Sports FC 27",
+    "url": "https://www.igdb.com/games/ea-sports-fc-27",
+    "imageId": "coclf3"
+  },
+  "elden-ring": {
+    "name": "Elden Ring",
+    "url": "https://www.igdb.com/games/elden-ring",
+    "imageId": "co4jni"
+  },
+  "escape-from-tarkov": {
+    "name": "Escape from Tarkov",
+    "url": "https://www.igdb.com/games/escape-from-tarkov",
+    "imageId": "coe2au"
+  },
+  "euro-truck-simulator-2": {
+    "name": "Euro Truck Simulator 2",
+    "url": "https://www.igdb.com/games/euro-truck-simulator-2",
+    "imageId": "co7et5"
+  },
+  "final-fantasy-vii-rebirth": {
+    "name": "Final Fantasy VII Rebirth",
+    "url": "https://www.igdb.com/games/final-fantasy-vii-rebirth",
+    "imageId": "cob9k6"
+  },
+  "fortnite": {
+    "name": "Fortnite",
+    "url": "https://www.igdb.com/games/fortnite",
+    "imageId": "codvcy"
+  },
+  "fortnite-ue5-creative": {
+    "name": "Fortnite",
+    "url": "https://www.igdb.com/games/fortnite",
+    "imageId": "codvcy"
+  },
+  "forza-horizon-5": {
+    "name": "Forza Horizon 5",
+    "url": "https://www.igdb.com/games/forza-horizon-5",
+    "imageId": "co3ofx"
+  },
+  "forza-horizon-6": {
+    "name": "Forza Horizon 6",
+    "url": "https://www.igdb.com/games/forza-horizon-6",
+    "imageId": "cobc5n"
+  },
+  "gears-of-war-e-day": {
+    "name": "Gears of War: E-Day",
+    "url": "https://www.igdb.com/games/gears-of-war-e-day",
+    "imageId": "coc77n"
+  },
+  "genshin-impact": {
+    "name": "Genshin Impact",
+    "url": "https://www.igdb.com/games/genshin-impact",
+    "imageId": "coa9dy"
+  },
+  "ghost-of-tsushima": {
+    "name": "Ghost of Tsushima",
+    "url": "https://www.igdb.com/games/ghost-of-tsushima",
+    "imageId": "co2crj"
+  },
+  "god-of-war-ragnarok": {
+    "name": "God of War Ragnarök",
+    "url": "https://www.igdb.com/games/god-of-war-ragnarok",
+    "imageId": "coba3d"
+  },
+  "gta-v-enhanced": {
+    "name": "Grand Theft Auto V",
+    "url": "https://www.igdb.com/games/grand-theft-auto-v--1",
+    "imageId": "co66nd"
+  },
+  "gta-vi": {
+    "name": "Grand Theft Auto VI",
+    "url": "https://www.igdb.com/games/grand-theft-auto-vi",
+    "imageId": "cocv1v"
+  },
+  "halo-campaign-evolved": {
+    "name": "Halo: Campaign Evolved",
+    "url": "https://www.igdb.com/games/halo-campaign-evolved",
+    "imageId": "coaqxe"
+  },
+  "helldivers-2": {
+    "name": "Helldivers 2",
+    "url": "https://www.igdb.com/games/helldivers-2",
+    "imageId": "coabbf"
+  },
+  "hogwarts-legacy": {
+    "name": "Hogwarts Legacy",
+    "url": "https://www.igdb.com/games/hogwarts-legacy",
+    "imageId": "coaav6"
+  },
+  "horizon-forbidden-west": {
+    "name": "Horizon Forbidden West",
+    "url": "https://www.igdb.com/games/horizon-forbidden-west",
+    "imageId": "co2gvu"
+  },
+  "kingdom-come-deliverance-2": {
+    "name": "Kingdom Come: Deliverance II",
+    "url": "https://www.igdb.com/games/kingdom-come-deliverance-ii",
+    "imageId": "co8qmv"
+  },
+  "league-of-legends": {
+    "name": "League of Legends",
+    "url": "https://www.igdb.com/games/league-of-legends",
+    "imageId": "coc99o"
+  },
+  "marvel-rivals": {
+    "name": "Marvel Rivals",
+    "url": "https://www.igdb.com/games/marvel-rivals",
+    "imageId": "codxci"
+  },
+  "microsoft-flight-simulator": {
+    "name": "Microsoft Flight Simulator",
+    "url": "https://www.igdb.com/games/microsoft-flight-simulator",
+    "imageId": "co2dqk"
+  },
+  "minecraft-rtx": {
+    "name": "Minecraft: Java Edition",
+    "url": "https://www.igdb.com/games/minecraft-java-edition",
+    "imageId": "coa77e"
+  },
+  "monster-hunter-wilds": {
+    "name": "Monster Hunter Wilds",
+    "url": "https://www.igdb.com/games/monster-hunter-wilds",
+    "imageId": "co904o"
+  },
+  "overwatch-2": {
+    "name": "Overwatch",
+    "url": "https://www.igdb.com/games/overwatch--1",
+    "imageId": "cod5so"
+  },
+  "palworld": {
+    "name": "Palworld",
+    "url": "https://www.igdb.com/games/palworld",
+    "imageId": "co7n02"
+  },
+  "path-of-exile-2": {
+    "name": "Path of Exile 2",
+    "url": "https://www.igdb.com/games/path-of-exile-2",
+    "imageId": "codxst"
+  },
+  "phantom-blade-zero": {
+    "name": "Phantom Blade Zero",
+    "url": "https://www.igdb.com/games/phantom-blade-zero",
+    "imageId": "cococe"
+  },
+  "pragmata": {
+    "name": "Pragmata",
+    "url": "https://www.igdb.com/games/pragmata",
+    "imageId": "cobxnx"
+  },
+  "project-zomboid": {
+    "name": "Project Zomboid",
+    "url": "https://www.igdb.com/games/project-zomboid",
+    "imageId": "co7kod"
+  },
+  "pubg-battlegrounds": {
+    "name": "PUBG: Battlegrounds",
+    "url": "https://www.igdb.com/games/pubg-battlegrounds",
+    "imageId": "coaam4"
+  },
+  "rainbow-six-siege": {
+    "name": "Rainbow Six Siege",
+    "url": "https://www.igdb.com/games/rainbow-six-siege",
+    "imageId": "cocsnm"
+  },
+  "red-dead-redemption-2": {
+    "name": "Red Dead Redemption 2",
+    "url": "https://www.igdb.com/games/red-dead-redemption-2",
+    "imageId": "co1q1f"
+  },
+  "repo": {
+    "name": "R.E.P.O.",
+    "url": "https://www.igdb.com/games/repo",
+    "imageId": "co9lxz"
+  },
+  "resident-evil-4-remake": {
+    "name": "Resident Evil 4",
+    "url": "https://www.igdb.com/games/resident-evil-4--1",
+    "imageId": "co6bo0"
+  },
+  "resident-evil-requiem": {
+    "name": "Resident Evil Requiem",
+    "url": "https://www.igdb.com/games/resident-evil-requiem",
+    "imageId": "cobmj0"
+  },
+  "roblox": {
+    "name": "Roblox",
+    "url": "https://www.igdb.com/games/roblox",
+    "imageId": "cociyw"
+  },
+  "rocket-league": {
+    "name": "Rocket League",
+    "url": "https://www.igdb.com/games/rocket-league",
+    "imageId": "codzmk"
+  },
+  "rust": {
+    "name": "Rust",
+    "url": "https://www.igdb.com/games/rust",
+    "imageId": "coajjj"
+  },
+  "senua-saga-hellblade-ii": {
+    "name": "Hellblade II: Senua's Saga",
+    "url": "https://www.igdb.com/games/hellblade-ii-senuas-saga",
+    "imageId": "co81i4"
+  },
+  "skyrim-special-edition": {
+    "name": "The Elder Scrolls V: Skyrim - Special Edition",
+    "url": "https://www.igdb.com/games/the-elder-scrolls-v-skyrim-special-edition",
+    "imageId": "co1vco"
+  },
+  "spider-man-2": {
+    "name": "Marvel's Spider-Man 2",
+    "url": "https://www.igdb.com/games/marvels-spider-man-2",
+    "imageId": "cobg1k"
+  },
+  "stalker-2": {
+    "name": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+    "url": "https://www.igdb.com/games/stalker-2-heart-of-chornobyl",
+    "imageId": "cocqoz"
+  },
+  "starfield": {
+    "name": "Starfield",
+    "url": "https://www.igdb.com/games/starfield",
+    "imageId": "co39vv"
+  },
+  "subnautica-2": {
+    "name": "Subnautica 2",
+    "url": "https://www.igdb.com/games/subnautica-2",
+    "imageId": "co8yd0"
+  },
+  "the-last-of-us-part-i": {
+    "name": "The Last of Us Part I",
+    "url": "https://www.igdb.com/games/the-last-of-us-part-i",
+    "imageId": "coa1gq"
+  },
+  "the-witcher-3-nextgen": {
+    "name": "The Witcher 3: Wild Hunt",
+    "url": "https://www.igdb.com/games/the-witcher-3-wild-hunt",
+    "imageId": "coaarl"
+  },
+  "valorant": {
+    "name": "Valorant",
+    "url": "https://www.igdb.com/games/valorant",
+    "imageId": "cod8u8"
+  },
+  "war-thunder": {
+    "name": "War Thunder",
+    "url": "https://www.igdb.com/games/war-thunder",
+    "imageId": "co1p78"
+  },
+  "wardogs": {
+    "name": "Wardogs",
+    "url": "https://www.igdb.com/games/wardogs",
+    "imageId": "cocs6d"
+  },
+  "warframe": {
+    "name": "Warframe",
+    "url": "https://www.igdb.com/games/warframe",
+    "imageId": "codyf3"
+  },
+  "warhammer-40000-space-marine-2": {
+    "name": "Warhammer 40,000: Space Marine II",
+    "url": "https://www.igdb.com/games/warhammer-40000-space-marine-ii",
+    "imageId": "co5vab"
+  },
+  "world-of-warcraft": {
+    "name": "World of Warcraft",
+    "url": "https://www.igdb.com/games/world-of-warcraft",
+    "imageId": "co2l7z"
+  },
+  "wuthering-waves": {
+    "name": "Wuthering Waves",
+    "url": "https://www.igdb.com/games/wuthering-waves",
+    "imageId": "coe0y7"
+  }
+}

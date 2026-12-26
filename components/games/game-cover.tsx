@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Blocks, Crosshair, Gamepad2, Plane, Sparkles, Tent, type LucideIcon } from 'lucide-react';
 import type { Locale } from '@/i18n-config';
-import { GAME_COVERS, getArtworkNote } from '@/lib/game-covers';
+import { getArtworkNote, getGameCover, USES_IGDB_COVERS } from '@/lib/game-covers';
 import { getLocalizedPath } from '@/lib/path-translations';
 
 const CARD_STYLES: Record<string, { icon: LucideIcon; gradients: string[] }> = {
@@ -20,7 +20,7 @@ function pickGradient(id: string, gradients: string[]) {
 }
 
 /**
- * 2:3 cover beside a visible game title, so both variants are decorative. The generated card draws
+ * 3:4 cover beside a visible game title, so both variants are decorative. The generated card draws
  * the name through CSS content: it adds no duplicate text to the page HTML.
  */
 export function GameCover({ id, name, category = 'AAA', className = 'w-20 sm:w-24' }: {
@@ -29,15 +29,15 @@ export function GameCover({ id, name, category = 'AAA', className = 'w-20 sm:w-2
   category?: string;
   className?: string;
 }) {
-  const frame = `relative aspect-[2/3] shrink-0 self-start overflow-hidden rounded-lg shadow-sm ring-1 ring-black/10 dark:ring-white/10 ${className}`;
-  const cover = GAME_COVERS[id];
+  const frame = `relative aspect-[3/4] shrink-0 self-start overflow-hidden rounded-lg shadow-sm ring-1 ring-black/10 dark:ring-white/10 ${className}`;
+  const cover = getGameCover(id);
 
   if (cover) {
     return (
       <div className={`${frame} bg-muted`}>
         {/* Static export serves files as they are; the WebP is already sized for this slot. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={cover.src} alt="" title={cover.copyright} width={300} height={450} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <img src={cover.src} alt="" title={cover.credit} width={300} height={400} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       </div>
     );
   }
@@ -60,6 +60,12 @@ export function GameArtworkNote({ lang }: { lang: Locale }) {
   const note = getArtworkNote(lang);
   return (
     <p className="text-xs leading-5 text-muted-foreground">
+      {USES_IGDB_COVERS && (
+        <>
+          {note.igdb}{' '}
+          <a href="https://www.igdb.com" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2 hover:text-foreground">IGDB.com</a>.{' '}
+        </>
+      )}
       {note.text}{' '}
       <Link href={getLocalizedPath(lang, 'contact')} prefetch={false} className="font-medium underline underline-offset-2 hover:text-foreground">{note.contact}</Link>
     </p>

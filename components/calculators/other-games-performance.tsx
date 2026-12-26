@@ -1,6 +1,6 @@
 'use client';
 
-import { GameCover } from '@/components/games/game-cover';
+import { GameArtworkNote, GameCover } from '@/components/games/game-cover';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   getCPUById,
@@ -10,6 +10,7 @@ import {
 } from '@/lib/hardware-client-data';
 import { estimateFPS } from '@/lib/fps-model';
 import { MonitorPlay } from 'lucide-react';
+import type { Locale } from '@/i18n-config';
 import type { Game } from '@/lib/hardware-client-data';
 
 interface OtherGamesPerformanceProps {
@@ -18,6 +19,7 @@ interface OtherGamesPerformanceProps {
   resolution: string;
   excludedGameId?: string;
   dict: any;
+  lang: Locale;
 }
 
 const FEATURED_GAME_IDS = [
@@ -147,7 +149,8 @@ export function OtherGamesPerformance({
   gpuId,
   resolution,
   excludedGameId,
-  dict
+  dict,
+  lang
 }: OtherGamesPerformanceProps) {
   const t = dict?.other_games;
   const cpu = getCPUById(cpuId);
@@ -245,6 +248,9 @@ export function OtherGamesPerformance({
               </div>
             </article>
           ))}
+        </div>
+        <div className="mt-4">
+          <GameArtworkNote lang={lang} />
         </div>
       </CardContent>
     </Card>

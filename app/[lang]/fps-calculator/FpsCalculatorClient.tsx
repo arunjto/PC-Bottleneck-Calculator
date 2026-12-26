@@ -353,6 +353,7 @@ export default function FpsCalculatorClient({ dict, lang }: { dict: any; lang: L
                 resolution={currentBuild.resolution}
                 excludedGameId={currentBuild.game}
                 dict={dict}
+                lang={lang}
               />
               <FPSCompareAndShare
                 currentCPU={currentBuild.cpu}
