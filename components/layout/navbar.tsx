@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LanguageSwitcher } from '@/components/language-switcher';
+import { MobileMenu } from '@/components/layout/mobile-menu';
 import { Menu, X } from 'lucide-react';
 import { getLocalizedPath } from '@/lib/path-translations';
 import { i18n, Locale } from '@/i18n-config';
@@ -73,7 +74,7 @@ export function Navbar({ lang }: { lang: string; dict?: unknown }) {
           <div className="flex items-center gap-2 flex-shrink-0">
             <LanguageSwitcher taxonomyAvailability={taxonomyAvailability} />
             <ThemeToggle lang={lang} />
-            <details className="group xl:hidden">
+            <MobileMenu className="group xl:hidden">
               <summary
                 aria-controls="mobile-menu"
                 aria-label={t.mobileNavigation}
@@ -102,7 +103,7 @@ export function Navbar({ lang }: { lang: string; dict?: unknown }) {
                   ))}
                 </ul>
               </nav>
-            </details>
+            </MobileMenu>
           </div>
         </div>
       </div>
